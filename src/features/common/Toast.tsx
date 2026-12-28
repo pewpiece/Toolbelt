@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/features/settings/theme';
 import { useToast } from '@/store/toast';
 
+import { T } from './Typography';
+
 export function ToastHost() {
   const { message, tone, seq, hide } = useToast();
-  const { colors, font } = useTheme();
+  const { colors, space, radius } = useTheme();
 
   useEffect(() => {
     if (!message) return;
@@ -16,18 +18,17 @@ export function ToastHost() {
 
   if (!message) return null;
   return (
-    <View pointerEvents="none" style={styles.wrap}>
+    <View pointerEvents="none" style={[styles.wrap, { bottom: space.huge + space.xxl + space.sm }]}>
       <View
         accessibilityLiveRegion="polite"
-        style={[styles.toast, { backgroundColor: tone === 'error' ? colors.danger : colors.text }]}
+        style={{ backgroundColor: tone === 'error' ? colors.danger : colors.text, paddingVertical: space.md - 2, paddingHorizontal: space.xl - 2, borderRadius: radius.pill, maxWidth: '88%' }}
       >
-        <Text style={{ color: colors.bg, fontSize: font.body }}>{message}</Text>
+        <T variant="body" style={{ color: colors.bg }}>
+          {message}
+        </T>
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  wrap: { position: 'absolute', left: 0, right: 0, bottom: 40, alignItems: 'center' },
-  toast: { paddingVertical: 10, paddingHorizontal: 18, borderRadius: 22, maxWidth: '88%' },
-});
+const styles = StyleSheet.create({ wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center' } });

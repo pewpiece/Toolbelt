@@ -23,6 +23,7 @@ export const expoRouterMock = {
     push: routerState.push,
     replace: routerState.replace,
     back: routerState.back,
+    canGoBack: () => true,
     setParams: routerState.setParams,
   }),
   useLocalSearchParams: () => routerState.params,

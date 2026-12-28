@@ -1,0 +1,250 @@
+{
+  "id": "ml",
+  "version": "1",
+  "topic": {
+    "slug": "ml",
+    "title": "Machine Learning",
+    "tagline": "Models, data and evaluation",
+    "glyph": "{ml}",
+    "position": 2
+  },
+  "notes": [
+    {
+      "slug": "what-is-machine-learning",
+      "title": "What is machine learning?",
+      "summary": "Machine learning is teaching a program from examples so it can make good guesses on new data.",
+      "body": "## Why it matters\nMachine learning is behind recommendations, fraud alerts, spam filters and photo search. Once you see the simple idea underneath, the field stops feeling like magic and starts feeling like a toolbox you can choose from.\n\n## How it works\nYou give a program many **examples**, each with the input and, usually, the correct answer. The program adjusts itself until its guesses match the answers. This adjusting is [[training]], and what comes out is a [[model]]. Later you give the model an input it has never seen, and it predicts the answer.\n\nThere are three main families. **Supervised learning** learns from labelled examples (emails marked spam or not). **Unsupervised learning** finds structure in unlabelled data (groups of similar customers). **Reinforcement learning** learns by trying actions and getting rewards.\n\n## Example\nYou have 5,000 past house sales with size, area and price. A model learns how those relate. Given a new house's size and area, it predicts a price you can compare with the asking price.\n\n> Common mistake: Expecting a model to know things it never saw. It can only generalise from the kind of data it was trained on.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "data-features-and-labels",
+        "supervised-learning"
+      ]
+    },
+    {
+      "slug": "data-features-and-labels",
+      "title": "Data, features and labels",
+      "summary": "The quality of a model depends on the data: the inputs you describe (features) and the answers you want (labels).",
+      "body": "## Why it matters\nMost failed machine learning projects fail on data, not on clever algorithms. Knowing the vocabulary lets you ask the right questions about any dataset.\n\n## How it works\nA dataset is a table. Each row is one example, such as one house. The **features** are the columns you use as inputs: size, number of rooms, area. The **label** is the column you want to predict, such as price. Good features carry real information about the label.\n\nBefore training you clean the data: fill or remove missing values, fix wrong entries, and turn text such as \"north\" or \"south\" into numbers. You also check that the data represents the real situation. If every example is from one city, the model will not know other cities.\n\n## Example\nA model to predict whether a customer will cancel uses features like months as a customer, support tickets opened and last login. The label is a yes or no from history.\n\n> Common mistake: Including a feature that secretly contains the answer, such as a column filled in only after the customer cancelled. That is a leak, and the model looks perfect in testing and fails in real use.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "what-is-machine-learning",
+        "train-test-and-validation"
+      ],
+      "commands": [
+        "ML evaluation checklist::Data leakage checks"
+      ]
+    },
+    {
+      "slug": "supervised-learning",
+      "title": "Supervised learning: classification and regression",
+      "summary": "Supervised learning learns from labelled examples and comes in two kinds: predicting a category, or predicting a number.",
+      "body": "## Why it matters\nMost practical machine learning is supervised. Choosing the right kind, classification or regression, is the first decision in almost every project.\n\n## How it works\n**Classification** predicts a category: spam or not spam, which digit is in a picture, which of five support topics a message belongs to. **Regression** predicts a number: a price, a temperature, tomorrow's sales.\n\nThe same idea works for both. The model sees features and the true label, makes a guess, measures how wrong the guess was using a **loss** value, and nudges itself to reduce it. After many rounds the guesses improve. Common models are linear and logistic regression, decision trees, random forests and neural networks.\n\n## Example\nPredicting the sale price of a flat is regression. Predicting whether a loan will be repaid is classification with two classes.\n\n> Common mistake: Treating a number-like label as regression when it is really a category. Star ratings 1 to 5 are often better as classes, because \"4.5 stars\" may not mean anything.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "what-is-machine-learning",
+        "linear-and-logistic-regression"
+      ]
+    },
+    {
+      "slug": "train-test-and-validation",
+      "title": "Train, validation and test sets",
+      "summary": "You judge a model on data it has never seen, so you split the data into training, validation and test parts.",
+      "body": "## Why it matters\nA model can memorise its training data and look perfect. The only honest score comes from examples it did not learn from. This split is the most important habit in machine learning.\n\n## How it works\nSplit your data before doing anything else.\n\n- **Training set** (about 70 percent): the model learns from it.\n- **Validation set** (about 15 percent): you use it to compare models and settings.\n- **Test set** (about 15 percent): you look at it once, at the end, to report the final score.\n\nIf the data has a time order, such as sales over months, split by time: train on the past and test on the future. If classes are rare, keep their proportions the same in every part.\n\n## Example\nYou try ten settings, choose the best on the validation set, then report one number on the test set. That number is a fair estimate of real performance.\n\n> Common mistake: Tuning the model until the test score looks good. Once you do that the test set has become part of training, and the score is too optimistic.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "overfitting-and-underfitting",
+        "evaluating-models"
+      ],
+      "commands": [
+        "scikit-learn workflow::Train/test split",
+        "ML evaluation checklist::Train / validation / test roles"
+      ]
+    },
+    {
+      "slug": "linear-and-logistic-regression",
+      "title": "Linear and logistic regression",
+      "summary": "Linear regression fits a straight line to predict a number, and logistic regression turns a line into a probability for a yes or no.",
+      "body": "## Why it matters\nThese two simple models are fast, hard to break and easy to explain. They are often the right first model and a useful baseline that fancier models must beat.\n\n## How it works\n**Linear regression** predicts a number as a weighted sum of the features: price = w1 x size + w2 x rooms + b. Training finds the [[weight]]s that make the predictions closest to the true values, usually by minimising the squared errors.\n\n**Logistic regression** is used for classification. It computes the same weighted sum, then squeezes it into a number between 0 and 1 with an S-shaped function. You read that number as a probability, and pick a cut-off, often 0.5, to decide the class.\n\n## Example\n```python\nfrom sklearn.linear_model import LogisticRegression\nmodel = LogisticRegression().fit(X_train, y_train)\nprob = model.predict_proba(X_test)[:, 1]\n```\n\n> Common mistake: Forgetting to scale the features. If one feature is in the thousands and another is between 0 and 1, training can be slow or unstable.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "supervised-learning",
+        "decision-trees-and-forests"
+      ],
+      "commands": [
+        "scikit-learn workflow::Baseline model"
+      ]
+    },
+    {
+      "slug": "overfitting-and-underfitting",
+      "title": "Overfitting and underfitting",
+      "summary": "Overfitting means memorising the training data, underfitting means being too simple to learn the pattern, and the goal is the balance between them.",
+      "body": "## Why it matters\nThis is the most common reason a model works in the notebook and fails in real life. Recognising the signs saves weeks of confusion.\n\n## How it works\nAn [[overfitting]] model scores very well on training data and much worse on new data. It has learned noise and quirks. An underfitting model scores poorly on both, because it is too simple or has too little signal.\n\nCompare the training score with the validation score. A big gap means overfitting. Both low means underfitting. To reduce overfitting: get more data, simplify the model, add **regularisation** (a penalty on large weights), stop training early, or use dropout in neural networks. To reduce underfitting: add better features, or use a more flexible model.\n\n## Example\nA decision tree allowed to grow without limit reaches 100 percent on training data and 70 percent on validation data. Limiting its depth to 5 gives 88 percent on both.\n\n> Common mistake: Celebrating a very high training score. The number that matters is the one on data the model has not seen.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "train-test-and-validation",
+        "evaluating-models"
+      ],
+      "commands": [
+        "ML evaluation checklist::Overfitting checks",
+        "scikit-learn workflow::Cross-validation"
+      ]
+    },
+    {
+      "slug": "decision-trees-and-forests",
+      "title": "Decision trees, random forests and boosting",
+      "summary": "Trees ask a chain of yes/no questions, and forests or boosting combine many trees to get strong, reliable predictions on tables of data.",
+      "body": "## Why it matters\nFor spreadsheet-style data, tree-based models are often the best performers, and they train quickly without much preparation. They are the usual winners in business prediction tasks.\n\n## How it works\nA **decision tree** splits the data by asking questions like \"is size above 80 square metres?\", choosing the question that separates the labels best, and repeating. A single deep tree overfits easily.\n\nA **random forest** trains many trees on random parts of the data and averages their votes, which removes much of the noise. **Gradient boosting** (XGBoost, LightGBM) builds trees one after another, each fixing the mistakes of the previous ones, and is often the most accurate. Both can show which features mattered most.\n\n## Example\n```python\nfrom sklearn.ensemble import RandomForestClassifier\nforest = RandomForestClassifier(n_estimators=200, random_state=0)\nforest.fit(X_train, y_train)\n```\n\n> Common mistake: Using deep learning for a small table of numbers. A forest or boosted trees will usually be faster, cheaper and as accurate.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "supervised-learning",
+        "evaluating-models"
+      ],
+      "commands": [
+        "scikit-learn workflow::Random forest and feature importance"
+      ]
+    },
+    {
+      "slug": "evaluating-models",
+      "title": "Evaluating models: accuracy, precision and recall",
+      "summary": "Accuracy alone can mislead, so you also look at precision, recall and the errors the model makes.",
+      "body": "## Why it matters\nChoosing the wrong score hides real problems. A model that is 99 percent accurate can still be useless if it never finds the thing you care about.\n\n## How it works\nFor classification, count four outcomes: true positives, false positives, true negatives, false negatives.\n\n- **Accuracy**: share of all guesses that were right.\n- **Precision**: of the items it flagged, how many were truly positive.\n- **Recall**: of the truly positive items, how many it found.\n- **F1**: a single number balancing precision and recall.\n\nPick by cost of mistakes. For a cancer screening, missing a case is worse than a false alarm, so recall matters most. For regression use mean absolute error, which is the average miss in the same units as the answer.\n\n## Example\nOnly 1 percent of transactions are fraud. A model that always says \"not fraud\" is 99 percent accurate and catches no fraud. Its recall is 0.\n\n> Common mistake: Reporting accuracy on imbalanced data. Always look at the confusion table too.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "train-test-and-validation",
+        "overfitting-and-underfitting"
+      ],
+      "commands": [
+        "scikit-learn workflow::Classification report and confusion matrix",
+        "ML evaluation checklist::Choosing a metric"
+      ]
+    },
+    {
+      "slug": "unsupervised-learning",
+      "title": "Unsupervised learning and clustering",
+      "summary": "Unsupervised learning finds groups and structure in data that has no labels.",
+      "body": "## Why it matters\nOften nobody has labelled your data, and you still want to understand it. Clustering and dimension reduction help you explore, find odd cases and compress information.\n\n## How it works\n**Clustering** groups similar examples. K-means picks k centres, assigns each point to the nearest one, moves the centres to the middle of their points, and repeats. You choose k, often by trying several and checking if the groups make sense. **Dimension reduction** (such as PCA) compresses many features into a few that keep most of the variation, which helps with plotting and speed. **Anomaly detection** flags points far from everything else.\n\n## Example\nA shop clusters customers by spend, visit frequency and basket size and finds three groups: occasional big spenders, frequent small buyers and one-time visitors. Each group gets a different offer.\n\n> Common mistake: Believing clusters are facts. They depend on the features, the scaling and the chosen k, so always check them against what you know about the real world.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "what-is-machine-learning",
+        "embeddings-in-practice"
+      ]
+    },
+    {
+      "slug": "neural-networks-basics",
+      "title": "Neural networks and deep learning",
+      "summary": "A neural network is layers of simple units whose connection strengths are adjusted by training until the whole network gives useful answers.",
+      "body": "## Why it matters\nNeural networks power image, speech and language models. Their basics are simpler than they look, and knowing them makes later topics such as transformers much easier.\n\n## How it works\nA **neuron** multiplies its inputs by [[weight]]s, adds them, and passes the sum through an **activation function** that adds non-linearity. Neurons are arranged in **layers**: input, hidden and output. With many hidden layers the network is \"deep\".\n\nTraining uses **backpropagation**: the network makes a prediction, a loss measures the error, and the error is traced backwards to see how each weight contributed. **Gradient descent** then nudges every weight a little in the direction that lowers the loss. This repeats over many batches of data, called epochs when the whole dataset is seen once.\n\n## Example\nA network reading 28 x 28 pixel digits has 784 inputs, a few hidden layers, and 10 outputs, one per digit. The largest output is its answer.\n\n> Common mistake: Using a learning rate that is too big. The loss jumps around or becomes infinite. Try a smaller value first.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "supervised-learning",
+        "transformers-and-attention"
+      ]
+    },
+    {
+      "slug": "embeddings-in-practice",
+      "title": "Embeddings and feature learning in practice",
+      "summary": "Instead of designing features by hand, you can let a model learn a compact numeric description of text, images or users.",
+      "body": "## Why it matters\nHand-made features are slow to build and limited. Learned embeddings give a ready, rich input for search, recommendation and classification, and they are reusable across tasks.\n\n## How it works\nA pretrained embedding model converts each item into a [[vector]]. You can feed these vectors into a simple classifier, cluster them, or search them by similarity. This is **transfer learning**: reuse what a big model learned, and train only a small layer on your own labels. It often reaches good accuracy with a few hundred examples instead of millions.\n\nFor recommendation, one common approach learns a vector for every user and every item so that a user's vector is close to items they like.\n\n## Example\nTo classify support tickets, embed each ticket, then train logistic regression on the vectors with 300 labelled examples. It beats a keyword approach and takes minutes to train.\n\n> Common mistake: Mixing embeddings from different models, or from different versions of one model. Vectors are only comparable when produced by the same model.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "unsupervised-learning",
+        "neural-networks-basics"
+      ]
+    },
+    {
+      "slug": "ml-in-production",
+      "title": "Machine learning in production",
+      "summary": "A deployed model needs monitoring, versioning and a plan for change, because the world drifts away from the data it learned from.",
+      "body": "## Why it matters\nTraining is the visible part. Keeping a model correct for months, reproducibly and safely, is most of the real work, and is where many projects quietly fail.\n\n## How it works\nPlan these from the start:\n\n- **Reproducibility**: record the data version, code, settings and random seeds for each model.\n- **Serving**: decide whether predictions run in batches (nightly) or live (milliseconds), since this changes the design.\n- **Monitoring**: track input data and prediction quality. **Drift** means the data changes, such as new customer types, so accuracy slowly falls.\n- **Fallbacks**: have a safe default when the model is unsure or down.\n- **Retraining**: schedule it, and compare each new model against the current one on the same fresh test data before switching.\n- **Feedback loops**: be careful when predictions change the data you collect next.\n\n## Example\nA delivery-time model trained before a road closure keeps predicting old times. An alert on prediction error per region catches it within a day, and retraining fixes it.\n\n> Common mistake: Shipping a model with no way to see whether it is still right. If you cannot measure it in production, you cannot trust it.",
+      "level": "advanced",
+      "minutes": 1,
+      "fastMoving": true,
+      "related": [
+        "evaluating-models",
+        "overfitting-and-underfitting"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Supervised learning",
+      "definition": "Learning from examples that come with the correct answers, so the model can predict answers for new inputs."
+    },
+    {
+      "term": "Overfitting",
+      "definition": "When a model memorises its training data, including noise, and then does poorly on new data."
+    },
+    {
+      "term": "Weight",
+      "definition": "A number inside a model that says how strongly one input affects the result; training adjusts the weights."
+    },
+    {
+      "term": "Feature",
+      "definition": "One measurable input to a model, such as the size of a house or the number of logins."
+    },
+    {
+      "term": "Label",
+      "definition": "The correct answer attached to a training example, such as the price or the category."
+    },
+    {
+      "term": "Loss",
+      "definition": "A number that says how wrong a model's guesses are; training tries to make it smaller."
+    },
+    {
+      "term": "Epoch",
+      "definition": "One full pass through all the training data."
+    },
+    {
+      "term": "Gradient descent",
+      "definition": "A method that improves a model by repeatedly moving its weights a small step in the direction that lowers the loss."
+    },
+    {
+      "term": "Precision",
+      "definition": "Of all the items the model flagged as positive, the share that really were."
+    },
+    {
+      "term": "Recall",
+      "definition": "Of all the truly positive items, the share that the model found."
+    },
+    {
+      "term": "Regularisation",
+      "definition": "A penalty or limit that stops a model from becoming too complex and overfitting."
+    },
+    {
+      "term": "Drift",
+      "definition": "A slow change in the real world data that makes an older model less accurate."
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "ml-from-zero",
+      "title": "Machine learning from zero",
+      "description": "From the basic idea, through data and the main models, to measuring and running them for real.",
+      "steps": [
+        "what-is-machine-learning",
+        "data-features-and-labels",
+        "supervised-learning",
+        "train-test-and-validation",
+        "linear-and-logistic-regression",
+        "overfitting-and-underfitting",
+        "decision-trees-and-forests",
+        "evaluating-models",
+        "unsupervised-learning",
+        "neural-networks-basics",
+        "embeddings-in-practice",
+        "ml-in-production"
+      ]
+    }
+  ]
+}

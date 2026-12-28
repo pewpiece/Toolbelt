@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 
-import Collections from '../../app/(tabs)/collections';
+import Collections from '../../app/collections';
 import Settings from '../../app/(tabs)/settings';
 import { createBackupJson } from '@/services/backup';
 import { pickBackupText, shareBackup } from '@/services/backupIO';
@@ -41,10 +41,10 @@ describe('Settings screen', () => {
     const repos = freshApp();
     useSettings.setState({ themeMode: 'system', fontSize: 15 });
     await render(<Settings />);
-    await fireEvent.press(screen.getByTestId('theme-dark'));
+    await fireEvent.press(screen.getByTestId('theme-ink'));
     await fireEvent.press(screen.getByTestId('font-20'));
-    expect(useSettings.getState()).toMatchObject({ themeMode: 'dark', fontSize: 20 });
-    expect(repos.settings.get('themeMode')).toBe('dark');
+    expect(useSettings.getState()).toMatchObject({ themeMode: 'ink', fontSize: 20 });
+    expect(repos.settings.get('themeMode')).toBe('ink');
     expect(repos.settings.get('fontSize')).toBe('20');
   });
 

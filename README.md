@@ -1,17 +1,21 @@
 # DevCheat
 
-An offline-first Android app for **short, reusable developer snippets and commands**. It is
-copy-first, not a long-form notes app: find the thing, press **Copy**, paste it. For personal use,
-with no backend and no accounts. Everything lives in a SQLite database on the phone.
+An offline-first Android app that is part reference shelf, part study companion: **notes you can actually read,
+short books summaries, quotes, laptop shortcuts, and a library of reusable commands**. No backend, no account, no
+tracking. Everything lives in a SQLite database on the phone.
 
-- Search as you type (SQLite FTS5, prefix matching) across title, body, description and tags
-- Filter chips by category and language; pinned items and most-used items on Home
-- `{{variable}}` placeholders: Copy asks for the values and copies the filled text
-- About 660 starter entries in 34 packs (Git, Docker, Django, SQL, networking, study and career...)
-- Collections, tags, pin, usage tracking (use count, last used)
-- Import packs from a URL (DevCheat JSON or [tldr-pages](https://github.com/tldr-pages/tldr) Markdown) and update them later
-- Light, dark or system theme; adjustable font size
-- Export and import your whole library as JSON
+- **Feed** (home): a calm, scrollable page with a tip of the day, your learning track, topics, a quote, books, a shortcut
+  and a never-ending "More to explore" stream
+- **Notes** in plain English, from basics to advanced, grouped in topics and **learning tracks** (AI, Machine Learning,
+  Developer notes, Communication, Presentation). Tap any highlighted word to see what it means
+- **Library** with one search across notes, commands, shortcuts, books, quotes and the glossary
+- **Quotes** on their own full-screen page with a different look, one quote at a time
+- **Shortcuts** for VS Code, browsers, terminals, Windows and Mac, with a Windows / Mac / Linux switch
+- **Books**: 30 short, original summaries with a verdict, key ideas and one thing to try
+- **Commands**: about 660 starter entries in 34 packs, now shown as "slips" and linked to the notes that explain them;
+  `{{variable}}` fill-in, collections, tags, pin, usage tracking, import packs from a URL
+- **Saved**: bookmarks, your own notes (written on the phone), notes on any item, reading progress
+- Paper, Ink and Sepia themes, adjustable text size, backup and restore as JSON
 
 Stack: Expo (SDK 57) with Expo Router, React Native, TypeScript (strict), expo-sqlite + Drizzle ORM
 (FTS5 for search), Zustand, Jest + React Native Testing Library.
@@ -32,19 +36,21 @@ Handy scripts:
 | `npm run lint` | ESLint (zero warnings allowed) |
 | `npm run typecheck` | `tsc --noEmit` (strict) |
 | `npm test` | Jest: database, services, pack validation, screens |
-| `npm run packs:index` | Regenerate `assets/packs/index.ts` after adding a pack file |
+| `npm run packs:index` | Regenerate `assets/packs/index.ts` after adding a command pack file |
+| `npm run content:index` | Regenerate `assets/content/index.ts` after adding a content file (notes, shortcuts, books, quotes) |
 | `npx expo export --platform android` | Bundle the JS without a device (quick sanity check) |
 
 ### Project layout
 
 ```
-app/                  Expo Router screens (tabs: Home, Collections, Packs, Settings; item and collection screens)
-src/features/         items, collections, packs, settings (+ common UI)
+app/                  Expo Router screens (tabs: Feed, Library, Quotes, Saved, Settings; note, topic, track, book, shortcuts, quotes...)
+src/features/         feed, library, quotes, shortcuts, books, saved, items, collections, packs, settings (+ common UI)
 src/data/             repositories: the only layer that touches SQLite
 src/db/               Drizzle schema, SQL migrations (incl. FTS5 + triggers), client
 src/services/         template variables, highlighter, pack parser/fetcher, backup
 src/store/            Zustand stores (settings, copy flow, toast, library revision)
-assets/packs/*.json   built-in starter packs (+ generated index.ts)
+assets/packs/*.json   built-in command packs (+ generated index.ts)
+assets/content/*.json built-in notes, tracks, glossary, shortcuts, books, quotes (+ generated index.ts)
 .github/workflows/    CI and release
 ```
 
@@ -62,6 +68,16 @@ variable and copies the filled text. Empty fields stay as `{{name}}` so a forgot
 A placeholder is `{{` + an identifier (letters, digits, underscore) + `}}`. These are deliberately
 **not** placeholders, so other template languages copy verbatim: `${{ secrets.TOKEN }}` (GitHub
 Actions), `{{ user.name }}` (Django/Jinja, dotted names), `{{ 1 + 2 }}`.
+
+## Content (notes, shortcuts, books, quotes)
+
+Built-in reading content lives in `assets/content/*.json`, one file per topic or collection. Each file has an `id`,
+a `version`, and any of `topic`, `notes`, `terms`, `tracks`, `shortcuts`, `books`, `quotes`. Notes are Markdown with a
+fixed shape: `## Why it matters`, `## How it works`, an example, and a `> Common mistake:` line. `[[Term]]` links a word
+to the glossary. After adding a file run `npm run content:index`. `src/services/content/__tests__/builtinContent.test.ts`
+checks structure, note shape and length, that every link resolves, quote sources, book cover contrast, and that every
+note sits in a learning track. Bump a file's `version` when you change it; the app then updates that content on the next
+launch without touching your own notes, bookmarks or progress.
 
 ## Packs
 

@@ -1,0 +1,197 @@
+{
+  "id": "shortcuts-web-terminal",
+  "version": "1",
+  "topic": {
+    "slug": "shortcuts",
+    "title": "Shortcuts",
+    "tagline": "Windows, Mac and Linux",
+    "glyph": "Ctrl K",
+    "kind": "shortcuts",
+    "position": 6
+  },
+  "shortcuts": [
+    {
+      "app": "Browser",
+      "group": "Tabs",
+      "action": "New tab",
+      "win": "Ctrl+T",
+      "mac": "Cmd+T"
+    },
+    {
+      "app": "Browser",
+      "group": "Tabs",
+      "action": "Close tab",
+      "win": "Ctrl+W",
+      "mac": "Cmd+W"
+    },
+    {
+      "app": "Browser",
+      "group": "Tabs",
+      "action": "Reopen closed tab",
+      "win": "Ctrl+Shift+T",
+      "mac": "Cmd+Shift+T"
+    },
+    {
+      "app": "Browser",
+      "group": "Tabs",
+      "action": "Next tab",
+      "win": "Ctrl+Tab",
+      "mac": "Ctrl+Tab"
+    },
+    {
+      "app": "Browser",
+      "group": "Tabs",
+      "action": "Jump to tab number 1 to 8",
+      "win": "Ctrl+1",
+      "mac": "Cmd+1"
+    },
+    {
+      "app": "Browser",
+      "group": "Page",
+      "action": "Find on the page",
+      "win": "Ctrl+F",
+      "mac": "Cmd+F"
+    },
+    {
+      "app": "Browser",
+      "group": "Page",
+      "action": "Reload",
+      "win": "Ctrl+R",
+      "mac": "Cmd+R"
+    },
+    {
+      "app": "Browser",
+      "group": "Page",
+      "action": "Reload and skip the cache",
+      "win": "Ctrl+Shift+R",
+      "mac": "Cmd+Shift+R"
+    },
+    {
+      "app": "Browser",
+      "group": "Page",
+      "action": "Zoom in",
+      "win": "Ctrl+Plus",
+      "mac": "Cmd+Plus"
+    },
+    {
+      "app": "Browser",
+      "group": "Page",
+      "action": "Reset zoom",
+      "win": "Ctrl+0",
+      "mac": "Cmd+0"
+    },
+    {
+      "app": "Browser",
+      "group": "Address bar",
+      "action": "Focus the address bar",
+      "win": "Ctrl+L",
+      "mac": "Cmd+L"
+    },
+    {
+      "app": "Browser",
+      "group": "Address bar",
+      "action": "Open a private window",
+      "win": "Ctrl+Shift+N",
+      "mac": "Cmd+Shift+N"
+    },
+    {
+      "app": "Browser",
+      "group": "Tools",
+      "action": "Open developer tools",
+      "win": "F12",
+      "mac": "Cmd+Option+I",
+      "linux": "Ctrl+Shift+I"
+    },
+    {
+      "app": "Browser",
+      "group": "Tools",
+      "action": "Bookmark this page",
+      "win": "Ctrl+D",
+      "mac": "Cmd+D"
+    },
+    {
+      "app": "Browser",
+      "group": "Tools",
+      "action": "Open history",
+      "win": "Ctrl+H",
+      "mac": "Cmd+Y"
+    },
+    {
+      "app": "Browser",
+      "group": "Tools",
+      "action": "Clear browsing data",
+      "win": "Ctrl+Shift+Delete",
+      "mac": "Cmd+Shift+Delete"
+    },
+    {
+      "app": "Terminal",
+      "group": "Moving",
+      "action": "Jump to line start",
+      "win": "Ctrl+A",
+      "mac": "Ctrl+A"
+    },
+    {
+      "app": "Terminal",
+      "group": "Moving",
+      "action": "Jump to line end",
+      "win": "Ctrl+E",
+      "mac": "Ctrl+E"
+    },
+    {
+      "app": "Terminal",
+      "group": "Moving",
+      "action": "Move back one word",
+      "win": "Alt+B",
+      "mac": "Option+B"
+    },
+    {
+      "app": "Terminal",
+      "group": "Editing",
+      "action": "Delete word before cursor",
+      "win": "Ctrl+W",
+      "mac": "Ctrl+W"
+    },
+    {
+      "app": "Terminal",
+      "group": "Editing",
+      "action": "Clear to start of line",
+      "win": "Ctrl+U",
+      "mac": "Ctrl+U"
+    },
+    {
+      "app": "Terminal",
+      "group": "Editing",
+      "action": "Paste",
+      "win": "Ctrl+Shift+V",
+      "mac": "Cmd+V"
+    },
+    {
+      "app": "Terminal",
+      "group": "Running",
+      "action": "Stop the running program",
+      "win": "Ctrl+C",
+      "mac": "Ctrl+C"
+    },
+    {
+      "app": "Terminal",
+      "group": "Running",
+      "action": "Clear the screen",
+      "win": "Ctrl+L",
+      "mac": "Ctrl+L"
+    },
+    {
+      "app": "Terminal",
+      "group": "Running",
+      "action": "Search command history",
+      "win": "Ctrl+R",
+      "mac": "Ctrl+R"
+    },
+    {
+      "app": "Terminal",
+      "group": "Running",
+      "action": "Exit the shell",
+      "win": "Ctrl+D",
+      "mac": "Ctrl+D"
+    }
+  ]
+}

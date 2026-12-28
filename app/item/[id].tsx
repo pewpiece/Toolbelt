@@ -1,11 +1,16 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { CollectionPicker } from '@/features/collections/CollectionPicker';
-import { CodeBlock } from '@/features/items/CodeBlock';
-import { Button, Chip, EmptyState, ErrorState } from '@/features/common/ui';
+import { T } from '@/features/common/Typography';
+import { Button, Chip, EmptyState, ErrorState, Screen } from '@/features/common/ui';
+import { ScreenHeader } from '@/features/common/ScreenHeader';
 import { useQuery } from '@/features/common/useQuery';
+import { CodeStrip } from '@/features/items/CodeStrip';
+import { NoteCard } from '@/features/library/NoteCard';
+import { BookmarkButton } from '@/features/saved/BookmarkButton';
+import { MyNotes } from '@/features/saved/MyNotes';
 import { useTheme } from '@/features/settings/theme';
 import { useCopy } from '@/store/copy';
 import { useLibrary } from '@/store/library';
@@ -28,19 +33,33 @@ export default function ItemDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const itemId = Number(id);
   const router = useRouter();
-  const { colors, font } = useTheme();
+  const { space } = useTheme();
   const bump = useLibrary((s) => s.bump);
   const requestCopy = useCopy((s) => s.requestCopy);
   const [picking, setPicking] = useState(false);
   const { data, error, reload } = useQuery(() => {
     const repos = getRepos();
-    return { item: repos.items.get(itemId), collections: repos.collections.list(), memberIds: repos.collections.forItem(itemId).map((c) => c.id) };
+    const item = repos.items.get(itemId);
+    return {
+      item,
+      packName: item?.packId ? (repos.packs.get(item.packId)?.name ?? null) : null,
+      notes: item ? repos.library.notesForItem(item) : [],
+      collections: repos.collections.list(),
+      memberIds: repos.collections.forItem(itemId).map((c) => c.id),
+    };
   }, itemId);
 
   if (error) return <ErrorState message={error} onRetry={reload} />;
   if (data === undefined) return null;
-  const { item, collections, memberIds } = data;
-  if (item === null) return <EmptyState title="Item not found" hint="It may have been deleted." />;
+  const { item, packName, notes, collections, memberIds } = data;
+  if (item === null) {
+    return (
+      <Screen>
+        <ScreenHeader />
+        <EmptyState title="Item not found" hint="It may have been deleted." />
+      </Screen>
+    );
+  }
 
   function togglePin() {
     getRepos().items.setPinned(item!.id, !item!.pinned);
@@ -64,43 +83,61 @@ export default function ItemDetail() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: '' }} />
-      <Text style={{ color: colors.text, fontSize: font.title, fontWeight: '700' }} accessibilityRole="header">
-        {item.title}
-      </Text>
-      <View style={styles.meta}>
-        <Chip label={item.type} />
-        {item.language ? <Chip label={item.language} /> : null}
-        {item.source !== 'user' ? <Chip label={item.source} /> : null}
-      </View>
-
-      <Button label="Copy" onPress={() => requestCopy(item)} testID="copy-button" style={styles.copy} />
-
-      {item.description ? (
-        <Text style={{ color: colors.text, fontSize: font.body, marginBottom: 14 }}>{item.description}</Text>
-      ) : null}
-
-      <CodeBlock code={item.body} language={item.language} />
-
-      {item.tags.length > 0 ? (
-        <View style={[styles.meta, { marginTop: 14 }]}>
-          {item.tags.map((t) => (
-            <Chip key={t} label={`#${t}`} onPress={() => router.push({ pathname: '/', params: { tag: t } })} />
-          ))}
+    <Screen>
+      <ScreenHeader eyebrow={packName ?? 'Your command'} right={<BookmarkButton type="item" id={item.id} />} />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: space.xl, paddingBottom: space.huge * 2 }}>
+        <T variant="h1" accessibilityRole="header">
+          {item.title}
+        </T>
+        <View style={[styles.meta, { marginTop: space.sm }]}>
+          <Chip label={item.type} />
+          {item.language ? <Chip label={item.language} /> : null}
+          {item.source !== 'user' ? <Chip label={`from ${item.source}`} /> : null}
         </View>
-      ) : null}
 
-      <Text style={{ color: colors.muted, fontSize: font.small, marginTop: 14 }}>
-        {formatLastUsed(item.lastUsedAt)} · copied {item.useCount} {item.useCount === 1 ? 'time' : 'times'}
-      </Text>
+        {item.description ? (
+          <T variant="reading" style={{ marginTop: space.md }}>
+            {item.description}
+          </T>
+        ) : null}
 
-      <View style={styles.actions}>
-        <Button label={item.pinned ? 'Unpin' : 'Pin'} variant="secondary" onPress={togglePin} style={styles.action} testID="pin-button" />
-        <Button label="Collections" variant="secondary" onPress={() => setPicking(true)} style={styles.action} testID="collections-button" />
-        <Button label="Edit" variant="secondary" onPress={() => router.push({ pathname: '/item/edit', params: { id: String(item.id) } })} style={styles.action} />
-        <Button label="Delete" variant="danger" onPress={confirmDelete} style={styles.action} />
-      </View>
+        <View style={{ marginTop: space.lg }}>
+          <CodeStrip code={item.body} language={item.language} prompt={item.type === 'command' && !item.body.includes('\n')} selectable />
+        </View>
+        <Button label="Copy" onPress={() => requestCopy(item)} testID="copy-button" style={{ marginTop: space.lg }} />
+
+        {item.tags.length > 0 ? (
+          <View style={[styles.meta, { marginTop: space.lg }]}>
+            {item.tags.map((t) => (
+              <Chip key={t} label={`#${t}`} onPress={() => router.push({ pathname: '/library', params: { q: t } })} />
+            ))}
+          </View>
+        ) : null}
+
+        <T variant="small" color="muted" style={{ marginTop: space.md }}>
+          {formatLastUsed(item.lastUsedAt)} · copied {item.useCount} {item.useCount === 1 ? 'time' : 'times'}
+        </T>
+
+        {notes.length > 0 ? (
+          <View style={{ marginTop: space.xxl }}>
+            <T variant="h3" accessibilityRole="header" style={{ marginBottom: space.md }}>
+              Understand it
+            </T>
+            {notes.map((n) => (
+              <NoteCard key={n.id} note={n} onPress={(note) => router.push({ pathname: '/note/[slug]', params: { slug: note.slug } })} />
+            ))}
+          </View>
+        ) : null}
+
+        <MyNotes type="item" id={item.id} />
+
+        <View style={[styles.actions, { marginTop: space.xxl, gap: space.sm }]}>
+          <Button label={item.pinned ? 'Unpin' : 'Pin'} variant="secondary" onPress={togglePin} style={styles.action} testID="pin-button" />
+          <Button label="Collections" variant="secondary" onPress={() => setPicking(true)} style={styles.action} testID="collections-button" />
+          <Button label="Edit" variant="secondary" onPress={() => router.push({ pathname: '/item/edit', params: { id: String(item.id) } })} style={styles.action} />
+          <Button label="Delete" variant="danger" onPress={confirmDelete} style={styles.action} />
+        </View>
+      </ScrollView>
       <CollectionPicker
         visible={picking}
         collections={collections}
@@ -119,14 +156,12 @@ export default function ItemDetail() {
         }}
         onClose={() => setPicking(false)}
       />
-    </ScrollView>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, paddingBottom: 60 },
-  meta: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 },
-  copy: { marginVertical: 16, paddingVertical: 18 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 22 },
-  action: { flexGrow: 1, minWidth: '45%', marginRight: 8, marginBottom: 8 },
+  meta: { flexDirection: 'row', flexWrap: 'wrap' },
+  actions: { flexDirection: 'row', flexWrap: 'wrap' },
+  action: { flexGrow: 1, minWidth: '45%' },
 });

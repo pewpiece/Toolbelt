@@ -1,0 +1,524 @@
+{
+  "id": "books",
+  "version": "1",
+  "topic": {
+    "slug": "books",
+    "title": "Books",
+    "tagline": "Short, honest summaries",
+    "glyph": "Aa",
+    "kind": "books",
+    "position": 7
+  },
+  "books": [
+    {
+      "slug": "deep-work",
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "category": "Focus",
+      "cover": "#3B4A6B",
+      "oneLine": "Focused, uninterrupted work is rare and valuable, and you can train for it.",
+      "audience": "Anyone whose job happens on a screen",
+      "keyIdeas": [
+        "Deep work means demanding tasks done without distraction",
+        "Shallow work such as email fills time but builds little",
+        "Schedule focus blocks and protect them",
+        "Plan the end of your day so rest is real",
+        "Limit social media to what clearly helps you"
+      ],
+      "apply": "Block one 90-minute focus session tomorrow, phone in another room."
+    },
+    {
+      "slug": "atomic-habits",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "category": "Habits",
+      "cover": "#5A3E36",
+      "oneLine": "Small habits repeated daily add up, and you change them by changing your surroundings and identity.",
+      "audience": "Anyone trying to build or drop a habit",
+      "keyIdeas": [
+        "Improve by one percent at a time",
+        "Make a habit obvious, attractive, easy and satisfying",
+        "Attach a new habit to an existing one",
+        "Design your space to make good choices easy",
+        "Think of who you want to be, not only what you want to get"
+      ],
+      "apply": "Pick one habit and attach it to something you already do every morning."
+    },
+    {
+      "slug": "pragmatic-programmer",
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt and David Thomas",
+      "category": "Craft",
+      "cover": "#2F5D50",
+      "oneLine": "A collection of practical habits for becoming a careful, adaptable programmer.",
+      "audience": "Students and working developers",
+      "keyIdeas": [
+        "Take responsibility for your work",
+        "Do not repeat yourself",
+        "Keep your tools sharp and learn continuously",
+        "Make small changes that you can undo",
+        "Write code that is easy to change"
+      ],
+      "apply": "Choose one tool you use daily, such as your editor, and learn five new features."
+    },
+    {
+      "slug": "clean-code",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "category": "Craft",
+      "cover": "#6B3A4A",
+      "oneLine": "Readable code is a professional duty, and small habits make it so.",
+      "audience": "Developers who want tidier code",
+      "keyIdeas": [
+        "Choose names that reveal intent",
+        "Keep functions short and focused",
+        "Comments should explain why, not repeat what",
+        "Tests protect the freedom to improve code",
+        "Leave the code cleaner than you found it"
+      ],
+      "apply": "Rename three unclear variables in your last project."
+    },
+    {
+      "slug": "mythical-man-month",
+      "title": "The Mythical Man-Month",
+      "author": "Fred Brooks",
+      "category": "Craft",
+      "cover": "#4A4A6A",
+      "oneLine": "Adding people to a late project makes it later, because communication has a cost.",
+      "audience": "Team leads and curious developers",
+      "keyIdeas": [
+        "People and months are not interchangeable",
+        "Communication grows faster than the team",
+        "Keep a project's design coherent with a small group of minds",
+        "Plan to throw the first version away",
+        "There is no single trick that makes software easy"
+      ],
+      "apply": "Before adding a person to a late task, list what they would need to learn first."
+    },
+    {
+      "slug": "designing-data-intensive-applications",
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "category": "Craft",
+      "cover": "#5C4B2E",
+      "oneLine": "A guided tour of how databases and data systems work, and what trade-offs they make.",
+      "audience": "Developers moving into backend and data work",
+      "keyIdeas": [
+        "Reliability, scalability and maintainability are the goals",
+        "Storage engines differ in how they read and write",
+        "Copying data brings consistency trade-offs",
+        "Streams and batches process data in different ways",
+        "Every design is a set of trade-offs, not a perfect answer"
+      ],
+      "apply": "Draw how data flows through one system you use, from request to disk."
+    },
+    {
+      "slug": "philosophy-of-software-design",
+      "title": "A Philosophy of Software Design",
+      "author": "John Ousterhout",
+      "category": "Craft",
+      "cover": "#2E4A5C",
+      "oneLine": "Complexity is the enemy, and good design hides it behind simple interfaces.",
+      "audience": "Developers who want better structure",
+      "keyIdeas": [
+        "Complexity builds up from many small decisions",
+        "Deep modules have simple interfaces and rich behaviour",
+        "Design it twice before choosing",
+        "Write comments that describe what code cannot",
+        "Invest a little in design every day"
+      ],
+      "apply": "Before writing a function, sketch two different ways it could be shaped."
+    },
+    {
+      "slug": "refactoring",
+      "title": "Refactoring",
+      "author": "Martin Fowler",
+      "category": "Craft",
+      "cover": "#4F3F63",
+      "oneLine": "Improve the structure of code in small, safe steps without changing what it does.",
+      "audience": "Developers working in existing code",
+      "keyIdeas": [
+        "Refactor in small steps with tests running",
+        "Code smells point to where to look",
+        "Rename, extract and move are the basic moves",
+        "Do not mix refactoring with new features in one change",
+        "Make the change easy, then make the easy change"
+      ],
+      "apply": "Pick one long function and extract one clearly named helper from it."
+    },
+    {
+      "slug": "make-it-stick",
+      "title": "Make It Stick",
+      "author": "Peter Brown, Henry Roediger and Mark McDaniel",
+      "category": "Learning",
+      "cover": "#3B4A6B",
+      "oneLine": "Learning that feels hard, such as recall and spacing, lasts longer than rereading.",
+      "audience": "Students and teachers",
+      "keyIdeas": [
+        "Testing yourself beats rereading",
+        "Space practice over days, not one night",
+        "Mix topics rather than blocking them",
+        "Struggle that you can overcome strengthens memory",
+        "Explain ideas in your own words"
+      ],
+      "apply": "Close your notes and write what you remember of today's lesson."
+    },
+    {
+      "slug": "ultralearning",
+      "title": "Ultralearning",
+      "author": "Scott Young",
+      "category": "Learning",
+      "cover": "#5A3E36",
+      "oneLine": "Aggressive, self-directed projects can teach hard skills much faster than usual.",
+      "audience": "Self-taught learners",
+      "keyIdeas": [
+        "Research how to learn the skill before starting",
+        "Focus time on the hardest, most useful parts",
+        "Practise exactly what you need to perform",
+        "Seek feedback even when it stings",
+        "Test your memory and your understanding directly"
+      ],
+      "apply": "Choose a skill and plan a four-week project with a clear, testable result."
+    },
+    {
+      "slug": "mind-for-numbers",
+      "title": "A Mind for Numbers",
+      "author": "Barbara Oakley",
+      "category": "Learning",
+      "cover": "#2F5D50",
+      "oneLine": "Using focused and relaxed thinking in turn helps you master maths and science.",
+      "audience": "Students who find technical subjects hard",
+      "keyIdeas": [
+        "Focused and diffuse modes are both useful",
+        "Chunking small ideas builds understanding",
+        "Practise to make steps automatic",
+        "Take breaks and sleep to let ideas settle",
+        "Procrastination can be managed with short timers"
+      ],
+      "apply": "Work in 25-minute sessions with a short break after each."
+    },
+    {
+      "slug": "how-to-take-smart-notes",
+      "title": "How to Take Smart Notes",
+      "author": "Sönke Ahrens",
+      "category": "Learning",
+      "cover": "#6B3A4A",
+      "oneLine": "Notes become powerful when you write them in your own words and link them to each other.",
+      "audience": "Students, writers and researchers",
+      "keyIdeas": [
+        "Write notes as ideas, not quotes",
+        "Link each new note to ones you already have",
+        "Writing is part of thinking, not only the end result",
+        "Keep a simple, steady workflow",
+        "Review and connect notes often"
+      ],
+      "apply": "After reading today, write three notes in your own words and link each to an older one."
+    },
+    {
+      "slug": "thinking-fast-and-slow",
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "category": "Thinking",
+      "cover": "#4A4A6A",
+      "oneLine": "The mind has a fast, intuitive mode and a slow, careful one, and each makes typical mistakes.",
+      "audience": "Anyone who makes decisions",
+      "keyIdeas": [
+        "Quick intuition is often right, and sometimes badly wrong",
+        "Anchors and framing change our judgement",
+        "We are overconfident about what we know",
+        "Losses feel stronger than gains",
+        "Slow down for important, unfamiliar decisions"
+      ],
+      "apply": "Before a big decision, write down your first instinct and then your reasons."
+    },
+    {
+      "slug": "crucial-conversations",
+      "title": "Crucial Conversations",
+      "author": "Kerry Patterson and others",
+      "category": "Communication",
+      "cover": "#5C4B2E",
+      "oneLine": "When stakes are high and views differ, calm skills make the conversation productive.",
+      "audience": "People who dread hard talks",
+      "keyIdeas": [
+        "Start with the result you want for everyone",
+        "Notice when you slip into silence or attack",
+        "Make it safe so others can speak openly",
+        "Separate facts from the story you tell yourself",
+        "Agree on who does what and by when"
+      ],
+      "apply": "Prepare one difficult talk: write the shared goal and one calm opening sentence."
+    },
+    {
+      "slug": "how-to-win-friends",
+      "title": "How to Win Friends and Influence People",
+      "author": "Dale Carnegie",
+      "category": "Communication",
+      "cover": "#2E4A5C",
+      "oneLine": "Genuine interest in others and respect in your words open doors.",
+      "audience": "Anyone who works with people",
+      "keyIdeas": [
+        "Show real interest in the other person",
+        "Remember and use people's names",
+        "Avoid arguing and criticising in public",
+        "Let others feel their ideas matter",
+        "Begin with praise that is honest"
+      ],
+      "apply": "In your next conversation, ask two questions about the other person before talking about yourself."
+    },
+    {
+      "slug": "never-split-the-difference",
+      "title": "Never Split the Difference",
+      "author": "Chris Voss",
+      "category": "Communication",
+      "cover": "#4F3F63",
+      "oneLine": "Negotiation works best when you listen closely and ask questions that let the other side help solve the problem.",
+      "audience": "Anyone who negotiates, even informally",
+      "keyIdeas": [
+        "Listen and show you understand",
+        "Ask how or what questions to share the problem",
+        "Label feelings to calm a situation",
+        "Aim for agreement both sides will actually keep",
+        "Prepare and learn the other side's needs"
+      ],
+      "apply": "Next time you disagree, repeat back their last few words before replying."
+    },
+    {
+      "slug": "nonviolent-communication",
+      "title": "Nonviolent Communication",
+      "author": "Marshall Rosenberg",
+      "category": "Communication",
+      "cover": "#3B4A6B",
+      "oneLine": "Say what you observe, feel and need, and ask clearly, without blame.",
+      "audience": "People who want kinder, clearer talk",
+      "keyIdeas": [
+        "Separate observation from judgement",
+        "Name your feeling and the need behind it",
+        "Make a specific, doable request",
+        "Listen for the other person's needs",
+        "Empathy often matters more than advice"
+      ],
+      "apply": "Rewrite one complaint as: what I saw, how I felt, what I need, what I ask."
+    },
+    {
+      "slug": "made-to-stick",
+      "title": "Made to Stick",
+      "author": "Chip Heath and Dan Heath",
+      "category": "Communication",
+      "cover": "#5A3E36",
+      "oneLine": "Ideas stick when they are simple, surprising, concrete, believable, emotional and told as stories.",
+      "audience": "Teachers, marketers and presenters",
+      "keyIdeas": [
+        "Find the core of your message",
+        "Surprise to get attention",
+        "Use concrete details people can picture",
+        "Support claims with credible facts",
+        "Wrap the message in a short story"
+      ],
+      "apply": "Reduce your current project to one sentence a ten-year-old would understand."
+    },
+    {
+      "slug": "talk-like-ted",
+      "title": "Talk Like TED",
+      "author": "Carmine Gallo",
+      "category": "Presentation",
+      "cover": "#2F5D50",
+      "oneLine": "The most loved talks share a handful of habits, such as emotion, novelty and short length.",
+      "audience": "Anyone who gives talks",
+      "keyIdeas": [
+        "Tell stories to connect",
+        "Teach something new",
+        "Keep talks short and focused",
+        "Practise until delivery feels natural",
+        "Show passion for the topic"
+      ],
+      "apply": "Pick one story from your life that explains your topic and open with it."
+    },
+    {
+      "slug": "presentation-zen",
+      "title": "Presentation Zen",
+      "author": "Garr Reynolds",
+      "category": "Presentation",
+      "cover": "#6B3A4A",
+      "oneLine": "Simple, restrained slides with strong images let the speaker and the message take centre stage.",
+      "audience": "Anyone building slides",
+      "keyIdeas": [
+        "Plan on paper before opening slides",
+        "Use fewer words and larger images",
+        "Leave empty space on purpose",
+        "Prepare handouts for detail",
+        "Be present and speak to people, not the screen"
+      ],
+      "apply": "Redo your busiest slide so it holds one image and one short sentence."
+    },
+    {
+      "slug": "storytelling-with-data",
+      "title": "Storytelling with Data",
+      "author": "Cole Nussbaumer Knaflic",
+      "category": "Presentation",
+      "cover": "#4A4A6A",
+      "oneLine": "Charts should be chosen and trimmed so the audience sees the point at once.",
+      "audience": "Analysts and students presenting numbers",
+      "keyIdeas": [
+        "Know your audience and your main point",
+        "Choose a chart that fits the message",
+        "Remove clutter that adds nothing",
+        "Use colour and size to guide the eye",
+        "Tell the story with a clear beginning, middle and end"
+      ],
+      "apply": "Take one chart you made and delete everything that is not needed to see the point."
+    },
+    {
+      "slug": "show-your-work",
+      "title": "Show Your Work!",
+      "author": "Austin Kleon",
+      "category": "Careers",
+      "cover": "#5C4B2E",
+      "oneLine": "Share your process in small pieces, and people will find you and your work.",
+      "audience": "Students and early-career creators",
+      "keyIdeas": [
+        "Share what you learn along the way",
+        "Be a good citizen of your field",
+        "Tell stories about your work",
+        "Teach what you know",
+        "Keep a record of what you make"
+      ],
+      "apply": "Post or write one small thing this week about what you are learning."
+    },
+    {
+      "slug": "range",
+      "title": "Range",
+      "author": "David Epstein",
+      "category": "Careers",
+      "cover": "#2E4A5C",
+      "oneLine": "Wide experience often beats early narrow focus, especially in a changing world.",
+      "audience": "Students choosing a path",
+      "keyIdeas": [
+        "Sampling different fields helps you find a fit",
+        "Analogies from other areas solve new problems",
+        "Slow, struggling learning can last longer",
+        "Specialising early suits only some fields",
+        "Late starters often catch up"
+      ],
+      "apply": "Try one short project outside your main subject this month."
+    },
+    {
+      "slug": "hands-on-machine-learning",
+      "title": "Hands-On Machine Learning",
+      "author": "Aurélien Géron",
+      "category": "AI and ML",
+      "cover": "#4F3F63",
+      "oneLine": "A practical route into machine learning with working code from simple models to neural networks.",
+      "audience": "Students who can already write Python",
+      "keyIdeas": [
+        "Start by framing the problem and the data",
+        "Build a simple baseline first",
+        "Evaluate on data the model has not seen",
+        "Tune carefully and avoid overfitting",
+        "Move from classic models to deep learning step by step"
+      ],
+      "apply": "Train a simple model on a small public dataset and report one honest score."
+    },
+    {
+      "slug": "deep-learning-book",
+      "title": "Deep Learning",
+      "author": "Ian Goodfellow, Yoshua Bengio and Aaron Courville",
+      "category": "AI and ML",
+      "cover": "#3B4A6B",
+      "oneLine": "A thorough, mathematical textbook on how deep neural networks work.",
+      "audience": "Advanced students with maths background",
+      "keyIdeas": [
+        "Covers the maths needed for deep learning",
+        "Explains networks, training and regularisation",
+        "Discusses convolution and sequence models",
+        "Treats optimisation in depth",
+        "Best read slowly, alongside practice"
+      ],
+      "apply": "Read one chapter on a topic you already use, and write a one-page summary."
+    },
+    {
+      "slug": "ai-modern-approach",
+      "title": "Artificial Intelligence: A Modern Approach",
+      "author": "Stuart Russell and Peter Norvig",
+      "category": "AI and ML",
+      "cover": "#5A3E36",
+      "oneLine": "The standard university overview of the whole field of AI, from search to learning to ethics.",
+      "audience": "Students wanting the full picture",
+      "keyIdeas": [
+        "Defines AI as building agents that act well",
+        "Covers search, logic and planning",
+        "Treats probability and learning",
+        "Includes language and perception",
+        "Discusses safety and the wider impact"
+      ],
+      "apply": "Choose one chapter on a topic that interests you and try its exercises."
+    },
+    {
+      "slug": "alignment-problem",
+      "title": "The Alignment Problem",
+      "author": "Brian Christian",
+      "category": "AI and ML",
+      "cover": "#2F5D50",
+      "oneLine": "How machine learning systems end up doing things we did not intend, and what researchers do about it.",
+      "audience": "Curious readers, no heavy maths needed",
+      "keyIdeas": [
+        "Learned systems can pick up hidden biases",
+        "Rewards can be gamed in surprising ways",
+        "Humans teaching by example is hard to get right",
+        "Fairness and safety are open problems",
+        "Understanding models helps trust them"
+      ],
+      "apply": "Find one real example of an AI error and ask what the system was actually rewarded for."
+    },
+    {
+      "slug": "weapons-of-math-destruction",
+      "title": "Weapons of Math Destruction",
+      "author": "Cathy O'Neil",
+      "category": "AI and ML",
+      "cover": "#6B3A4A",
+      "oneLine": "Opaque, large-scale models can harm people when nobody checks their effects.",
+      "audience": "Anyone who builds or is judged by algorithms",
+      "keyIdeas": [
+        "Opaque models are hard to challenge",
+        "Poor proxies can encode unfairness",
+        "Feedback loops can make problems worse",
+        "Scale multiplies the harm",
+        "Ask who is affected and who checks the model"
+      ],
+      "apply": "For a model you use, write who benefits, who is harmed and how it is checked."
+    },
+    {
+      "slug": "meditations",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "category": "Reflection",
+      "cover": "#4A4A6A",
+      "oneLine": "A Roman emperor's private notes on staying calm, doing your duty and facing what you cannot control.",
+      "audience": "Anyone who wants steadiness",
+      "keyIdeas": [
+        "Focus on what is within your control",
+        "Accept what happens with a clear mind",
+        "Act for the common good",
+        "Remember that time is short",
+        "Begin each day by preparing for difficulty"
+      ],
+      "apply": "Each morning write down one thing you control today and one you do not."
+    },
+    {
+      "slug": "so-good-they-cant-ignore-you",
+      "title": "So Good They Can't Ignore You",
+      "author": "Cal Newport",
+      "category": "Careers",
+      "cover": "#5C4B2E",
+      "oneLine": "Skill, not passion alone, builds a work life you love.",
+      "audience": "Students and early-career workers",
+      "keyIdeas": [
+        "Passion often follows skill",
+        "Practise deliberately to become rare and valuable",
+        "Use that skill to gain control and choice",
+        "Look for a small, concrete way to be useful",
+        "Be patient and keep improving"
+      ],
+      "apply": "Choose one skill valued in your field and plan deliberate practice for it."
+    }
+  ]
+}

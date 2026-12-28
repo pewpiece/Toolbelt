@@ -1,0 +1,94 @@
+{
+  "id": "glossary-extra",
+  "version": "1",
+  "terms": [
+    {
+      "term": "Algorithm",
+      "definition": "A step-by-step set of instructions for solving a problem or doing a task."
+    },
+    {
+      "term": "Dataset",
+      "definition": "A collection of examples, usually stored as a table, used to train or test a model."
+    },
+    {
+      "term": "Classification",
+      "definition": "A task where the answer is a category, such as spam or not spam."
+    },
+    {
+      "term": "Regression",
+      "definition": "A task where the answer is a number, such as a price or a temperature."
+    },
+    {
+      "term": "Cross-validation",
+      "definition": "Testing a model several times, each time holding out a different part of the data."
+    },
+    {
+      "term": "Baseline",
+      "definition": "A simple first model whose score every later model must beat."
+    },
+    {
+      "term": "Accuracy",
+      "definition": "The share of all predictions that were correct."
+    },
+    {
+      "term": "Confusion matrix",
+      "definition": "A small table that counts correct and wrong predictions for each class."
+    },
+    {
+      "term": "Inference",
+      "definition": "Using a trained model to make a prediction or write an answer."
+    },
+    {
+      "term": "GPU",
+      "definition": "A chip built to do many calculations at once, widely used to train and run AI models."
+    },
+    {
+      "term": "Open source",
+      "definition": "Software whose code is shared publicly so anyone can read, use and improve it."
+    },
+    {
+      "term": "Refactoring",
+      "definition": "Improving the structure of code without changing what it does."
+    },
+    {
+      "term": "Unit test",
+      "definition": "A small automated check of one piece of code, such as a single function."
+    },
+    {
+      "term": "Cache",
+      "definition": "A temporary store of results kept nearby so they can be reused quickly."
+    },
+    {
+      "term": "Database",
+      "definition": "An organised store of data that programs can read and change reliably."
+    },
+    {
+      "term": "Latency",
+      "definition": "The delay between asking for something and getting the answer."
+    },
+    {
+      "term": "Framework",
+      "definition": "A ready-made structure of code that you build your own program inside."
+    },
+    {
+      "term": "Library",
+      "definition": "A collection of ready-made code you can call from your own program."
+    },
+    {
+      "term": "Bug",
+      "definition": "A mistake in a program that makes it behave in a way nobody intended."
+    },
+    {
+      "term": "Compiler",
+      "definition": "A program that translates code you write into something a computer can run."
+    },
+    {
+      "term": "Terminal",
+      "definition": "A text window where you type commands to control the computer."
+    },
+    {
+      "term": "Shell",
+      "definition": "The program inside a terminal that reads your commands and runs them."
+    }
+  ]
+}

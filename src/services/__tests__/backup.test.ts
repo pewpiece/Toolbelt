@@ -1,5 +1,6 @@
 import { createRepos } from '@/data';
 import { createTestDb } from '@/db/testing';
+import { aiPack, readingPack } from '@/test/contentFixture';
 
 import { BackupError, backupFileName, createBackupJson, describeRestore, parseBackup, restoreBackup } from '../backup';
 
@@ -32,7 +33,7 @@ describe('backup export', () => {
   it('produces versioned JSON with packs, items, tags and collections', () => {
     const json = createBackupJson(populated());
     const data = JSON.parse(json);
-    expect(data).toMatchObject({ app: 'devcheat', formatVersion: 1 });
+    expect(data).toMatchObject({ app: 'devcheat', formatVersion: 2 });
     expect(data.packs).toHaveLength(1);
     expect(data.items).toHaveLength(3);
     expect(data.collections).toEqual([expect.objectContaining({ name: 'Exam', itemIds: expect.any(Array) })]);
@@ -120,7 +121,7 @@ describe('parseBackup validation', () => {
     ['empty file', '', /empty/],
     ['not JSON', 'hello', /not a valid JSON/],
     ['wrong app', JSON.stringify({ app: 'other', formatVersion: 1 }), /not a DevCheat backup/],
-    ['future version', JSON.stringify({ app: 'devcheat', formatVersion: 2 }), /Unsupported backup version/],
+    ['future version', JSON.stringify({ app: 'devcheat', formatVersion: 3 }), /Unsupported backup version/],
     ['missing arrays', JSON.stringify({ app: 'devcheat', formatVersion: 1 }), /missing packs, items or collections/],
     ['array root', '[]', /not a DevCheat backup/],
   ])('rejects %s', (_label, text, message) => {
@@ -157,5 +158,98 @@ describe('parseBackup validation', () => {
     const dest = createRepos(createTestDb());
     restoreBackup(dest, JSON.stringify(d), 'replace');
     expect(dest.items.list().every((i) => i.source === 'user' && i.packId === null)).toBe(true);
+  });
+});
+
+describe('backup of library data (format 2)', () => {
+  function withLibrary() {
+    const repos = populated();
+    repos.content.apply(aiPack());
+    repos.content.apply(readingPack);
+    const note = repos.library.noteBySlug('neural-networks')!;
+    repos.library.setProgress(note.id, 0.5);
+    repos.library.setDone(repos.library.noteBySlug('what-is-ai')!.id, true);
+    repos.saved.toggleBookmark('note', note.id);
+    repos.saved.toggleBookmark('quote', repos.reference.quotes()[0].id);
+    repos.saved.addNote('note', note.id, 'my annotation');
+    const mine = repos.library.createUserNote({ title: 'Study plan', body: 'Read one note a day.' });
+    repos.saved.toggleBookmark('item', repos.items.search('mine')[0].id);
+    return { repos, note, mine };
+  }
+
+  it('exports the reader\'s own notes, annotations, bookmarks and progress by stable keys, not ids', () => {
+    const { repos, mine } = withLibrary();
+    const data = JSON.parse(createBackupJson(repos));
+    expect(data.userNotes).toEqual([expect.objectContaining({ slug: mine.slug, title: 'Study plan' })]);
+    expect(data.annotations).toEqual([expect.objectContaining({ type: 'note', key: 'neural-networks', body: 'my annotation' })]);
+    expect(data.bookmarks.map((b: { type: string; key: string }) => `${b.type}:${b.key}`).sort()).toEqual([
+      expect.stringMatching(/^item:::Mine::\d+$/),
+      'note:neural-networks',
+      'quote:lovelace-loom',
+    ]);
+    expect(data.progress.map((p: { noteSlug: string; status: string }) => `${p.noteSlug}:${p.status}`).sort()).toEqual(['neural-networks:reading', 'what-is-ai:done']);
+    // built-in notes, books and quotes ship with the app and are not duplicated in backups
+    expect(JSON.stringify(data)).not.toContain('Jacquard loom');
+  });
+
+  it('restores all of it onto a fresh install with the same built-in content', () => {
+    const { repos, mine } = withLibrary();
+    const json = createBackupJson(repos);
+    const dest = createRepos(createTestDb());
+    dest.content.apply(aiPack());
+    dest.content.apply(readingPack);
+    const summary = restoreBackup(dest, json, 'replace');
+    expect(summary).toMatchObject({ notesAdded: 1, bookmarksAdded: 3 });
+    expect(dest.library.noteBySlug(mine.slug)).toMatchObject({ title: 'Study plan', source: 'user' });
+    const note = dest.library.noteBySlug('neural-networks')!;
+    expect(dest.saved.isBookmarked('note', note.id)).toBe(true);
+    expect(dest.saved.notesFor('note', note.id).map((n) => n.body)).toEqual(['my annotation']);
+    expect(dest.library.progress(note.id)).toMatchObject({ status: 'reading', percent: 0.5 });
+    expect(dest.library.progress(dest.library.noteBySlug('what-is-ai')!.id).status).toBe('done');
+    expect(dest.saved.saved('item')).toHaveLength(1);
+    expect(describeRestore(summary)).toContain('1 of your notes');
+  });
+
+  it('replace wipes the reader\'s old library data but keeps built-in content', () => {
+    const { repos } = withLibrary();
+    const json = createBackupJson(repos);
+    const dest = createRepos(createTestDb());
+    dest.content.apply(aiPack());
+    dest.library.createUserNote({ title: 'Old', body: 'old note' });
+    dest.saved.toggleBookmark('note', dest.library.noteBySlug('transformers')!.id);
+    restoreBackup(dest, json, 'replace');
+    expect(dest.library.userNotes().map((n) => n.title)).toEqual(['Study plan']);
+    expect(dest.saved.saved('note').map((s) => s.title)).toEqual(['Neural networks']);
+    expect(dest.library.noteBySlug('transformers')).not.toBeNull();
+  });
+
+  it('merge never undoes progress already on the device and does not duplicate notes or annotations', () => {
+    const { repos } = withLibrary();
+    const json = createBackupJson(repos);
+    const dest = createRepos(createTestDb());
+    dest.content.apply(aiPack());
+    dest.library.setDone(dest.library.noteBySlug('neural-networks')!.id, true);
+    restoreBackup(dest, json, 'merge');
+    restoreBackup(dest, json, 'merge');
+    expect(dest.library.progress(dest.library.noteBySlug('neural-networks')!.id).status).toBe('done');
+    expect(dest.library.userNotes()).toHaveLength(1);
+    expect(dest.saved.allAnnotations()).toHaveLength(1);
+    expect(dest.saved.saved('note')).toHaveLength(1);
+  });
+
+  it('still reads a v1.0 backup (format 1, no library data)', () => {
+    const repos = populated();
+    const v1 = JSON.parse(createBackupJson(repos));
+    v1.formatVersion = 1;
+    for (const k of ['userNotes', 'annotations', 'bookmarks', 'progress']) delete v1[k];
+    const dest = createRepos(createTestDb());
+    expect(restoreBackup(dest, JSON.stringify(v1), 'replace')).toMatchObject({ itemsAdded: 3, notesAdded: 0, bookmarksAdded: 0 });
+  });
+
+  it('rejects malformed library sections with a pointed message', () => {
+    const data = JSON.parse(createBackupJson(populated()));
+    expect(() => parseBackup(JSON.stringify({ ...data, bookmarks: [{ type: 'planet', key: 'x', createdAt: 1 }] }))).toThrow(/bookmarks\[0\] has an unknown type/);
+    expect(() => parseBackup(JSON.stringify({ ...data, progress: [{ noteSlug: 'a', status: 'maybe', percent: 0, updatedAt: 1 }] }))).toThrow(/progress\[0\] has an unknown status/);
+    expect(() => parseBackup(JSON.stringify({ ...data, userNotes: 'nope' }))).toThrow(/"userNotes" must be a list/);
   });
 });
