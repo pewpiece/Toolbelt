@@ -106,3 +106,18 @@ Decisions made while building DevCheat without asking questions, with the reason
 - Database and repository tests run against real SQLite (`better-sqlite3`, FTS5 enabled), not mocks.
 - Screen tests use React Native Testing Library with a small `expo-router` stand-in (`src/test/expoRouterMock.tsx`).
 - `testTimeout` is 30 s because the first React Native test on a cold transform cache (CI) takes several seconds.
+
+## v1.1: "Paper & Ink" reading app
+
+- **Home is a browse feed**, not a command list. Commands stay (all 660) and are restyled as "slips", and each is linked to the
+  notes that explain it. Design lives in `DESIGN.md`.
+- **Content ships inside the app** (`assets/content/*.json`), validated by tests, and is installed or updated on launch by version.
+  Your own notes, bookmarks, annotations and reading progress are in separate tables and are never touched by updates.
+- **Search is one unified FTS5 table** (`library_fts`) kept in step by triggers, across notes, commands, shortcuts, books, quotes and terms.
+- **Backup format v2** carries your own notes, annotations, bookmarks and progress by stable keys (slug or key, not row ids);
+  v1 backups still restore.
+- **Fonts: IBM Plex** (OFL, bundled, about 1 MB) so the look is the same offline on every phone.
+- **Quotes use a separate full-screen page** with its own canvas colours; its tab only navigates.
+- **Quotes and attributions**: only well-documented lines with a named source; doubtful or often misattributed quotes were left out.
+  The set is 92 quotes, not the 150 first planned.
+- **AI topics are flagged "fast moving"**, because tools change quickly; notes teach the ideas, not product details.

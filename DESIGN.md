@@ -40,7 +40,7 @@ Syntax colours inside code strips: prompt `#7FD1C7`, flags `#9CC8F2`, comments `
 
 **Quotes canvases** (own palette, text `#F2EBDD`, accent gold `#E3B964`, muted `#BDB39C`; all AA):
 dusk `#243447` (All, Focus), moss `#2C4538` (Craft), clay `#51352C` (Resilience), plum `#3A2D4A` (Learning),
-slate `#2B313C` (Tech), sand-ink `#3B3326` (Reflection). Slight gradient to a darker shade of the same colour.
+slate `#2B313C` (Tech), sand-ink `#3B3326` (Reflection). Each canvas is a flat colour (a gradient was dropped to keep the page calm and the code small).
 
 ## 2. Type
 One family, **IBM Plex** (SIL OFL licence, bundled in the app so it works offline; six TrueType files, about 1 MB before the APK's own compression).
