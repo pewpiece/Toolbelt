@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Toolbelt v1.1 design mockups</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Plex Serif";font-weight:400;font-style:normal;src:url(fonts/ibm-plex-serif-latin-400-normal.woff2)}
+@font-face{font-family:"Plex Serif";font-weight:400;font-style:italic;src:url(fonts/ibm-plex-serif-latin-400-italic.woff2)}
+@font-face{font-family:"Plex Serif";font-weight:600;font-style:normal;src:url(fonts/ibm-plex-serif-latin-600-normal.woff2)}
+@font-face{font-family:"Plex Serif";font-weight:600;font-style:italic;src:url(fonts/ibm-plex-serif-latin-600-italic.woff2)}
+@font-face{font-family:"Plex Sans";font-weight:400;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Plex Sans";font-weight:500;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:"Plex Sans";font-weight:600;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Plex Mono";font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:"Plex Mono";font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+
+:root{--serif:"Plex Serif",Georgia,serif;--sans:"Plex Sans",system-ui,sans-serif;--mono:"Plex Mono",ui-monospace,monospace}
+.paper{--bg:#F5F0E6;--surface:#FCFAF5;--sunken:#EDE6D8;--text:#1E2430;--muted:#5A6170;--accent:#1F6F6B;--onaccent:#fff;--accent-soft:#D9EBE7;--hl:#F3E2B3;--hl-text:#5C3D05;--rule:#D8CFBD;--code:#1B2230;--code-text:#E9E4D8;--danger:#A23B2C}
+.ink{--bg:#11151C;--surface:#181D26;--sunken:#0D1117;--text:#E8E4DA;--muted:#9AA1AD;--accent:#6FC3BB;--onaccent:#0B1514;--accent-soft:#1C3A3A;--hl:#3A3016;--hl-text:#EBCB80;--rule:#2A313D;--code:#0D1117;--code-text:#E8E4DA;--danger:#E58B7B}
+
+*{box-sizing:border-box;margin:0}
+body{background:#CBC3B1;font-family:var(--sans);padding:32px;color:#222}
+h1.page{font-family:var(--serif);font-weight:600;font-size:26px;margin-bottom:4px}
+p.sub{color:#4a4538;margin-bottom:24px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,390px);gap:36px 44px;justify-content:center}
+.cap{font-size:13px;color:#3a3529;margin-top:10px;width:390px;line-height:1.45}
+.cap b{font-family:var(--serif);font-size:15px;display:block;margin-bottom:2px}
+.phone{width:390px;height:812px;border-radius:34px;overflow:hidden;position:relative;background:var(--bg);color:var(--text);box-shadow:0 18px 40px rgba(40,30,10,.28),0 0 0 8px #2a2a2a;display:flex;flex-direction:column}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;flex:none}
+.scroll{flex:1;overflow:hidden;padding:4px 20px 0;position:relative}
+.fade{position:absolute;left:0;right:0;bottom:64px;height:46px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.tabs{height:64px;flex:none;border-top:1px solid var(--rule);background:var(--surface);display:flex;justify-content:space-around;align-items:center;padding:0 6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);width:64px}
+.tab.on{color:var(--accent);font-weight:600}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.q .pill{width:44px;height:26px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;font-family:var(--serif);font-size:24px;line-height:1;color:var(--accent);padding-top:6px;margin-top:-2px;margin-bottom:-1px}
+.tab.q{color:var(--accent);font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.h-serif{font-family:var(--serif);font-weight:600}
+.search{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:11px 14px;color:var(--muted);font-size:14.5px;margin:12px 0 18px}
+.search svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sect h3{font-family:var(--serif);font-size:19px;font-weight:600}
+.sect a{font-size:12.5px;color:var(--accent);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.chip.plain{background:var(--sunken);color:var(--muted)}
+.code{background:var(--code);color:var(--code-text);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:13px;line-height:1.55;position:relative}
+.code .p{color:#7FD1C7;margin-right:8px;user-select:none}
+.code .c{color:#8A93A3}
+.code .v{background:rgba(227,185,100,.18);color:#EBCB80;border-radius:4px;padding:0 4px}
+.code .fl{color:#9CC8F2}
+.copy{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--onaccent);font-weight:600;font-size:13.5px;border-radius:10px;padding:9px 14px}
+.copy svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.iconbtn svg{width:15px;height:15px;stroke:#cfd6e2;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:5px;border-radius:3px;background:var(--sunken);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;gap:12px;overflow:hidden}
+.mini{flex:none;width:150px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.mini b{font-size:13.5px;font-weight:600;display:block;margin:6px 0 4px;line-height:1.3}
+.mini span{font-size:11.5px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.tile .g{font-family:var(--mono);font-size:15px;color:var(--accent);height:22px}
+.tile b{font-family:var(--serif);font-size:15px;font-weight:600}
+.tile span{font-size:11.5px;color:var(--muted)}
+.qteaser{border-radius:14px;padding:18px;color:#F2EBDD;background:#2B3A4D;position:relative;overflow:hidden}
+.qteaser .q{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.45}
+.qteaser small{display:block;margin-top:8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#C9BFAA}
+.qteaser .go{margin-top:12px;display:inline-block;font-size:12.5px;font-weight:600;border:1px solid rgba(242,235,221,.5);border-radius:99px;padding:6px 13px}
+.books{display:flex;gap:12px}
+.book{width:86px;height:122px;border-radius:4px 8px 8px 4px;padding:10px 9px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--serif);color:#F5EFE0;box-shadow:inset 6px 0 0 rgba(0,0,0,.18)}
+.book b{font-size:11.5px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}.book small{font-family:var(--sans);font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+
+/* reader */
+.rtop{display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px;color:var(--muted);font-size:13px}
+.prog{position:absolute;left:0;right:0;top:30px;height:3px;background:var(--sunken)}.prog i{display:block;height:100%;width:34%;background:var(--accent)}
+.reader h1{font-family:var(--serif);font-weight:600;font-size:29px;line-height:1.2;margin:8px 0 10px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;color:var(--muted);font-size:12.5px}
+.oneline{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 14px;font-family:var(--serif);font-size:16.5px;line-height:1.55;margin-bottom:18px}
+.oneline small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:4px}
+.reader h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:20px 0 8px}
+.reader p{font-family:var(--serif);font-size:17px;line-height:1.7;margin-bottom:12px}
+.term{border-bottom:1.5px dotted var(--accent);color:var(--text)}
+.margin{background:var(--hl);color:var(--hl-text);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.5;margin:14px 0}
+.margin b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.fab{position:absolute;right:16px;bottom:78px;display:flex;flex-direction:column;gap:10px}
+.fab div{width:42px;height:42px;border-radius:21px;background:var(--surface);border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--serif);font-weight:600;color:var(--text);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+
+/* command slips */
+.slip{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:13px 14px 14px;margin-bottom:12px}
+.slip.snippet{border-left-color:#B8741A}.slip.check{border-left-color:#7A5C9E}
+.slip h4{font-size:14.5px;font-weight:600;line-height:1.3}
+.slip p{font-size:12.5px;color:var(--muted);margin:3px 0 10px;line-height:1.4}
+.slip .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);flex:none;padding-top:2px}
+.seg{display:inline-flex;background:var(--sunken);border-radius:10px;padding:3px;font-size:12.5px;font-weight:500}
+.seg span{padding:6px 14px;border-radius:8px;color:var(--muted)}.seg .on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.sc{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.keys{display:flex;gap:5px;align-items:center}.keys i{font-style:normal;color:var(--muted);font-size:11px}
+kbd{font-family:var(--mono);font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--rule);border-bottom-width:3px;border-radius:7px;padding:3px 8px;min-width:26px;text-align:center;color:var(--text)}
+.filters{display:flex;gap:8px;margin:10px 0 14px;overflow:hidden}
+.f{font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--rule);background:var(--surface);white-space:nowrap}
+.f.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* quotes */
+.qphone{background:linear-gradient(170deg,#2B3A4D 0%,#1F2A38 100%);color:#F2EBDD}
+.qphone .status{color:#F2EBDD}
+.qtabs{display:flex;gap:18px;padding:6px 22px 0;font-size:13px;color:#A9A08C;overflow:hidden}
+.qtabs .on{color:#F2EBDD;border-bottom:2px solid #E3B964;padding-bottom:6px;font-weight:600}
+.qbody{flex:1;padding:0 30px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.qmark{font-family:var(--serif);font-size:96px;line-height:.6;color:#E3B964;opacity:.9;height:46px}
+.qtext{font-family:var(--serif);font-style:italic;font-size:29px;line-height:1.38;letter-spacing:-.005em}
+.qby{margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E3B964;font-weight:600}
+.qsrc{font-family:var(--serif);font-size:13.5px;color:#BDB39C;margin-top:4px;font-style:italic}
+.qactions{position:absolute;right:16px;bottom:30px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.qactions div{width:44px;height:44px;border-radius:22px;border:1px solid rgba(242,235,221,.3);display:grid;place-items:center}
+.qactions svg{width:19px;height:19px;stroke:#F2EBDD;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qfoot{flex:none;padding:0 30px 26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#A9A08C}
+.qfoot .dots{display:flex;gap:5px}.qfoot .dots i{width:5px;height:5px;border-radius:3px;background:#5d6a7a}.qfoot .dots i.on{background:#E3B964;height:5px;width:18px}
+.qnav{height:56px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:#A9A08C;font-size:13px}
+.qnav .back{display:flex;gap:6px;align-items:center;color:#F2EBDD}
+.qnav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<h1 class="page">Toolbelt v1.1: design direction "Paper &amp; Ink"</h1>
+<p class="sub">Calm, bookish, techy. IBM Plex Serif for reading, Plex Sans for the interface, Plex Mono for code. Mockups, not the app: real content, final colors and type.</p>
+<div class="grid">
+
+<!-- 1 FEED -->
+<div><div class="phone paper">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="scroll">
+  <div class="eyebrow">Monday evening</div>
+  <div class="h-serif" style="font-size:30px;line-height:1.15;margin-top:2px">What shall we<br>learn today?</div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search notes, commands, shortcuts</div>
+
+  <div class="card" style="padding:15px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow" style="color:var(--accent)">Tip of the day</span><span class="chip plain">Git · Basics</span></div>
+   <div class="h-serif" style="font-size:19px;margin:8px 0 4px">Undo a commit, keep your work</div>
+   <div style="font-family:var(--serif);font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:10px">Moves the branch back one commit but leaves your changes staged, so nothing is lost.</div>
+   <div class="code"><span class="p">$</span>git reset <span class="fl">--soft</span> HEAD~1<div class="iconbtn"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div>
+  </div>
+
+  <div class="sect"><h3>Continue learning</h3><a>All tracks</a></div>
+  <div class="card" style="display:flex;gap:14px;align-items:center">
+   <div style="flex:1"><div class="eyebrow">Track · Machine learning</div><div class="h-serif" style="font-size:16.5px;margin:3px 0 8px">Machine learning from zero</div>
+   <div class="bar"><i style="width:25%"></i></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">3 of 12 notes · next: Overfitting, explained</div></div>
+  </div>
+
+  <div class="sect"><h3>Browse by topic</h3><a>See all</a></div>
+  <div class="tiles">
+   <div class="tile"><div class="g">{ai}</div><b>AI</b><span>Basics to advanced</span></div>
+   <div class="tile"><div class="g">y = wx+b</div><b>Machine learning</b><span>Zero to evaluation</span></div>
+   <div class="tile"><div class="g">&gt;_</div><b>Developer notes</b><span>Concepts + commands</span></div>
+   <div class="tile"><div class="g">⌘ K</div><b>Shortcuts</b><span>Windows · Mac</span></div>
+  </div>
+ </div><div class="fade"></div>
+ <div class="tabs">
+  <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Feed</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</div>
+  <div class="tab q"><div class="pill">“</div>Quotes</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Settings</div>
+ </div></div>
+ <div class="cap"><b>Feed (Home)</b>Greeting, search, a tip of the day, your learning track, then topic tiles. It keeps scrolling into shelves for pinned items, books, quotes and a "more to explore" stream. Quotes has its own distinct tab.</div></div>
+
+<!-- 2 FEED 2 -->
+<div><div class="phone paper">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="scroll">
+  <div class="sect" style="margin-top:6px"><h3>Pinned</h3><a>Edit</a></div>
+  <div class="row">
+   <div class="mini"><span class="chip">Checklist</span><b>Assignment submission checklist</b><span>11 steps</span></div>
+   <div class="mini"><span class="chip">Template</span><b>STAR answer template</b><span>Interviews</span></div>
+   <div class="mini"><span class="chip">Basics</span><b>APA 7 in-text citations</b><span>Referencing</span></div>
+  </div>
+
+  <div class="sect"><h3>Quote of the day</h3><a>Open Quotes</a></div>
+  <div class="qteaser"><div class="q">“The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.”</div><small>Ada Lovelace · 1843</small><span class="go">Open Quotes →</span></div>
+
+  <div class="sect"><h3>On the bookshelf</h3><a>All books</a></div>
+  <div class="books">
+   <div class="book" style="background:#3C5A64"><small>Thinking</small><b>Thinking, Fast and Slow</b></div>
+   <div class="book" style="background:#7A4E3A"><small>Craft</small><b>The Pragmatic Program&shy;mer</b></div>
+   <div class="book" style="background:#4A4A6A"><small>Focus</small><b>Deep Work</b></div>
+   <div class="book" style="background:#5C6B3C"><small>Writing</small><b>On Writing Well</b></div>
+  </div>
+  <div style="font-size:11.5px;color:var(--muted);margin-top:8px">Short summaries in plain words: the big ideas and what to apply.</div>
+
+  <div class="sect"><h3>Quick wins</h3><a>Shuffle</a></div>
+  <div class="slip"><div class="top"><h4>Search your shell history</h4><span class="tag">Shortcut</span></div><p>Find a command you typed before.</p><div class="keys"><kbd>Ctrl</kbd><i>+</i><kbd>R</kbd></div></div>
+  <div class="slip snippet"><div class="top"><h4>What is a prompt?</h4><span class="tag">Note · 3 min</span></div><p>The plain-English idea behind talking to an AI model.</p></div>
+ </div><div class="fade"></div>
+ <div class="tabs">
+  <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Feed</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</div>
+  <div class="tab q"><div class="pill">“</div>Quotes</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Settings</div>
+ </div></div>
+ <div class="cap"><b>Feed, further down</b>Horizontal shelves keep it light: pinned, a quote teaser that opens the Quotes page, typographic book covers (no images needed), and mixed quick wins.</div></div>
+
+<!-- 3 NOTE READER -->
+<div><div class="phone paper reader">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="prog"><i></i></div>
+ <div class="scroll">
+  <div class="rtop"><span>← AI</span><span>Aa &nbsp; ☆</span></div>
+  <div class="eyebrow" style="color:var(--accent)">AI · Basics</div>
+  <h1>What is a neural network?</h1>
+  <div class="meta"><span class="chip">Basics</span><span>6 min read</span><span>·</span><span>Updated Oct 2026</span></div>
+  <div class="oneline"><small>In one line</small>A neural network is a function made of many small adjustable dials, tuned until its answers match the examples it has seen.</div>
+  <h2>Why it matters</h2>
+  <p>Almost every modern AI tool, from photo search to chat assistants, is built on one. Knowing the idea helps you judge what these tools can and cannot do.</p>
+  <h2>How it works</h2>
+  <p>Each <span class="term">weight</span> is a dial. Data flows through layers of dials, and the network compares its guess with the right answer, then nudges every dial a little to be less wrong.</p>
+  <div class="code"><span class="c"># one neuron, in Python</span><br>y = <span class="f">max</span>(0, w1*x1 + w2*x2 + b)</div>
+  <div class="margin"><b>Common mistake</b>Thinking more layers always means better. Past a point the network just memorises its examples (overfitting).</div>
+ </div><div class="fade"></div>
+ <div class="fab"><div>Aa</div></div>
+ <div class="tabs">
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Feed</div>
+  <div class="tab on"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</div>
+  <div class="tab q"><div class="pill">“</div>Quotes</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Settings</div>
+ </div></div>
+ <div class="cap"><b>Note reader</b>The new core screen. A fixed anatomy (one line, why it matters, how it works, example, common mistake) keeps every note plain and skimmable. Dotted terms open a tiny glossary. Reading progress, font size and sepia mode.</div></div>
+
+<!-- 4 COMMANDS RESTYLED -->
+<div><div class="phone paper">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="scroll">
+  <div class="rtop"><span>← Developer notes</span><span>⌕</span></div>
+  <div class="eyebrow" style="color:var(--accent)">Pack · 25 commands</div>
+  <div class="h-serif" style="font-size:27px;margin:2px 0 4px">Git</div>
+  <div style="font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.5">Branches, undo, stash, rebase, remotes. Every command comes with a plain-English line.</div>
+  <div class="filters"><span class="f on">All</span><span class="f">Undo</span><span class="f">Branches</span><span class="f">Remotes</span></div>
+
+  <div class="slip"><div class="top"><h4>New branch and switch to it</h4><span class="tag">Command</span></div><p>Create a branch from the current commit and check it out.</p>
+   <div class="code"><span class="p">$</span>git switch <span class="fl">-c</span> <span class="v">{{branch}}</span><div class="iconbtn"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div></div>
+
+  <div class="slip"><div class="top"><h4>Undo last commit, keep changes staged</h4><span class="tag">Command</span></div><p>Move HEAD back one commit; files stay staged.</p>
+   <div class="code"><span class="p">$</span>git reset <span class="fl">--soft</span> HEAD~1<div class="iconbtn"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div></div>
+
+  <div class="slip snippet"><div class="top"><h4>.gitignore patterns</h4><span class="tag">Snippet</span></div><p>Common ignore-file patterns and what they mean.</p>
+   <div class="code"><span class="c"># a directory anywhere</span><br>node_modules/<br><span class="c"># all .log files</span><br>*.log</div></div>
+
+  <div class="slip check"><div class="top"><h4>Code-review checklist</h4><span class="tag">Checklist</span></div><p>What to look at when reviewing someone else's change.</p>
+   <div style="font-size:13px;line-height:1.9">☑ Does it do what the ticket says?<br>☐ Are edge cases and errors handled?</div></div>
+ </div><div class="fade"></div>
+ <div class="tabs">
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Feed</div>
+  <div class="tab on"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</div>
+  <div class="tab q"><div class="pill">“</div>Quotes</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Settings</div>
+ </div></div>
+ <div class="cap"><b>Your 660 commands, restyled</b>"Slips": a colored left rule by type (teal command, amber snippet, violet checklist), a dark terminal strip with a <code>$</code> prompt, one-tap copy, and fill-in variables shown as amber chips. Same data, new look.</div></div>
+
+<!-- 5 SHORTCUTS -->
+<div><div class="phone paper">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="scroll">
+  <div class="rtop"><span>← Library</span><span>⌕</span></div>
+  <div class="eyebrow" style="color:var(--accent)">Laptop shortcuts</div>
+  <div class="h-serif" style="font-size:27px;margin:2px 0 10px">VS Code</div>
+  <div class="seg"><span class="on">Windows</span><span>Mac</span><span>Linux</span></div>
+  <div class="filters"><span class="f on">Essentials</span><span class="f">Editing</span><span class="f">Navigation</span><span class="f">Terminal</span></div>
+  <div class="sc"><span>Command palette</span><span class="keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>P</kbd></span></div>
+  <div class="sc"><span>Quick open file</span><span class="keys"><kbd>Ctrl</kbd><i>+</i><kbd>P</kbd></span></div>
+  <div class="sc"><span>Add next occurrence</span><span class="keys"><kbd>Ctrl</kbd><i>+</i><kbd>D</kbd></span></div>
+  <div class="sc"><span>Move line up / down</span><span class="keys"><kbd>Alt</kbd><i>+</i><kbd>↑</kbd></span></div>
+  <div class="sc"><span>Toggle terminal</span><span class="keys"><kbd>Ctrl</kbd><i>+</i><kbd>`</kbd></span></div>
+  <div class="sc"><span>Rename symbol</span><span class="keys"><kbd>F2</kbd></span></div>
+  <div class="margin" style="margin-top:16px"><b>Tip</b>Learn one new shortcut a day. The feed picks a "shortcut of the day" for you.</div>
+ </div><div class="fade"></div>
+ <div class="tabs">
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Feed</div>
+  <div class="tab on"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</div>
+  <div class="tab q"><div class="pill">“</div>Quotes</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Settings</div>
+ </div></div>
+ <div class="cap"><b>Shortcuts</b>Keycaps instead of text, grouped by app, with a Windows / Mac / Linux switch that remembers your choice.</div></div>
+
+<!-- 6 QUOTES -->
+<div><div class="phone qphone">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="qnav"><span class="back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back</span><span>Quote of the day</span></div>
+ <div class="qtabs"><span class="on">All</span><span>Focus</span><span>Craft</span><span>Learning</span><span>Resilience</span><span>Tech</span></div>
+ <div class="qbody">
+  <div class="qmark">“</div>
+  <div class="qtext">The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.</div>
+  <div class="qby">Ada Lovelace</div>
+  <div class="qsrc">Notes on the Analytical Engine, 1843</div>
+  <div class="qactions">
+   <div><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+   <div><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+  </div>
+ </div>
+ <div class="qfoot"><span>3 / 120</span><span class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></span><span>Swipe up ↑</span></div>
+ </div>
+ <div class="cap"><b>Quotes (separate page, different UI)</b>Full-bleed dusk canvas, one large italic serif quote per screen, swipe vertically. Category tabs, favourite and copy. Each category gets its own muted canvas colour. Quotes carry a source where known.</div></div>
+
+<!-- 7 INK FEED -->
+<div><div class="phone ink">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="scroll">
+  <div class="eyebrow">Monday night</div>
+  <div class="h-serif" style="font-size:30px;line-height:1.15;margin-top:2px">What shall we<br>learn today?</div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search notes, commands, shortcuts</div>
+  <div class="card" style="padding:15px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow" style="color:var(--accent)">Tip of the day</span><span class="chip plain">Git · Basics</span></div>
+   <div class="h-serif" style="font-size:19px;margin:8px 0 4px">Undo a commit, keep your work</div>
+   <div style="font-family:var(--serif);font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:10px">Moves the branch back one commit but leaves your changes staged, so nothing is lost.</div>
+   <div class="code"><span class="p">$</span>git reset <span class="fl">--soft</span> HEAD~1<div class="iconbtn"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div>
+  </div>
+  <div class="sect"><h3>Continue learning</h3><a>All tracks</a></div>
+  <div class="card"><div class="eyebrow">Track · Machine learning</div><div class="h-serif" style="font-size:16.5px;margin:3px 0 8px">Machine learning from zero</div><div class="bar"><i style="width:25%"></i></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">3 of 12 notes · next: Overfitting, explained</div></div>
+  <div class="sect"><h3>Browse by topic</h3><a>See all</a></div>
+  <div class="tiles">
+   <div class="tile"><div class="g">{ai}</div><b>AI</b><span>Basics to advanced</span></div>
+   <div class="tile"><div class="g">y = wx+b</div><b>Machine learning</b><span>Zero to evaluation</span></div>
+  </div>
+ </div><div class="fade"></div>
+ <div class="tabs">
+  <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Feed</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</div>
+  <div class="tab q"><div class="pill">“</div>Quotes</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Settings</div>
+ </div></div>
+ <div class="cap"><b>"Ink" (dark) theme</b>The same layout on a deep ink canvas with a soft teal accent. Three themes in all: Paper, Ink, and a warm Sepia reading mode. All colour pairs pass WCAG AA.</div></div>
+
+</div></body></html>
