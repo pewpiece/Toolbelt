@@ -1,4 +1,4 @@
-# DevCheat
+# PewMark
 
 An offline-first Android app that is part reference shelf, part study companion: **notes you can actually read,
 short books summaries, quotes, laptop shortcuts, and a library of reusable commands**. No backend, no account, no
@@ -62,7 +62,7 @@ Rules that matter when changing things:
 
 ## Template variables
 
-Write `{{name}}` in an item body. On **Copy**, DevCheat shows a small form with one field per
+Write `{{name}}` in an item body. On **Copy**, PewMark shows a small form with one field per
 variable and copies the filled text. Empty fields stay as `{{name}}` so a forgotten value is visible.
 
 A placeholder is `{{` + an identifier (letters, digits, underscore) + `}}`. These are deliberately
@@ -136,7 +136,7 @@ A pack is a JSON file. Built-in packs are loaded on first launch; you can import
 
 Packs tab, **Import from URL**. `https://` only, up to 1 MB, 15 s timeout. Supported:
 
-- a DevCheat pack (`.json`, the format above); GitHub "blob" page URLs are rewritten to raw URLs
+- a PewMark pack (`.json`, the format above); GitHub "blob" page URLs are rewritten to raw URLs
 - a tldr-pages page (`.md`), converted to a pack of `command` items; `{{path/to/file}}` becomes `{{path_to_file}}`
 
 **Update** on an imported pack downloads the same URL again and applies the merge rules. A failed
@@ -154,7 +154,7 @@ It is plain text: treat it like any file containing your notes.
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and a JavaScript bundle check (`expo export`) on every push and pull request.
 When you push a tag that starts with `v`, it also runs `expo prebuild --platform android`,
 `./gradlew assembleRelease`, aligns and signs the APK with your keystore, and attaches
-`DevCheat-<tag>.apk` to a GitHub Release.
+`PewMark-<tag>.apk` to a GitHub Release.
 
 ### One-time setup: signing secrets
 
@@ -201,7 +201,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Download `DevCheat-v1.0.0.apk` from the GitHub Release on your phone and install it (allow
+Download `PewMark-v1.1.1.apk` from the GitHub Release on your phone and install it (allow
 "install unknown apps" for your browser). Android refuses to install an update signed with a
 different key, so keep the keystore.
 

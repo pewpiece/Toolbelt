@@ -45,7 +45,7 @@ export function parsePackText(text: string): ParsedPack {
       throw new PackImportError(e instanceof Error ? e.message : 'Could not read the tldr page.');
     }
   }
-  throw new PackImportError('Unrecognised format. Expected a DevCheat pack (JSON) or a tldr-pages Markdown page.');
+  throw new PackImportError('Unrecognised format. Expected a PewMark pack (JSON) or a tldr-pages Markdown page.');
 }
 
 export interface ImportSummary extends ApplyPackResult {

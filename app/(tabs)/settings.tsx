@@ -135,7 +135,7 @@ export default function Settings() {
 
         {label('About')}
         <T variant="small" color="muted">
-          DevCheat {Constants.expoConfig?.version ?? ''}. Everything stays on this device: no account, no tracking.
+          PewMark {Constants.expoConfig?.version ?? ''}. Everything stays on this device: no account, no tracking.
         </T>
       </ScrollView>
     </Screen>

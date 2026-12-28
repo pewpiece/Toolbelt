@@ -1,6 +1,6 @@
 # Decisions
 
-Decisions made while building DevCheat without asking questions, with the reason for each.
+Decisions made while building PewMark without asking questions, with the reason for each.
 
 ## Platform and tooling
 
@@ -121,3 +121,9 @@ Decisions made while building DevCheat without asking questions, with the reason
 - **Quotes and attributions**: only well-documented lines with a named source; doubtful or often misattributed quotes were left out.
   The set is 92 quotes, not the 150 first planned.
 - **AI topics are flagged "fast moving"**, because tools change quickly; notes teach the ideas, not product details.
+
+## v1.1.1: renamed to PewMark
+
+- The app's visible name is now **PewMark** (phone label, setup screen, Settings, messages, APK file name, docs).
+- Internal identifiers are unchanged on purpose: Android package `com.devcheat.app` and Expo slug `devcheat` (so the new APK installs over the old one and keeps its data), and `app: "devcheat"` inside backup files (so older backups still restore).
+- Content added: 29 books (AI engineering, data structures and algorithms, maths) and 35 quotes.

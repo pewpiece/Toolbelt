@@ -25,7 +25,7 @@ describe('Root layout bootstrap', () => {
     const repos = freshApp({ seed: true });
     const before = repos.items.list({}, 100000).length;
     await render(<RootLayout />);
-    await waitFor(() => expect(screen.queryByText('DevCheat')).toBeNull());
+    await waitFor(() => expect(screen.queryByText('PewMark')).toBeNull());
     expect(screen.queryByText(/Setting up/)).toBeNull();
     expect(repos.items.list({}, 100000).length).toBe(before);
   });
@@ -39,7 +39,7 @@ describe('Root layout bootstrap', () => {
       },
     } as never);
     await render(<RootLayout />);
-    expect(await screen.findByText('DevCheat could not start: unable to open database file')).toBeTruthy();
+    expect(await screen.findByText('PewMark could not start: unable to open database file')).toBeTruthy();
     setReposForTesting(null);
   });
 });

@@ -12,7 +12,7 @@ export async function shareBackup(json: string, fileName: string): Promise<'shar
   if (!(await Sharing.isAvailableAsync())) return 'unavailable';
   await Sharing.shareAsync(file.uri, {
     mimeType: 'application/json',
-    dialogTitle: 'Save DevCheat backup',
+    dialogTitle: 'Save PewMark backup',
     UTI: 'public.json',
   });
   return 'shared';

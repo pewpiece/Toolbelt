@@ -89,13 +89,13 @@ jobs:
             --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD \
             --key-pass env:KEY_PASSWORD \
-            --out "DevCheat-${GITHUB_REF_NAME}.apk" \
+            --out "PewMark-${GITHUB_REF_NAME}.apk" \
             "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" verify --print-certs "DevCheat-${GITHUB_REF_NAME}.apk"
+          "$BT/apksigner" verify --print-certs "PewMark-${GITHUB_REF_NAME}.apk"
           rm -f "$RUNNER_TEMP/release.keystore"
 
       - name: Attach APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: DevCheat-${{ github.ref_name }}.apk
+          files: PewMark-${{ github.ref_name }}.apk
           generate_release_notes: true

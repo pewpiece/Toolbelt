@@ -61,7 +61,7 @@ export default function RootLayout() {
   if (error) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', backgroundColor: colors.bg }}>
-        <ErrorState message={`DevCheat could not start: ${error}`} />
+        <ErrorState message={`PewMark could not start: ${error}`} />
       </View>
     );
   }
@@ -88,7 +88,7 @@ function SetupScreen({ progress }: { progress: { done: number; total: number } |
   const { colors, space, type } = useTheme();
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.bg, padding: space.xxl }}>
-      <Text style={[type.display, { color: colors.text }]}>DevCheat</Text>
+      <Text style={[type.display, { color: colors.text }]}>PewMark</Text>
       {progress ? (
         <Text style={[type.body, { color: colors.muted, marginTop: space.sm }]} accessibilityLiveRegion="polite">
           Setting up your library... {progress.done} / {progress.total}
