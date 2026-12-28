@@ -17,7 +17,7 @@ describe('Root layout bootstrap', () => {
     await render(<RootLayout />);
     expect(await screen.findByText(/Setting up your library\.\.\. \d+ \/ \d+/, {}, { timeout: 15000 })).toBeTruthy();
     await waitFor(() => expect(screen.queryByText(/Setting up your library/)).toBeNull(), { timeout: 15000 });
-    expect(repos.packs.list()).toHaveLength(34);
+    expect(repos.packs.list()).toHaveLength(35);
     expect(repos.items.pinned().length).toBeGreaterThan(10);
   });
 

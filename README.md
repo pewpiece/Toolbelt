@@ -6,13 +6,13 @@ tracking. Everything lives in a SQLite database on the phone.
 
 - **Feed** (home): a calm, scrollable page with a tip of the day, your learning track, topics, a quote, books, a shortcut
   and a never-ending "More to explore" stream
-- **Notes** in plain English, from basics to advanced, grouped in topics and **learning tracks** (AI, Machine Learning,
+- **Notes** in plain English, from basics to advanced, grouped in topics and **learning tracks** (AI, Prompt engineering, Machine Learning,
   Developer notes, Communication, Presentation). Tap any highlighted word to see what it means
 - **Library** with one search across notes, commands, shortcuts, books, quotes and the glossary
 - **Quotes** on their own full-screen page with a different look, one quote at a time
 - **Shortcuts** for VS Code, browsers, terminals, Windows and Mac, with a Windows / Mac / Linux switch
 - **Books**: 30 short, original summaries with a verdict, key ideas and one thing to try
-- **Commands**: about 660 starter entries in 34 packs, now shown as "slips" and linked to the notes that explain them;
+- **Commands**: about 670 starter entries in 35 packs, now shown as "slips" and linked to the notes that explain them;
   `{{variable}}` fill-in, collections, tags, pin, usage tracking, import packs from a URL
 - **Saved**: bookmarks, your own notes (written on the phone), notes on any item, reading progress
 - Paper, Ink and Sepia themes, adjustable text size, backup and restore as JSON

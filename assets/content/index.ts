@@ -10,6 +10,7 @@ import developerNotes from './developer-notes.json';
 import glossaryExtra from './glossary-extra.json';
 import ml from './ml.json';
 import presentation from './presentation.json';
+import promptEngineering from './prompt-engineering.json';
 import quotes from './quotes.json';
 import quotesMore from './quotes-more.json';
 import shortcutsSystem from './shortcuts-system.json';
@@ -25,6 +26,7 @@ export const BUILTIN_CONTENT: unknown[] = [
   glossaryExtra,
   ml,
   presentation,
+  promptEngineering,
   quotes,
   quotesMore,
   shortcutsSystem,

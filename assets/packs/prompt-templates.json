@@ -1,0 +1,128 @@
+{
+  "name": "Prompt templates",
+  "category": "Data & ML",
+  "version": "1",
+  "pinned": false,
+  "items": [
+    {
+      "title": "Explain it to a beginner",
+      "body": "Explain {{topic}} to a complete beginner in under {{words}} words. Use one everyday example. End with one question that checks I understood.",
+      "description": "Plain explanation with an example and a check question.",
+      "type": "snippet",
+      "tags": [
+        "explain",
+        "learning"
+      ]
+    },
+    {
+      "title": "Quiz me one question at a time",
+      "body": "Quiz me on {{topic}}. Ask one question at a time and wait for my answer. After each answer, tell me if it is right, correct any mistake briefly, then ask the next question. Start easy and get harder.",
+      "description": "Turns the chat into a tutor.",
+      "type": "snippet",
+      "tags": [
+        "quiz",
+        "learning"
+      ]
+    },
+    {
+      "title": "Explain this error",
+      "body": "I got this error:\n{{error}}\n\nHere is the smallest code that triggers it:\n{{code}}\n\nWhat does the message mean and what are the likely causes? Explain first; do not give the fix yet.",
+      "description": "Cause first, fix second.",
+      "type": "snippet",
+      "tags": [
+        "debug",
+        "code"
+      ]
+    },
+    {
+      "title": "Act as a code reviewer",
+      "body": "Act as a careful code reviewer. Review the code below. For each issue give: the line, the problem and a suggested fix. If the code is fine, say so. Do not rewrite the whole file.\n\n{{code}}",
+      "description": "Focused review feedback.",
+      "type": "snippet",
+      "tags": [
+        "code",
+        "review"
+      ]
+    },
+    {
+      "title": "Extract fields as JSON",
+      "body": "Extract the following fields from the text and reply with JSON only, no extra words: {{fields}}. Use null for anything missing.\n\nText:\n{{text}}",
+      "description": "Strict output a program can parse.",
+      "type": "snippet",
+      "tags": [
+        "json",
+        "extract"
+      ]
+    },
+    {
+      "title": "Summarise for a purpose",
+      "body": "Summarise the text below for {{audience}}. Give {{count}} bullet points, each under 20 words, then one sentence on what to do next.\n\nText:\n{{text}}",
+      "description": "A summary shaped by who reads it.",
+      "type": "snippet",
+      "tags": [
+        "summary",
+        "writing"
+      ]
+    },
+    {
+      "title": "Improve my writing",
+      "body": "Improve the writing below. Keep my meaning and voice. Make it clearer and shorter. Then list the three biggest changes you made.\n\n{{text}}",
+      "description": "Edit with an explanation.",
+      "type": "snippet",
+      "tags": [
+        "writing",
+        "edit"
+      ]
+    },
+    {
+      "title": "Compare options in a table",
+      "body": "Compare {{optionA}} and {{optionB}} for {{situation}}. Give a table with the columns: feature, {{optionA}}, {{optionB}}. Then one sentence recommending one and why.",
+      "description": "Fast side-by-side decision.",
+      "type": "snippet",
+      "tags": [
+        "compare",
+        "decision"
+      ]
+    },
+    {
+      "title": "Make a study plan",
+      "body": "I have {{days}} days and {{hours}} hours a day to learn {{topic}}. Make a day-by-day plan with a goal and one practice task per day. Include one review day.",
+      "description": "Realistic plan with practice.",
+      "type": "snippet",
+      "tags": [
+        "study",
+        "plan"
+      ]
+    },
+    {
+      "title": "Ask me questions first",
+      "body": "I want help with {{task}}. Before you answer, ask me up to five questions that would help you give a better answer. Wait for my replies.",
+      "description": "Fills in missing context.",
+      "type": "snippet",
+      "tags": [
+        "context",
+        "clarify"
+      ]
+    },
+    {
+      "title": "Find weak points in my plan",
+      "body": "Here is my plan:\n{{plan}}\n\nAct as a sceptical colleague. List the five biggest risks or weak points, and for each give one way to reduce it.",
+      "description": "A friendly stress test.",
+      "type": "snippet",
+      "tags": [
+        "plan",
+        "review"
+      ]
+    },
+    {
+      "title": "Rewrite for a different tone",
+      "body": "Rewrite the message below in a {{tone}} tone for {{audience}}. Keep it under {{words}} words and keep all key facts.\n\n{{text}}",
+      "description": "Tone change without losing facts.",
+      "type": "snippet",
+      "tags": [
+        "writing",
+        "tone"
+      ]
+    }
+  ]
+}

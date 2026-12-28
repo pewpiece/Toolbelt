@@ -127,3 +127,4 @@ Decisions made while building PewMark without asking questions, with the reason 
 - The app's visible name is now **PewMark** (phone label, setup screen, Settings, messages, APK file name, docs).
 - Internal identifiers are unchanged on purpose: Android package `com.devcheat.app` and Expo slug `devcheat` (so the new APK installs over the old one and keeps its data), and `app: "devcheat"` inside backup files (so older backups still restore).
 - Content added: 29 books (AI engineering, data structures and algorithms, maths) and 35 quotes.
+- Added a **Prompt engineering** topic (13 notes, basics to advanced, one learning track) and a **Prompt templates** command pack (12 copy-and-fill prompts). Topic order is now AI, Prompt engineering, ML, Developer notes, Communication, Presentation.
