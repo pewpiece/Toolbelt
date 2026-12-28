@@ -1,4 +1,4 @@
-import type { BackupFile, BackupImportSummary, ImportMode } from '@/data/backupRepo';
+import type { BackupAnnotation, BackupBookmark, BackupFile, BackupImportSummary, BackupProgress, BackupUserNote, ImportMode } from '@/data/backupRepo';
 import type { Repos } from '@/data';
 import { ITEM_TYPES } from '@/data/types';
 import { LIMITS, normalizeTag } from '@/data/validation';
@@ -43,7 +43,7 @@ export function parseBackup(text: string): BackupFile {
     throw new BackupError('This is not a valid JSON file.');
   }
   if (!isObj(raw) || raw.app !== 'devcheat') throw new BackupError('This file is not a DevCheat backup.');
-  if (raw.formatVersion !== 1) {
+  if (raw.formatVersion !== 1 && raw.formatVersion !== 2) {
     throw new BackupError(`Unsupported backup version (${String(raw.formatVersion)}). Update DevCheat and try again.`);
   }
   if (!Array.isArray(raw.packs) || !Array.isArray(raw.items) || !Array.isArray(raw.collections)) {
@@ -103,13 +103,56 @@ export function parseBackup(text: string): BackupFile {
     return { name: name.slice(0, LIMITS.collectionName), createdAt: num(c.createdAt, 'collection createdAt'), itemIds };
   });
 
+  const TYPES = ['note', 'book', 'quote', 'item'];
+  const type = (v: unknown, w: string) => {
+    if (typeof v !== 'string' || !TYPES.includes(v)) throw new BackupError(`${w} has an unknown type.`);
+    return v as BackupAnnotation['type'];
+  };
+  const optional = <T>(key: string, parse: (x: Record<string, unknown>, i: number) => T): T[] | undefined => {
+    const v = raw[key];
+    if (v === undefined) return undefined;
+    if (!Array.isArray(v)) throw new BackupError(`"${key}" must be a list.`);
+    return v.map((x, i) => {
+      if (!isObj(x)) throw new BackupError(`${key}[${i}] is not an object.`);
+      return parse(x, i);
+    });
+  };
+
+  const userNotes = optional<BackupUserNote>('userNotes', (n, i) => {
+    const body = str(n.body, `userNotes[${i}] body`);
+    const title = str(n.title, `userNotes[${i}] title`).trim();
+    if (!title || !body.trim()) throw new BackupError(`userNotes[${i}] needs a title and text.`);
+    if (body.length > 50000) throw new BackupError(`userNotes[${i}] is too long.`);
+    return { slug: str(n.slug, `userNotes[${i}] slug`), title, body, readMinutes: Math.max(1, Math.trunc(num(n.readMinutes ?? 1, 'readMinutes'))), createdAt: num(n.createdAt, 'createdAt'), updatedAt: num(n.updatedAt, 'updatedAt') };
+  });
+  const annotations = optional<BackupAnnotation>('annotations', (a, i) => ({
+    type: type(a.type, `annotations[${i}]`),
+    key: str(a.key, `annotations[${i}] key`),
+    body: str(a.body, `annotations[${i}] body`),
+    createdAt: num(a.createdAt, 'createdAt'),
+    updatedAt: num(a.updatedAt, 'updatedAt'),
+  }));
+  const bookmarks = optional<BackupBookmark>('bookmarks', (b, i) => ({
+    type: type(b.type, `bookmarks[${i}]`),
+    key: str(b.key, `bookmarks[${i}] key`),
+    createdAt: num(b.createdAt, 'createdAt'),
+  }));
+  const progress = optional<BackupProgress>('progress', (p, i) => {
+    if (p.status !== 'reading' && p.status !== 'done') throw new BackupError(`progress[${i}] has an unknown status.`);
+    return { noteSlug: str(p.noteSlug, `progress[${i}] noteSlug`), status: p.status, percent: Math.min(1, Math.max(0, num(p.percent, 'percent'))), updatedAt: num(p.updatedAt, 'updatedAt') };
+  });
+
   return {
     app: 'devcheat',
-    formatVersion: 1,
+    formatVersion: raw.formatVersion,
     exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : '',
     packs,
     items,
     collections,
+    userNotes,
+    annotations,
+    bookmarks,
+    progress,
   };
 }
 
@@ -122,5 +165,7 @@ export function describeRestore(s: BackupImportSummary): string {
   if (s.itemsSkipped) parts.push(`${s.itemsSkipped} already present`);
   if (s.packsAdded) parts.push(`${s.packsAdded} packs`);
   if (s.collectionsAdded) parts.push(`${s.collectionsAdded} collections`);
+  if (s.notesAdded) parts.push(`${s.notesAdded} of your notes`);
+  if (s.bookmarksAdded) parts.push(`${s.bookmarksAdded} saved`);
   return `${s.mode === 'replace' ? 'Library replaced' : 'Backup merged'}: ${parts.join(', ')}.`;
 }

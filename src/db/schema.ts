@@ -4,6 +4,7 @@ import {
   index,
   integer,
   primaryKey,
+  real,
   sqliteTable,
   text,
   uniqueIndex,
@@ -110,6 +111,188 @@ export const settings = sqliteTable('settings', {
   value: text('value').notNull(),
 });
 
+
+// ---- Library (migration 2): notes, tracks, terms, shortcuts, books, quotes, saved things ----
+
+export const topics = sqliteTable('topics', {
+  slug: text('slug').primaryKey(),
+  title: text('title').notNull(),
+  tagline: text('tagline').notNull().default(''),
+  glyph: text('glyph').notNull().default(''),
+  kind: text('kind', { enum: ['notes', 'shortcuts', 'books', 'quotes'] })
+    .notNull()
+    .default('notes'),
+  position: integer('position').notNull().default(0),
+});
+
+export const notes = sqliteTable(
+  'notes',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    slug: text('slug').notNull(),
+    title: text('title').notNull(),
+    summary: text('summary').notNull().default(''),
+    body: text('body').notNull(),
+    topic: text('topic').notNull(),
+    level: text('level', { enum: ['basics', 'intermediate', 'advanced'] })
+      .notNull()
+      .default('basics'),
+    readMinutes: integer('read_minutes').notNull().default(3),
+    fastMoving: integer('fast_moving', { mode: 'boolean' }).notNull().default(false),
+    related: text('related').notNull().default('[]'),
+    commands: text('commands').notNull().default('[]'),
+    source: text('source', { enum: ['user', 'builtin'] })
+      .notNull()
+      .default('builtin'),
+    origin: text('origin').notNull().default(''),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [uniqueIndex('notes_slug_unique').on(t.slug), index('notes_topic_idx').on(t.topic, t.level)],
+);
+
+export const terms = sqliteTable(
+  'terms',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    term: text('term').notNull(),
+    definition: text('definition').notNull(),
+    topic: text('topic').notNull().default(''),
+    origin: text('origin').notNull().default(''),
+  },
+  // unique on term COLLATE NOCASE is created in the migration
+);
+
+export const tracks = sqliteTable(
+  'tracks',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    slug: text('slug').notNull(),
+    title: text('title').notNull(),
+    description: text('description').notNull().default(''),
+    topic: text('topic').notNull(),
+    position: integer('position').notNull().default(0),
+    origin: text('origin').notNull().default(''),
+  },
+  (t) => [uniqueIndex('tracks_slug_unique').on(t.slug)],
+);
+
+export const trackSteps = sqliteTable(
+  'track_steps',
+  {
+    trackId: integer('track_id')
+      .notNull()
+      .references(() => tracks.id, { onDelete: 'cascade' }),
+    noteId: integer('note_id')
+      .notNull()
+      .references(() => notes.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.trackId, t.noteId] }), index('track_steps_note_idx').on(t.noteId)],
+);
+
+export const shortcuts = sqliteTable(
+  'shortcuts',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    app: text('app').notNull(),
+    grp: text('grp').notNull().default('Essentials'),
+    action: text('action').notNull(),
+    win: text('win').notNull(),
+    mac: text('mac').notNull(),
+    linux: text('linux'),
+    position: integer('position').notNull().default(0),
+    origin: text('origin').notNull().default(''),
+  },
+  (t) => [uniqueIndex('shortcuts_app_action_unique').on(t.app, t.action)],
+);
+
+export const books = sqliteTable(
+  'books',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    slug: text('slug').notNull(),
+    title: text('title').notNull(),
+    author: text('author').notNull(),
+    category: text('category').notNull(),
+    cover: text('cover').notNull().default('#3C5A64'),
+    oneLine: text('one_line').notNull(),
+    audience: text('audience').notNull().default(''),
+    keyIdeas: text('key_ideas').notNull().default('[]'),
+    applyText: text('apply_text').notNull().default(''),
+    position: integer('position').notNull().default(0),
+    origin: text('origin').notNull().default(''),
+  },
+  (t) => [uniqueIndex('books_slug_unique').on(t.slug)],
+);
+
+export const quotes = sqliteTable(
+  'quotes',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    key: text('key').notNull(),
+    text: text('text').notNull(),
+    author: text('author').notNull(),
+    source: text('source').notNull().default(''),
+    category: text('category').notNull(),
+    origin: text('origin').notNull().default(''),
+  },
+  (t) => [uniqueIndex('quotes_key_unique').on(t.key), index('quotes_category_idx').on(t.category)],
+);
+
+export const bookmarks = sqliteTable(
+  'bookmarks',
+  {
+    targetType: text('target_type', { enum: ['note', 'book', 'quote', 'item'] }).notNull(),
+    targetId: integer('target_id').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.targetType, t.targetId] })],
+);
+
+export const userNotes = sqliteTable(
+  'user_notes',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    targetType: text('target_type', { enum: ['note', 'book', 'quote', 'item'] }).notNull(),
+    targetId: integer('target_id').notNull(),
+    body: text('body').notNull(),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (t) => [index('user_notes_target_idx').on(t.targetType, t.targetId)],
+);
+
+export const noteProgress = sqliteTable('note_progress', {
+  noteId: integer('note_id')
+    .primaryKey()
+    .references(() => notes.id, { onDelete: 'cascade' }),
+  status: text('status', { enum: ['reading', 'done'] })
+    .notNull()
+    .default('reading'),
+  percent: real('percent').notNull().default(0),
+  updatedAt: integer('updated_at').notNull(),
+});
+
 export type ItemRow = typeof items.$inferSelect;
 
-export const schema = { packs, items, tags, itemTags, collections, collectionItems, settings };
+export const schema = {
+  packs,
+  items,
+  tags,
+  itemTags,
+  collections,
+  collectionItems,
+  settings,
+  topics,
+  notes,
+  terms,
+  tracks,
+  trackSteps,
+  shortcuts,
+  books,
+  quotes,
+  bookmarks,
+  userNotes,
+  noteProgress,
+};

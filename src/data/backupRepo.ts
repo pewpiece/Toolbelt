@@ -1,9 +1,10 @@
 import { eq, sql } from 'drizzle-orm';
 
-import { collectionItems, collections, itemTags, items, packs, tags } from '@/db/schema';
+import { bookmarks, books, collectionItems, collections, itemTags, items, noteProgress, notes, packs, quotes, tags, userNotes } from '@/db/schema';
 import type { AppDb } from '@/db/types';
 
 import type { Clock } from './itemsRepo';
+import type { TargetType } from './libraryTypes';
 import type { ItemSource, ItemType } from './types';
 
 export interface BackupPack {
@@ -38,13 +39,56 @@ export interface BackupCollection {
   itemIds: number[];
 }
 
+/** A standalone note the reader wrote (built-in notes are never exported: they ship with the app). */
+export interface BackupUserNote {
+  slug: string;
+  title: string;
+  body: string;
+  readMinutes: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
+/** Points at a thing by a stable key, never a database id: note slug, book slug, quote key, or item key. */
+export interface BackupRef {
+  type: TargetType;
+  key: string;
+}
+
+export interface BackupAnnotation extends BackupRef {
+  body: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface BackupBookmark extends BackupRef {
+  createdAt: number;
+}
+
+export interface BackupProgress {
+  noteSlug: string;
+  status: 'reading' | 'done';
+  percent: number;
+  updatedAt: number;
+}
+
 export interface BackupFile {
   app: 'devcheat';
-  formatVersion: 1;
+  /** 1 = commands only (v1.0). 2 adds the library data below. */
+  formatVersion: 1 | 2;
   exportedAt: string;
   packs: BackupPack[];
   items: BackupItem[];
   collections: BackupCollection[];
+  userNotes?: BackupUserNote[];
+  annotations?: BackupAnnotation[];
+  bookmarks?: BackupBookmark[];
+  progress?: BackupProgress[];
+}
+
+/** Stable key of a command: pack items by pack and title, the reader's own by title and creation time. */
+export function itemKey(packName: string | null, title: string, createdAt: number): string {
+  return packName ? `${packName}::${title}` : `::${title}::${createdAt}`;
 }
 
 export type ImportMode = 'merge' | 'replace';
@@ -55,6 +99,8 @@ export interface BackupImportSummary {
   itemsAdded: number;
   itemsSkipped: number;
   collectionsAdded: number;
+  notesAdded: number;
+  bookmarksAdded: number;
 }
 
 export function createBackupRepo(db: AppDb, now: Clock = Date.now) {
@@ -77,9 +123,21 @@ export function createBackupRepo(db: AppDb, now: Clock = Date.now) {
       const tagMap = tagsByItem();
       const itemRows = db.select().from(items).orderBy(items.id).all();
       const members = db.select().from(collectionItems).all();
+      const itemKeys = new Map(itemRows.map((i) => [i.id, itemKey(i.packId === null ? null : (packName.get(i.packId) ?? null), i.title, i.createdAt)]));
+      const keyOf = (type: TargetType, id: number): string | null => {
+        if (type === 'note') return db.select({ k: notes.slug }).from(notes).where(eq(notes.id, id)).get()?.k ?? null;
+        if (type === 'book') return db.select({ k: books.slug }).from(books).where(eq(books.id, id)).get()?.k ?? null;
+        if (type === 'quote') return db.select({ k: quotes.key }).from(quotes).where(eq(quotes.id, id)).get()?.k ?? null;
+        return itemKeys.get(id) ?? null;
+      };
+      const refs = <T extends { targetType: TargetType; targetId: number }, R>(rows: T[], make: (r: T, key: string) => R): R[] =>
+        rows.flatMap((r) => {
+          const key = keyOf(r.targetType, r.targetId);
+          return key === null ? [] : [make(r, key)];
+        });
       return {
         app: 'devcheat',
-        formatVersion: 1,
+        formatVersion: 2,
         exportedAt: new Date(now()).toISOString(),
         packs: packRows.map((p) => ({
           name: p.name,
@@ -115,6 +173,27 @@ export function createBackupRepo(db: AppDb, now: Clock = Date.now) {
             createdAt: c.createdAt,
             itemIds: members.filter((m) => m.collectionId === c.id).map((m) => m.itemId),
           })),
+        userNotes: db
+          .select()
+          .from(notes)
+          .where(eq(notes.source, 'user'))
+          .orderBy(notes.id)
+          .all()
+          .map((n) => ({ slug: n.slug, title: n.title, body: n.body, readMinutes: n.readMinutes, createdAt: n.createdAt, updatedAt: n.updatedAt })),
+        annotations: refs(db.select().from(userNotes).orderBy(userNotes.id).all(), (r, key) => ({
+          type: r.targetType,
+          key,
+          body: r.body,
+          createdAt: r.createdAt,
+          updatedAt: r.updatedAt,
+        })),
+        bookmarks: refs(db.select().from(bookmarks).all(), (r, key) => ({ type: r.targetType, key, createdAt: r.createdAt })),
+        progress: db
+          .select({ slug: notes.slug, status: noteProgress.status, percent: noteProgress.percent, updatedAt: noteProgress.updatedAt })
+          .from(noteProgress)
+          .innerJoin(notes, eq(notes.id, noteProgress.noteId))
+          .all()
+          .map((r) => ({ noteSlug: r.slug, status: r.status, percent: r.percent, updatedAt: r.updatedAt })),
       };
     },
 
@@ -132,9 +211,16 @@ export function createBackupRepo(db: AppDb, now: Clock = Date.now) {
           itemsAdded: 0,
           itemsSkipped: 0,
           collectionsAdded: 0,
+          notesAdded: 0,
+          bookmarksAdded: 0,
         };
 
         if (mode === 'replace') {
+          // the reader's library data; built-in notes, books and quotes ship with the app and stay
+          db.delete(userNotes).run();
+          db.delete(bookmarks).run();
+          db.delete(noteProgress).run();
+          db.delete(notes).where(eq(notes.source, 'user')).run();
           db.delete(collectionItems).run();
           db.delete(collections).run();
           db.delete(itemTags).run();
@@ -228,6 +314,55 @@ export function createBackupRepo(db: AppDb, now: Clock = Date.now) {
               .onConflictDoNothing()
               .run();
           }
+        }
+
+        // ---- library data (format 2) ----
+        for (const n of file.userNotes ?? []) {
+          if (db.select({ id: notes.id }).from(notes).where(eq(notes.slug, n.slug)).get()) continue;
+          db.insert(notes)
+            .values({ slug: n.slug, title: n.title, summary: '', body: n.body, topic: 'mine', level: 'basics', readMinutes: n.readMinutes, source: 'user', createdAt: n.createdAt, updatedAt: n.updatedAt })
+            .run();
+          summary.notesAdded++;
+        }
+
+        const itemIds = new Map<string, number>();
+        const packNames = new Map(db.select().from(packs).all().map((p) => [p.id, p.name]));
+        for (const i of db.select().from(items).all()) {
+          itemIds.set(itemKey(i.packId === null ? null : (packNames.get(i.packId) ?? null), i.title, i.createdAt), i.id);
+        }
+        const resolve = (r: BackupRef): number | null => {
+          if (r.type === 'note') return db.select({ id: notes.id }).from(notes).where(eq(notes.slug, r.key)).get()?.id ?? null;
+          if (r.type === 'book') return db.select({ id: books.id }).from(books).where(eq(books.slug, r.key)).get()?.id ?? null;
+          if (r.type === 'quote') return db.select({ id: quotes.id }).from(quotes).where(eq(quotes.key, r.key)).get()?.id ?? null;
+          return itemIds.get(r.key) ?? null;
+        };
+
+        for (const b of file.bookmarks ?? []) {
+          const id = resolve(b);
+          if (id === null) continue;
+          const res = db.insert(bookmarks).values({ targetType: b.type, targetId: id, createdAt: b.createdAt }).onConflictDoNothing().run();
+          if (res.changes > 0) summary.bookmarksAdded++;
+        }
+        for (const a of file.annotations ?? []) {
+          const id = resolve(a);
+          if (id === null) continue;
+          const dupe = db
+            .select({ id: userNotes.id })
+            .from(userNotes)
+            .where(sql`${userNotes.targetType} = ${a.type} AND ${userNotes.targetId} = ${id} AND ${userNotes.body} = ${a.body}`)
+            .get();
+          if (!dupe) db.insert(userNotes).values({ targetType: a.type, targetId: id, body: a.body, createdAt: a.createdAt, updatedAt: a.updatedAt }).run();
+        }
+        for (const p of file.progress ?? []) {
+          const noteId = db.select({ id: notes.id }).from(notes).where(eq(notes.slug, p.noteSlug)).get()?.id;
+          if (noteId === undefined) continue;
+          const existing = db.select().from(noteProgress).where(eq(noteProgress.noteId, noteId)).get();
+          // merging never undoes progress already on the device: done wins, otherwise the further read position
+          if (existing && (existing.status === 'done' || (p.status !== 'done' && existing.percent >= p.percent))) continue;
+          db.insert(noteProgress)
+            .values({ noteId, status: p.status, percent: p.percent, updatedAt: p.updatedAt })
+            .onConflictDoUpdate({ target: noteProgress.noteId, set: { status: p.status, percent: p.percent, updatedAt: p.updatedAt } })
+            .run();
         }
         return summary;
       });

@@ -13,6 +13,149 @@ export interface Migration {
   statements: string[];
 }
 
+
+/** Triggers that mirror one content table into the unified `library_fts` index. */
+function libraryFtsTriggers(table: string, kind: string, title: string, body: string, extra: string): string[] {
+  const row = (r: 'new' | 'old') => (e: string) => e.replace(/\$/g, `${r}.`);
+  const n = row('new');
+  const insert = `INSERT INTO library_fts (kind, ref, title, body, extra) VALUES ('${kind}', new.id, ${n(title)}, ${n(body)}, ${n(extra)});`;
+  const del = `DELETE FROM library_fts WHERE kind = '${kind}' AND ref = old.id;`;
+  return [
+    `CREATE TRIGGER ${table}_lfts_ai AFTER INSERT ON ${table} BEGIN ${insert} END`,
+    `CREATE TRIGGER ${table}_lfts_au AFTER UPDATE ON ${table} BEGIN ${del} ${insert} END`,
+    `CREATE TRIGGER ${table}_lfts_ad AFTER DELETE ON ${table} BEGIN ${del} END`,
+  ];
+}
+
+const LIBRARY_STATEMENTS: string[] = [
+  `CREATE TABLE topics (
+    slug TEXT PRIMARY KEY NOT NULL,
+    title TEXT NOT NULL,
+    tagline TEXT NOT NULL DEFAULT '',
+    glyph TEXT NOT NULL DEFAULT '',
+    kind TEXT NOT NULL DEFAULT 'notes',
+    position INTEGER NOT NULL DEFAULT 0,
+    CONSTRAINT topics_kind_check CHECK (kind IN ('notes','shortcuts','books','quotes'))
+  )`,
+  `CREATE TABLE notes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    slug TEXT NOT NULL,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL,
+    topic TEXT NOT NULL,
+    level TEXT NOT NULL DEFAULT 'basics',
+    read_minutes INTEGER NOT NULL DEFAULT 3,
+    fast_moving INTEGER NOT NULL DEFAULT 0,
+    related TEXT NOT NULL DEFAULT '[]',
+    commands TEXT NOT NULL DEFAULT '[]',
+    source TEXT NOT NULL DEFAULT 'builtin',
+    origin TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    CONSTRAINT notes_level_check CHECK (level IN ('basics','intermediate','advanced')),
+    CONSTRAINT notes_source_check CHECK (source IN ('user','builtin'))
+  )`,
+  `CREATE UNIQUE INDEX notes_slug_unique ON notes (slug)`,
+  `CREATE INDEX notes_topic_idx ON notes (topic, level)`,
+  `CREATE TABLE terms (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    term TEXT NOT NULL,
+    definition TEXT NOT NULL,
+    topic TEXT NOT NULL DEFAULT '',
+    origin TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE UNIQUE INDEX terms_term_unique ON terms (term COLLATE NOCASE)`,
+  `CREATE TABLE tracks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    slug TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    topic TEXT NOT NULL,
+    position INTEGER NOT NULL DEFAULT 0,
+    origin TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE UNIQUE INDEX tracks_slug_unique ON tracks (slug)`,
+  `CREATE TABLE track_steps (
+    track_id INTEGER NOT NULL REFERENCES tracks(id) ON DELETE CASCADE,
+    note_id INTEGER NOT NULL REFERENCES notes(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    PRIMARY KEY (track_id, note_id)
+  )`,
+  `CREATE INDEX track_steps_note_idx ON track_steps (note_id)`,
+  `CREATE TABLE shortcuts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    app TEXT NOT NULL,
+    grp TEXT NOT NULL DEFAULT 'Essentials',
+    action TEXT NOT NULL,
+    win TEXT NOT NULL,
+    mac TEXT NOT NULL,
+    linux TEXT,
+    position INTEGER NOT NULL DEFAULT 0,
+    origin TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE UNIQUE INDEX shortcuts_app_action_unique ON shortcuts (app, action)`,
+  `CREATE TABLE books (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    slug TEXT NOT NULL,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    category TEXT NOT NULL,
+    cover TEXT NOT NULL DEFAULT '#3C5A64',
+    one_line TEXT NOT NULL,
+    audience TEXT NOT NULL DEFAULT '',
+    key_ideas TEXT NOT NULL DEFAULT '[]',
+    apply_text TEXT NOT NULL DEFAULT '',
+    position INTEGER NOT NULL DEFAULT 0,
+    origin TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE UNIQUE INDEX books_slug_unique ON books (slug)`,
+  `CREATE TABLE quotes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    key TEXT NOT NULL,
+    text TEXT NOT NULL,
+    author TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL,
+    origin TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE UNIQUE INDEX quotes_key_unique ON quotes (key)`,
+  `CREATE INDEX quotes_category_idx ON quotes (category)`,
+  `CREATE TABLE bookmarks (
+    target_type TEXT NOT NULL,
+    target_id INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (target_type, target_id),
+    CONSTRAINT bookmarks_type_check CHECK (target_type IN ('note','book','quote','item'))
+  )`,
+  `CREATE TABLE user_notes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    target_type TEXT NOT NULL,
+    target_id INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    CONSTRAINT user_notes_type_check CHECK (target_type IN ('note','book','quote','item'))
+  )`,
+  `CREATE INDEX user_notes_target_idx ON user_notes (target_type, target_id)`,
+  `CREATE TABLE note_progress (
+    note_id INTEGER PRIMARY KEY NOT NULL REFERENCES notes(id) ON DELETE CASCADE,
+    status TEXT NOT NULL DEFAULT 'reading',
+    percent REAL NOT NULL DEFAULT 0,
+    updated_at INTEGER NOT NULL,
+    CONSTRAINT note_progress_status_check CHECK (status IN ('reading','done'))
+  )`,
+
+  // One search index for everything that is not a command (commands keep items_fts).
+  `CREATE VIRTUAL TABLE library_fts USING fts5(kind UNINDEXED, ref UNINDEXED, title, body, extra)`,
+  ...libraryFtsTriggers('notes', 'note', '$title', "$summary || ' ' || $body", '$topic'),
+  ...libraryFtsTriggers('terms', 'term', '$term', '$definition', '$topic'),
+  ...libraryFtsTriggers('shortcuts', 'shortcut', '$action', "$app || ' ' || $win || ' ' || $mac", '$grp'),
+  ...libraryFtsTriggers('books', 'book', '$title', "$author || ' ' || $one_line || ' ' || $key_ideas || ' ' || $apply_text", '$category'),
+  ...libraryFtsTriggers('quotes', 'quote', '$author', '$text', '$category'),
+  ...libraryFtsTriggers('user_notes', 'user_note', "'My note'", '$body', "''"),
+];
+
 export const migrations: Migration[] = [
   {
     version: 1,
@@ -113,6 +256,11 @@ export const migrations: Migration[] = [
         ) WHERE rowid IN (SELECT item_id FROM item_tags WHERE tag_id = new.id);
       END`,
     ],
+  },
+  {
+    version: 2,
+    name: 'library: notes, tracks, terms, shortcuts, books, quotes, bookmarks, progress, unified search',
+    statements: LIBRARY_STATEMENTS,
   },
 ];
 
