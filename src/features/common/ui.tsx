@@ -65,6 +65,7 @@ export function Chip({
       accessibilityLabel={label}
       accessibilityState={{ selected: !!selected }}
       onPress={onPress}
+      hitSlop={{ top: 8, bottom: 8 }}
       style={[
         styles.chip,
         {
@@ -109,7 +110,7 @@ export function Segmented<V extends string>({
             accessibilityLabel={o.label}
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
-            style={{ minHeight: hit - 8, paddingHorizontal: space.lg, borderRadius: radius.md - 2, justifyContent: 'center', backgroundColor: on ? colors.surface : 'transparent' }}
+            style={{ minHeight: hit, paddingHorizontal: space.lg, borderRadius: radius.md - 2, justifyContent: 'center', backgroundColor: on ? colors.surface : 'transparent' }}
           >
             <T variant={on ? 'bodyStrong' : 'body'} color={on ? 'text' : 'muted'}>
               {o.label}

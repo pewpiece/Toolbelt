@@ -6,6 +6,7 @@ import { Icon } from '@/features/common/Icon';
 import { T } from '@/features/common/Typography';
 import { Button } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
+import { scrim } from '@/features/settings/tokens';
 
 /** Modal to tick which collections an item belongs to, with inline "new collection". */
 export function CollectionPicker({
@@ -102,4 +103,4 @@ function PickerBody({ collections, memberIds, onToggle, onCreate, onClose }: Omi
   );
 }
 
-const styles = StyleSheet.create({ overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' } });
+const styles = StyleSheet.create({ overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: scrim } });

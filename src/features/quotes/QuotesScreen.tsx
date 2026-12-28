@@ -108,7 +108,7 @@ export default function QuotesScreen() {
               setStartId(null);
               list.current?.scrollToOffset({ offset: 0, animated: false });
             }}
-            style={{ marginRight: space.xl, minHeight: hit - 8, justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: tab === t ? quoteInk.gold : 'transparent' }}
+            style={{ marginRight: space.xl, minHeight: hit, justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: tab === t ? quoteInk.gold : 'transparent' }}
           >
             <T variant={tab === t ? 'bodyStrong' : 'body'} style={{ color: tab === t ? quoteInk.text : quoteInk.muted }}>
               {LABEL[t]}
@@ -167,11 +167,11 @@ export default function QuotesScreen() {
               accessibilityLabel={data.favourites.has(current.id) ? 'Remove from favourites' : 'Add to favourites'}
               accessibilityState={{ selected: data.favourites.has(current.id) }}
               onPress={() => favourite(current)}
-              style={{ width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: data.favourites.has(current.id) ? quoteInk.gold : 'rgba(242,235,221,0.35)', alignItems: 'center', justifyContent: 'center', marginBottom: space.md }}
+              style={{ width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: data.favourites.has(current.id) ? quoteInk.gold : quoteInk.outline, alignItems: 'center', justifyContent: 'center', marginBottom: space.md }}
             >
               <Icon name="heart" size={20} color={data.favourites.has(current.id) ? quoteInk.gold : quoteInk.text} />
             </Pressable>
-            <Pressable testID="quote-copy" accessibilityRole="button" accessibilityLabel="Copy this quote" onPress={() => copy(current)} style={{ width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: 'rgba(242,235,221,0.35)', alignItems: 'center', justifyContent: 'center' }}>
+            <Pressable testID="quote-copy" accessibilityRole="button" accessibilityLabel="Copy this quote" onPress={() => copy(current)} style={{ width: 48, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: quoteInk.outline, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="copy" size={20} color={quoteInk.text} />
             </Pressable>
           </View>

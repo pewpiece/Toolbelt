@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, TextInpu
 import { T } from '@/features/common/Typography';
 import { Button } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
+import { scrim } from '@/features/settings/tokens';
 import { useCopy } from '@/store/copy';
 
 /** Bottom sheet shown on Copy when the item has {{variables}}. Mounted once at the app root. */
@@ -76,6 +77,6 @@ function VariableFormBody({ title, variables, onSubmit, onCancel }: VariableForm
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' },
+  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: scrim },
   row: { flexDirection: 'row' },
 });

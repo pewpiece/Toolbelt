@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { T } from '@/features/common/Typography';
 import { Button } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
+import { scrim } from '@/features/settings/tokens';
 
 /** Bottom sheet with one glossary definition. */
 export function TermSheet({ term, definition, onClose }: { term: string | null; definition: string | null; onClose: () => void }) {
@@ -27,6 +28,6 @@ export function TermSheet({ term, definition, onClose }: { term: string | null; 
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' },
+  overlay: { flex: 1, backgroundColor: scrim },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });

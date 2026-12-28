@@ -3,8 +3,7 @@ import { Pressable, View } from 'react-native';
 import type { Book } from '@/data/libraryTypes';
 import { T } from '@/features/common/Typography';
 import { useTheme } from '@/features/settings/theme';
-
-export const COVER_INK = '#F5EFE0';
+import { bookInk as COVER_INK } from '@/features/settings/tokens';
 
 /** A typographic cover (colour + title), so books need no image files. */
 export function BookCover({ book, onPress, size = 'md' }: { book: Book; onPress?: (b: Book) => void; size?: 'md' | 'lg' }) {

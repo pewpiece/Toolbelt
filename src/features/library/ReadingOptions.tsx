@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { T } from '@/features/common/Typography';
 import { Button, Chip } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
+import { scrim } from '@/features/settings/tokens';
 import { FONT_SIZES, useSettings, type ThemeMode } from '@/store/settings';
 
 const THEMES: { mode: ThemeMode; label: string }[] = [
@@ -46,7 +47,7 @@ export function ReadingOptions({ visible, onClose }: { visible: boolean; onClose
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' },
+  overlay: { flex: 1, backgroundColor: scrim },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   row: { flexDirection: 'row', flexWrap: 'wrap' },
 });

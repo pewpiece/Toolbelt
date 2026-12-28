@@ -1,0 +1,299 @@
+{
+  "id": "ai",
+  "version": "1",
+  "topic": {
+    "slug": "ai",
+    "title": "AI",
+    "tagline": "Basics to advanced",
+    "glyph": "{ai}",
+    "position": 1
+  },
+  "notes": [
+    {
+      "slug": "what-is-ai",
+      "title": "What is AI, really?",
+      "summary": "AI is software that finds patterns in examples instead of following a rule a person wrote for every case.",
+      "body": "## Why it matters\nAI is inside many apps you already use: spam filters, photo search, voice typing, translation and chat assistants. Knowing what it is, and what it is not, helps you decide when to trust it, when to check it, and when an ordinary program is the better tool.\n\n## How it works\nTraditional software follows rules a programmer wrote, such as \"if the email contains this word, mark it as spam\". AI turns that around. You show the computer thousands of emails that people already marked as spam or not spam, and it works out the patterns by itself. That process is called [[training]], and the result is a [[model]]: a file of numbers that turns an input into a guess.\n\n\"AI\" is a wide umbrella. It includes old rule-based programs (a chess engine that searches moves), [[machine learning]] (systems that learn from data) and the chat assistants in the news. Almost everything people call AI today is machine learning.\n\n## Example\nImagine a spam filter. With rules, you list suspicious words, and spammers change their words next week. With learning, you give it 100,000 labelled emails and it keeps adjusting until its guesses match the labels, including patterns nobody thought to write down.\n\n> Common mistake: Thinking AI \"understands\" things the way a person does. A model finds statistical patterns. It can be very useful and still be wrong with complete confidence.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "ai-vs-ml-vs-deep-learning",
+        "how-chat-assistants-work"
+      ]
+    },
+    {
+      "slug": "ai-vs-ml-vs-deep-learning",
+      "title": "AI, machine learning and deep learning",
+      "summary": "These three terms nest inside each other: deep learning is a kind of machine learning, which is a kind of AI.",
+      "body": "## Why it matters\nPeople use the three words as if they meant the same thing, which makes articles and job descriptions confusing. Once you can place each term, most of the jargon around it becomes easier to follow.\n\n## How it works\nThink of three circles, one inside the next.\n\n- **AI** is the biggest circle: any technique that makes a computer do something that seems intelligent.\n- **Machine learning** is inside it: programs that improve by looking at data instead of being told every rule.\n- **Deep learning** is inside that: machine learning that uses large [[neural network]]s with many layers. It powers image recognition, speech recognition and today's chat assistants.\n\nNot all machine learning is deep. A simple model that predicts house prices from size and location is machine learning but not deep learning, and often it is the better choice because it is cheaper and easier to explain.\n\n## Example\nA calculator that follows fixed rules is a program, not AI. A route planner that searches possible roads is classic AI but not machine learning. A tool that learns to spot tumours in scans from labelled images is machine learning, and if it uses a big neural network it is deep learning.\n\n> Common mistake: Reaching for deep learning first. For tables of numbers (sales, prices, sensor readings), simpler models are usually as accurate and much easier to check.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "what-is-ai",
+        "what-is-machine-learning"
+      ]
+    },
+    {
+      "slug": "how-chat-assistants-work",
+      "title": "How chat assistants work",
+      "summary": "A chat assistant is a language model that writes one small piece of text at a time, each piece chosen as a likely continuation of what came before.",
+      "body": "## Why it matters\nIf you know the basic mechanism, the strange behaviour makes sense: why the answer changes when you reword the question, why it sounds sure when it is wrong, and why a longer, clearer request gives a better answer.\n\n## How it works\nA [[large language model]] was trained on a huge amount of text to do one job: given the text so far, predict what comes next. It reads your message as [[token]]s, scores every possible next token, picks one, adds it to the text, and repeats until the answer is complete. Because of a setting called [[temperature]], the choice is slightly random, so the same question can get different answers.\n\nAfter that first training, the model is tuned to follow instructions and to be helpful and polite, which is what turns a text predictor into an assistant. It does not look things up unless it is connected to a search tool. By default it answers from patterns it absorbed during training.\n\n## Example\nYou type \"The capital of France is\". The model scores the options and \"Paris\" gets a very high score, so it is almost always chosen. Ask about a tiny village and no option stands out, so it may still produce something confident-sounding.\n\n> Common mistake: Treating the assistant like a search engine or a database. It generates likely text. It can quote a fact correctly, or invent one, with the same fluent tone.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "tokens-and-context-windows",
+        "hallucinations-and-limits"
+      ]
+    },
+    {
+      "slug": "tokens-and-context-windows",
+      "title": "Tokens and context windows",
+      "summary": "A model reads and writes small chunks of text called tokens, and it can only keep a limited number of them in view at once.",
+      "body": "## Why it matters\nTokens explain why long conversations drift, why very long documents get cut off, and why usage limits and prices are counted in tokens rather than words.\n\n## How it works\nA [[token]] is a piece of text: a short word, part of a longer word, a number or a bit of punctuation. In English, one token is roughly three quarters of a word, so 100 words is about 130 tokens. Other languages and code often need more tokens for the same meaning.\n\nThe [[context window]] is the model's working memory: everything it can see when it writes the next token. It holds your messages, its own replies and any pasted documents. When the conversation grows beyond the window, the oldest parts are dropped or summarised, and the model behaves as if they never happened. A bigger window helps, but models still pay less attention to the middle of very long inputs.\n\n## Example\nYou paste a 60-page report into a model whose window holds about 30 pages. It reads only part of it, then answers confidently about the whole. Splitting the report and asking about one section at a time gives a better result.\n\n> Common mistake: Assuming the model remembers everything from earlier chats. Each new chat starts empty unless the app deliberately saves notes for you.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "how-chat-assistants-work",
+        "writing-good-prompts"
+      ]
+    },
+    {
+      "slug": "writing-good-prompts",
+      "title": "Writing good prompts",
+      "summary": "A good prompt states the task, the context, the format you want and an example, in plain words.",
+      "body": "## Why it matters\nThe same model gives very different answers depending on how you ask. A few habits turn vague, average answers into specific, useful ones, and they cost you only a few extra sentences.\n\n## How it works\nA [[prompt]] is the text you give the model. Strong prompts usually contain four things:\n\n1. **The task**: what you want done, in one clear sentence.\n2. **The context**: who it is for, what you already know, what you tried.\n3. **The format**: a table, five bullets, under 150 words, a certain tone.\n4. **An example**: a short sample of the style or output you want.\n\nYou can also tell the model what role to take (\"act as a patient tutor\"), ask it to think step by step for logic problems, and ask it to list what it is unsure about. If the first answer is off, reply with what to change instead of starting over. Iterating is normal.\n\n## Example\nWeak: \"Explain recursion.\"\nBetter: \"Explain recursion to a first-year student who knows loops but not functions calling themselves. Use one everyday analogy and one 5-line Python example. Keep it under 200 words.\"\n\n> Common mistake: Putting private information into a prompt. Do not paste passwords, personal data or confidential work documents into a tool unless you know how it stores and uses what you send.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "tokens-and-context-windows",
+        "evaluating-ai-output"
+      ]
+    },
+    {
+      "slug": "hallucinations-and-limits",
+      "title": "Hallucinations and other limits",
+      "summary": "A hallucination is a fluent, confident answer that is simply false, and it is a normal side effect of how language models work.",
+      "body": "## Why it matters\nThe most common way people get hurt by AI is trusting a smooth answer without checking it. Knowing where models fail tells you where to double-check.\n\n## How it works\nA model produces the most plausible continuation, not a verified fact. When it lacks the knowledge, it still produces something plausible, and that is a [[hallucination]]. Typical weak spots:\n\n- **Facts and numbers**: dates, statistics, quotes, names of papers.\n- **Sources**: it may invent a book, a link or a court case that looks real.\n- **Recent events**: its knowledge stops at its training date unless it can search.\n- **Exact arithmetic and long logic chains**: it can slip without noticing.\n- **Your private situation**: it only knows what you told it.\n\nModels are strong at the opposite kind of work: rewording, summarising text you provide, brainstorming, explaining a concept, writing a first draft, and translating between formats.\n\n## Example\nAsk for \"three academic papers about sleep and memory with links\". You may get three convincing titles with authors and journals, and none of them exist. Searching the title in a library database takes a minute and settles it.\n\n> Common mistake: Asking the model whether it is sure. It will often say yes. Check the claim against a source instead.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "evaluating-ai-output",
+        "how-chat-assistants-work"
+      ]
+    },
+    {
+      "slug": "using-ai-for-code-and-study",
+      "title": "Using AI to learn without cheating yourself",
+      "summary": "AI is a good tutor and a poor substitute for doing the thinking, so use it to explain and to check, and do the practice yourself.",
+      "body": "## Why it matters\nYou can finish an assignment in ten minutes with a model and learn nothing. In an exam, at work, or in an interview, the skill has to be in your head. The way you use AI decides whether it makes you faster or just dependent.\n\n## How it works\nUseful ways to use it while learning:\n\n- **Explain it differently**: \"Explain pointers using a library analogy, then ask me two questions.\"\n- **Check your attempt**: write your own answer first, then ask what is wrong with it.\n- **Generate practice**: \"Give me five SQL exercises on joins, without answers, then mark mine.\"\n- **Debug together**: paste the error and your code, and ask what the message means before asking for the fix.\n- **Review**: ask what a careful reviewer would criticise.\n\nFor code, read every line it gives you and run it. You are the one responsible for the result, and you will need to change it later. Follow your school's or employer's rules about disclosing AI help.\n\n## Example\nYou are stuck on a Python bug. Instead of \"fix my code\", ask \"I expected a list of 3 items but got None. What are the likely causes? Do not fix it yet.\" You learn the pattern and fix it yourself.\n\n> Common mistake: Copying an answer you cannot explain. If you could not defend every line out loud, you have not learned it yet.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "writing-good-prompts",
+        "hallucinations-and-limits"
+      ]
+    },
+    {
+      "slug": "embeddings-and-search",
+      "title": "Embeddings and search by meaning",
+      "summary": "An embedding turns text into a list of numbers so that texts with similar meaning end up close together.",
+      "body": "## Why it matters\nEmbeddings power \"search by meaning\", recommendations, duplicate detection and the retrieval step behind many AI tools. They let a computer find \"how do I reset my password\" when the document says \"recovering account access\".\n\n## How it works\nAn [[embedding]] model reads a piece of text and returns a [[vector]]: a long list of numbers, often several hundred. The training makes similar meanings produce similar vectors. To search, you embed every document once and store the vectors. When a question arrives, you embed it too and look for the stored vectors that are closest, usually measured with cosine similarity (the angle between two vectors). The closest ones are your results.\n\nThis differs from keyword search, which matches the exact words. Meaning search finds related ideas but can also return things that are only loosely related, so many systems combine both.\n\n## Example\n```python\n# sketch: rank documents by closeness to the question\nq = embed(\"how do I reset my password\")\nscores = [(cosine(q, v), doc) for doc, v in stored_vectors]\nbest = sorted(scores, reverse=True)[:3]\n```\n\n> Common mistake: Mixing vectors from different embedding models. Vectors are only comparable when the same model made both.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "retrieval-augmented-generation",
+        "how-chat-assistants-work"
+      ]
+    },
+    {
+      "slug": "retrieval-augmented-generation",
+      "title": "Retrieval-augmented generation (RAG)",
+      "summary": "RAG gives a model the right documents at question time, so it answers from your sources instead of from memory.",
+      "body": "## Why it matters\nA model on its own does not know your company handbook, last week's news or your notes. RAG is the most common way to make an assistant answer from specific, current material and to show where the answer came from.\n\n## How it works\nThe pattern has three steps:\n\n1. **Prepare**: split your documents into passages and store an [[embedding]] of each.\n2. **Retrieve**: when a question arrives, find the few passages closest in meaning.\n3. **Generate**: put those passages into the [[prompt]] with the question and instruct the model to answer only from them, and to say when the answer is not there.\n\nThe quality depends mostly on retrieval. If the right passage is not found, the best model cannot help. Good systems split text at sensible boundaries, return sources with the answer, and test retrieval on real questions.\n\n## Example\nA support bot receives \"Can I return a opened item?\". The system finds the two return-policy passages, adds them to the prompt, and the model answers with the 30-day rule and cites the policy page.\n\n> Common mistake: Believing RAG removes mistakes. The model can still misread a passage or ignore it. Always show sources so a person can check.",
+      "level": "intermediate",
+      "minutes": 1,
+      "fastMoving": true,
+      "related": [
+        "embeddings-and-search",
+        "fine-tuning-vs-prompting"
+      ]
+    },
+    {
+      "slug": "fine-tuning-vs-prompting",
+      "title": "Fine-tuning or prompting?",
+      "summary": "Try a clear prompt first, add documents if it needs facts, and fine-tune only when you need a consistent style or behaviour at scale.",
+      "body": "## Why it matters\nFine-tuning sounds powerful, so people jump to it early. It costs time and money and is often unnecessary. Choosing the lightest tool that works saves a lot of effort.\n\n## How it works\nThere are three levels, from cheapest to most work:\n\n1. **Prompting**: describe the task and show examples in the [[prompt]]. Fast, flexible, and good enough more often than expected.\n2. **Adding knowledge**: give the model documents at question time (see retrieval). Use this when the model lacks facts, since fine-tuning is a poor way to teach facts.\n3. **[[Fine-tuning]]**: continue training a model on your own examples so it adopts a style, a format or a narrow skill. Use it when you need very consistent output, shorter prompts, or lower cost at high volume.\n\nFine-tuning needs good examples (hundreds to thousands), a way to test the result, and re-doing it when the base model changes.\n\n## Example\nA company wants every reply to follow its tone of voice and a fixed template. A prompt with three examples works for a few hundred replies a day. At 100,000 a day, fine-tuning a smaller model can be cheaper and steadier.\n\n> Common mistake: Fine-tuning to add company facts. The model learns the style but forgets or garbles details. Retrieval handles facts better.",
+      "level": "intermediate",
+      "minutes": 1,
+      "fastMoving": true,
+      "related": [
+        "retrieval-augmented-generation",
+        "how-models-are-trained"
+      ]
+    },
+    {
+      "slug": "agents-and-tools",
+      "title": "Agents and tool use",
+      "summary": "An agent is a model that can call tools, such as search or code, look at the results, and decide the next step.",
+      "body": "## Why it matters\nAssistants are moving from answering questions to doing tasks: booking, searching, editing files, running code. Understanding the loop helps you judge what is safe to let them do.\n\n## How it works\nA plain model can only write text. With **tool use**, you describe tools to the model (search the web, read a file, run a calculation). The model replies with a request such as \"call search with this query\". Your program runs the tool and sends the result back, and the model continues. An **agent** repeats this loop until the task is done or a limit is reached.\n\n```text\ngoal -> model plans -> calls a tool -> reads the result -> decides again -> final answer\n```\n\nEach step can go wrong, and mistakes pile up over many steps. Good agent design uses small, well-described tools, clear stopping rules, logs of every action, and a person approving anything that cannot be undone, such as sending money or deleting data.\n\n## Example\n\"Find the cheapest flight and add it to my calendar.\" The agent searches fares, compares prices, asks you to confirm, and only then creates the calendar entry.\n\n> Common mistake: Giving an agent broad permissions from the start. Begin read-only, add actions one at a time, and require confirmation for risky ones.",
+      "level": "intermediate",
+      "minutes": 1,
+      "fastMoving": true,
+      "related": [
+        "retrieval-augmented-generation",
+        "ai-safety-bias-and-ethics"
+      ]
+    },
+    {
+      "slug": "evaluating-ai-output",
+      "title": "Evaluating AI output",
+      "summary": "Check AI output the way you would check a confident stranger: look for sources, test the claims and compare with another route.",
+      "body": "## Why it matters\nEvaluation is the difference between a demo that looks good and a tool you can rely on. It matters for your own use and even more when you build something others will use.\n\n## How it works\nFor one-off use, ask four questions: Is it **specific** enough to check? Does it give a **source** I can open? Does it **agree** with a second reliable source? Does it **fit my case**, not just the general case? For code, run it with edge cases. For numbers, recompute them.\n\nWhen you build a product, write a small **test set**: 30 to 100 real questions with a known good answer or a short rubric. Run the system on it after every change, and track the score. Review wrong answers by hand and sort them into causes (missing information, bad retrieval, misread question). A [[benchmark]] is a public test set used to compare models, but a model can score well on a benchmark and still fail on your task, so your own test set matters more.\n\n## Example\nYou ask for a summary of a contract. Check three facts against the document (a date, an amount, a party name). If two are wrong, do not trust the rest.\n\n> Common mistake: Judging by how fluent the answer sounds. Fluency is the one thing these systems are always good at.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "hallucinations-and-limits",
+        "ai-safety-bias-and-ethics"
+      ]
+    },
+    {
+      "slug": "ai-safety-bias-and-ethics",
+      "title": "Bias, safety and responsible use",
+      "summary": "Models learn from human data, so they can repeat human bias, leak private information and be misused, which makes careful use a real skill.",
+      "body": "## Why it matters\nAI decisions can affect who gets a loan, a job interview or a medical follow-up. Mistakes are not only technical; they can be unfair or harmful, and they scale because the same system answers millions of times.\n\n## How it works\nCommon problems and what helps:\n\n- **[[Bias]]**: if the training data under-represents a group or reflects past discrimination, the model reproduces it. Check results separately for different groups, not just overall.\n- **Privacy**: data you enter may be stored or used for training. Remove personal details and read the provider's data policy.\n- **Misuse and manipulation**: models can be tricked by hidden instructions in a web page or document (prompt injection). Never let untrusted text trigger powerful actions.\n- **Over-reliance**: people stop checking. Keep a human responsible for important decisions.\n- **Copyright and honesty**: know the rules for using generated text, and say when AI helped if that is expected.\n\nResponsible teams write down what the system is for, what it must not be used for, how it was tested and how to report a problem.\n\n## Example\nA hiring tool ranks CVs. Tested overall it looks accurate, but it scores women lower in some roles because past hires were mostly men. A per-group check finds the gap before launch.\n\n> Common mistake: Assuming a neutral algorithm is a fair one. Fairness has to be measured and checked.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "evaluating-ai-output",
+        "agents-and-tools"
+      ]
+    },
+    {
+      "slug": "transformers-and-attention",
+      "title": "Transformers and attention",
+      "summary": "A transformer lets every token look at every other token and decide which ones matter for its meaning.",
+      "body": "## Why it matters\nAlmost every modern language, image and speech model is built on the transformer design from 2017. Understanding attention explains why these models handle long-range meaning so well and why long inputs are expensive.\n\n## How it works\nOlder models read text one word at a time and struggled to remember the start of a long sentence. A transformer processes all [[token]]s together. Inside each layer, **[[attention]]** gives every token three vectors: a query (what am I looking for?), a key (what do I offer?) and a value (my content). A token compares its query with every key, turns the scores into weights that add up to one, and takes a weighted mix of the values. In \"The trophy did not fit in the suitcase because it was too big\", attention can link \"it\" to \"trophy\".\n\nMany such attention \"heads\" run in parallel, each learning a different kind of relationship, and the layers are stacked dozens of times with small feed-forward networks in between. Because each token compares with all others, cost grows with the square of the length, which is why [[context window]]s are limited.\n\n## Example\n```text\nsoftmax(Q x K^T / sqrt(d)) x V\n```\nThis single line is the heart of attention: score every pair, normalise the scores, mix the values.\n\n> Common mistake: Picturing attention as the model \"focusing\" like a person. It is a learned weighted average, useful but mechanical.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "how-models-are-trained",
+        "tokens-and-context-windows"
+      ]
+    },
+    {
+      "slug": "how-models-are-trained",
+      "title": "How large models are trained",
+      "summary": "A model is first trained on a vast amount of text to predict the next token, then tuned with human feedback to be useful and safe.",
+      "body": "## Why it matters\nThe training steps explain a model's strengths, its habits and its blind spots, and they are the reason models differ in tone, safety and knowledge cut-off.\n\n## How it works\n1. **[[Pretraining]]**: the model reads trillions of tokens of text and code, repeatedly guessing the next token and adjusting its [[parameter]]s to guess better. This takes thousands of specialised chips (GPUs) for weeks and produces a general text predictor.\n2. **Instruction tuning**: the model is trained on examples of questions with good answers, so it follows requests instead of just continuing text.\n3. **Preference tuning**: people rank several answers to the same prompt. The model is adjusted to produce the kinds of answers people prefer. A common method is [[reinforcement learning]] from human feedback.\n4. **Safety work and testing**: red-teaming (trying to make it fail), filters and evaluations before release.\n\nThe result is saved as a set of numbers (the parameters). Using the model to answer a question is called inference, and it is much cheaper than training.\n\n## Example\nPretrained alone, the model given \"How do I boil an egg?\" might continue with more questions in the same style. After instruction tuning it answers with steps.\n\n> Common mistake: Thinking a model keeps learning from your chats. Normally its parameters are fixed after training. Any \"memory\" is notes stored by the app.",
+      "level": "advanced",
+      "minutes": 1,
+      "fastMoving": true,
+      "related": [
+        "transformers-and-attention",
+        "fine-tuning-vs-prompting"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Training",
+      "definition": "The process of showing a model many examples so it adjusts its internal numbers to give better answers."
+    },
+    {
+      "term": "Model",
+      "definition": "The result of training: a file of numbers that turns an input into a prediction or an answer."
+    },
+    {
+      "term": "Machine learning",
+      "definition": "Programs that improve by finding patterns in data instead of following rules a person wrote."
+    },
+    {
+      "term": "Neural network",
+      "definition": "A model made of layers of simple connected units, whose connection strengths are learned from data."
+    },
+    {
+      "term": "Large language model",
+      "definition": "A very large model trained on huge amounts of text to predict what comes next, which lets it write and answer questions."
+    },
+    {
+      "term": "Token",
+      "definition": "A small piece of text, such as a short word or part of a word, that a language model reads and writes."
+    },
+    {
+      "term": "Temperature",
+      "definition": "A setting that controls how random a model's word choices are: low is steadier, high is more varied."
+    },
+    {
+      "term": "Context window",
+      "definition": "The amount of text, counted in tokens, that a model can see and use at one time."
+    },
+    {
+      "term": "Prompt",
+      "definition": "The text you give a model to tell it what to do."
+    },
+    {
+      "term": "Hallucination",
+      "definition": "A confident, fluent answer from a model that is false or made up."
+    },
+    {
+      "term": "Embedding",
+      "definition": "A list of numbers that represents the meaning of a piece of text, so similar meanings sit close together."
+    },
+    {
+      "term": "Vector",
+      "definition": "An ordered list of numbers, used to describe something such as the meaning of a sentence."
+    },
+    {
+      "term": "Fine-tuning",
+      "definition": "Continuing to train an existing model on your own examples so it adopts a style or skill."
+    },
+    {
+      "term": "Benchmark",
+      "definition": "A standard test set used to compare how well different models perform."
+    },
+    {
+      "term": "Bias",
+      "definition": "A systematic unfairness in results, often inherited from the data a model learned from."
+    },
+    {
+      "term": "Attention",
+      "definition": "A step inside a transformer where each token weighs how much every other token matters to its meaning."
+    },
+    {
+      "term": "Pretraining",
+      "definition": "The first, very large training stage where a model learns general language patterns from huge amounts of text."
+    },
+    {
+      "term": "Parameter",
+      "definition": "One of the numbers inside a model that is adjusted during training; large models have billions."
+    },
+    {
+      "term": "Reinforcement learning",
+      "definition": "Training by trial and feedback, where good outcomes are rewarded so the model repeats them."
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "ai-from-zero",
+      "title": "AI from zero",
+      "description": "From what AI is, through how chat assistants work and how to use them well, to how the models are built.",
+      "steps": [
+        "what-is-ai",
+        "ai-vs-ml-vs-deep-learning",
+        "how-chat-assistants-work",
+        "tokens-and-context-windows",
+        "writing-good-prompts",
+        "hallucinations-and-limits",
+        "using-ai-for-code-and-study",
+        "embeddings-and-search",
+        "retrieval-augmented-generation",
+        "fine-tuning-vs-prompting",
+        "agents-and-tools",
+        "evaluating-ai-output",
+        "ai-safety-bias-and-ethics",
+        "transformers-and-attention",
+        "how-models-are-trained"
+      ]
+    }
+  ]
+}

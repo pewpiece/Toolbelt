@@ -111,7 +111,12 @@ export const quoteCanvas = {
 } as const;
 export type QuoteCategory = keyof typeof quoteCanvas;
 
-export const quoteInk = { text: '#F2EBDD', gold: '#E3B964', muted: '#BDB39C' } as const;
+export const quoteInk = {
+  /** Thin outlines on the Quotes page (round buttons). */
+  outline: 'rgba(242,235,221,0.35)', text: '#F2EBDD', gold: '#E3B964', muted: '#BDB39C' } as const;
+
+/** Ink for the typographic book covers; every cover colour must keep 4.5:1 against it (content test). */
+export const bookInk = '#F5EFE0';
 
 /** Font family names registered by `fonts.ts` (IBM Plex, bundled so it works offline). */
 export const fonts = {
@@ -122,3 +127,6 @@ export const fonts = {
   sansBold: 'IBMPlexSans_600SemiBold',
   mono: 'IBMPlexMono_400Regular',
 } as const;
+
+/** Dimmed backdrop behind bottom sheets (same in every theme). */
+export const scrim = 'rgba(0,0,0,0.45)';

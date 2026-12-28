@@ -58,7 +58,7 @@ export default function TrackScreen() {
           <Button label={track.done === 0 && next.status === 'new' ? 'Start the track' : `Continue: ${next.title}`} onPress={() => open(next)} style={{ marginTop: space.lg }} testID="track-continue" />
         ) : (
           <Card style={{ marginTop: space.lg }}>
-            <T variant="h3">Track complete</T>
+            <T variant="h3" accessibilityRole="header">Track complete</T>
             <T variant="small" color="muted" style={{ marginTop: space.xs }}>
               You have read every note. Revisit any of them whenever you like.
             </T>

@@ -45,7 +45,7 @@ export function MyNotes({ type, id }: { type: TargetType; id: number }) {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Edit this note"
-              hitSlop={space.sm}
+              hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
               onPress={() => {
                 setEditing(n.id);
                 setDraft(n.body);
@@ -58,8 +58,8 @@ export function MyNotes({ type, id }: { type: TargetType; id: number }) {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Delete this note"
-              hitSlop={space.sm}
-              style={{ marginLeft: space.lg }}
+              hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
+              style={{ marginLeft: space.xl }}
               onPress={() => {
                 getRepos().saved.removeNote(n.id);
                 if (editing === n.id) {
