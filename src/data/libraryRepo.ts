@@ -184,6 +184,10 @@ export function createLibraryRepo(db: AppDb, now: Clock = Date.now) {
       return db.select().from(terms).orderBy(sql`${terms.term} COLLATE NOCASE`).all();
     },
 
+    termById(id: number): Term | null {
+      return db.select().from(terms).where(eq(terms.id, id)).get() ?? null;
+    },
+
     term(text: string): Term | null {
       return db.select().from(terms).where(sql`${terms.term} = ${text.trim()} COLLATE NOCASE`).get() ?? null;
     },
@@ -223,6 +227,20 @@ export function createLibraryRepo(db: AppDb, now: Clock = Date.now) {
     /** The first step of a track that is not done, or null when finished. */
     nextStep(trackId: number): TrackStep | null {
       return api.trackSteps(trackId).find((s) => s.status !== 'done') ?? null;
+    },
+
+    /** Tracks a note belongs to, each with the step that follows it (null when it is the last). */
+    tracksContaining(noteId: number): { track: Track; position: number; next: TrackStep | null }[] {
+      const rows = db.select({ trackId: trackSteps.trackId }).from(trackSteps).where(eq(trackSteps.noteId, noteId)).all();
+      const out: { track: Track; position: number; next: TrackStep | null }[] = [];
+      for (const r of rows) {
+        const t = db.select().from(tracks).where(eq(tracks.id, r.trackId)).get();
+        if (!t) continue;
+        const steps = api.trackSteps(t.id);
+        const index = steps.findIndex((s) => s.noteId === noteId);
+        out.push({ track: trackWithCounts(t), position: index + 1, next: steps[index + 1] ?? null });
+      }
+      return out;
     },
 
     /** Tracks the reader touched, most recent first, with their next step. Finished tracks are left out. */

@@ -84,6 +84,43 @@ export function Chip({
   );
 }
 
+/** One-of-n switch, e.g. Windows / Mac / Linux. */
+export function Segmented<V extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { value: V; label: string }[];
+  value: V;
+  onChange: (v: V) => void;
+  label: string;
+}) {
+  const { colors, radius, space, hit } = useTheme();
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', backgroundColor: colors.sunken, borderRadius: radius.md, padding: 3, alignSelf: 'flex-start' }}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            testID={`seg-${o.value}`}
+            accessibilityRole="radio"
+            accessibilityLabel={o.label}
+            accessibilityState={{ selected: on }}
+            onPress={() => onChange(o.value)}
+            style={{ minHeight: hit - 8, paddingHorizontal: space.lg, borderRadius: radius.md - 2, justifyContent: 'center', backgroundColor: on ? colors.surface : 'transparent' }}
+          >
+            <T variant={on ? 'bodyStrong' : 'body'} color={on ? 'text' : 'muted'}>
+              {o.label}
+            </T>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 /** A surface with a hairline border, like paper on paper. */
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { colors, radius, space } = useTheme();
@@ -124,6 +161,22 @@ export function Screen({ children, style }: { children: ReactNode; style?: Style
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.bg }, style]}>
       {children}
     </SafeAreaView>
+  );
+}
+
+/** A thin progress bar. `value` is 0 to 1. */
+export function ProgressBar({ value, label }: { value: number; label?: string }) {
+  const { colors, radius } = useTheme();
+  const pct = Math.round(Math.min(1, Math.max(0, value)) * 100);
+  return (
+    <View
+      accessibilityRole="progressbar"
+      accessibilityLabel={label ?? 'Progress'}
+      accessibilityValue={{ min: 0, max: 100, now: pct }}
+      style={{ height: 5, borderRadius: radius.pill, backgroundColor: colors.sunken, overflow: 'hidden' }}
+    >
+      <View style={{ width: `${pct}%`, height: '100%', backgroundColor: colors.accent }} />
+    </View>
   );
 }
 

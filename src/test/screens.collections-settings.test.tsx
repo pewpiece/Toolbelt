@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 
-import Collections from '../../app/(tabs)/collections';
+import Collections from '../../app/collections';
 import Settings from '../../app/(tabs)/settings';
 import { createBackupJson } from '@/services/backup';
 import { pickBackupText, shareBackup } from '@/services/backupIO';

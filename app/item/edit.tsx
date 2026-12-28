@@ -1,7 +1,8 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef } from 'react';
 
-import { EmptyState } from '@/features/common/ui';
+import { ScreenHeader } from '@/features/common/ScreenHeader';
+import { EmptyState, Screen } from '@/features/common/ui';
 import { ItemForm } from '@/features/items/ItemForm';
 import type { ItemInput } from '@/data/types';
 import { useLibrary } from '@/store/library';
@@ -18,7 +19,12 @@ export default function EditItem() {
   const existing = editingId !== null ? getRepos().items.get(editingId) : null;
 
   if (editingId !== null && !existing) {
-    return <EmptyState title="Item not found" hint="It may have been deleted." />;
+    return (
+      <Screen>
+        <ScreenHeader />
+        <EmptyState title="Item not found" hint="It may have been deleted." />
+      </Screen>
+    );
   }
 
   function save(input: ItemInput) {
@@ -39,13 +45,9 @@ export default function EditItem() {
   }
 
   return (
-    <>
-      <Stack.Screen options={{ title: existing ? 'Edit item' : 'New item' }} />
-      <ItemForm
-        initial={existing}
-        onSubmit={save}
-        submitLabel={existing ? 'Save changes' : 'Add item'}
-      />
-    </>
+    <Screen>
+      <ScreenHeader eyebrow={existing ? 'Edit' : 'New'} title={existing ? 'Edit item' : 'New item'} />
+      <ItemForm initial={existing} onSubmit={save} submitLabel={existing ? 'Save changes' : 'Add item'} />
+    </Screen>
   );
 }

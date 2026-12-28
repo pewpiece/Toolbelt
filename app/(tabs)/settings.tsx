@@ -1,8 +1,12 @@
 import Constants from 'expo-constants';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, View } from 'react-native';
 
-import { Button, Chip } from '@/features/common/ui';
+import { OS_NAMES, type OsName } from '@/data/libraryTypes';
+import { Icon } from '@/features/common/Icon';
+import { T } from '@/features/common/Typography';
+import { Button, Card, Chip, Screen, Segmented } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
 import { backupFileName, createBackupJson, describeRestore, restoreBackup } from '@/services/backup';
 import { pickBackupText, shareBackup } from '@/services/backupIO';
@@ -18,10 +22,12 @@ const THEMES: { mode: ThemeMode; label: string }[] = [
   { mode: 'ink', label: 'Ink' },
   { mode: 'sepia', label: 'Sepia' },
 ];
+const OS_LABEL: Record<OsName, string> = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
 
 export default function Settings() {
-  const { colors, font } = useTheme();
-  const { themeMode, fontSize, setThemeMode, setFontSize } = useSettings();
+  const { space } = useTheme();
+  const router = useRouter();
+  const { themeMode, fontSize, shortcutOs, setThemeMode, setFontSize, setShortcutOs } = useSettings();
   const bump = useLibrary((s) => s.bump);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Status>(null);
@@ -57,49 +63,82 @@ export default function Settings() {
       return describeRestore(summary);
     });
 
-  const section = (t: string) => (
-    <Text style={{ color: colors.muted, fontSize: font.small, fontWeight: '700', textTransform: 'uppercase', marginTop: 22, marginBottom: 8 }}>
+  const link = (testID: string, title: string, hint: string, to: string) => (
+    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={title} onPress={() => router.push(to as never)} style={{ marginBottom: space.sm }}>
+      <Card style={{ flexDirection: 'row', alignItems: 'center', padding: space.md + 2 }}>
+        <View style={{ flex: 1 }}>
+          <T variant="bodyStrong">{title}</T>
+          <T variant="caption" color="muted">
+            {hint}
+          </T>
+        </View>
+        <Icon name="chevron-right" size={20} color="muted" />
+      </Card>
+    </Pressable>
+  );
+
+  const label = (t: string) => (
+    <T variant="eyebrow" color="muted" accessibilityRole="header" style={{ marginTop: space.xxl, marginBottom: space.sm }}>
       {t}
-    </Text>
+    </T>
   );
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
-      {section('Theme')}
-      <View style={styles.row}>
-        {THEMES.map((t) => (
-          <Chip key={t.mode} label={t.label} selected={themeMode === t.mode} onPress={() => setThemeMode(t.mode)} testID={`theme-${t.mode}`} />
-        ))}
-      </View>
+    <Screen>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: space.xl, paddingBottom: space.huge * 2 }}>
+        <T variant="display" accessibilityRole="header" style={{ marginTop: space.md }}>
+          Settings
+        </T>
 
-      {section('Font size')}
-      <View style={styles.row}>
-        {FONT_SIZES.map((n) => (
-          <Chip key={n} label={String(n)} selected={fontSize === n} onPress={() => setFontSize(n)} testID={`font-${n}`} />
-        ))}
-      </View>
-      <View style={[styles.preview, { backgroundColor: colors.codeBg, borderColor: colors.rule }]}>
-        <Text style={{ color: colors.text, fontSize: font.body }}>The quick brown fox jumps over the lazy dog.</Text>
-        <Text style={{ color: colors.muted, fontFamily: 'monospace', fontSize: font.code, marginTop: 4 }}>git status -sb</Text>
-      </View>
+        {label('Theme')}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+          {THEMES.map((t) => (
+            <Chip key={t.mode} label={t.label} selected={themeMode === t.mode} onPress={() => setThemeMode(t.mode)} testID={`theme-${t.mode}`} />
+          ))}
+        </View>
+        <T variant="caption" color="muted">
+          Paper is light, Ink is dark, Sepia is a warm reading theme. System follows your phone.
+        </T>
 
-      {section('Backup')}
-      <Text style={{ color: colors.muted, fontSize: font.small, marginBottom: 10 }}>
-        Export your whole library (items, tags, collections, packs, pins and usage) to a JSON file, or restore one. Backups contain only data on this device.
-      </Text>
-      <Button label="Export library (JSON)" onPress={exportLibrary} disabled={busy} testID="export" />
-      <Button label="Import library (JSON)" variant="secondary" onPress={importLibrary} disabled={busy} style={{ marginTop: 8 }} testID="import" />
-      {status ? (
-        <Text accessibilityRole="alert" style={{ marginTop: 12, fontSize: font.body, color: status.tone === 'error' ? colors.danger : colors.text }}>
-          {status.text}
-        </Text>
-      ) : null}
+        {label('Text size')}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+          {FONT_SIZES.map((n) => (
+            <Chip key={n} label={String(n)} selected={fontSize === n} onPress={() => setFontSize(n)} testID={`font-${n}`} />
+          ))}
+        </View>
+        <Card style={{ marginTop: space.sm }}>
+          <T variant="reading">Plain words, set in a serif made for reading.</T>
+          <T variant="code" color="muted" style={{ marginTop: space.xs }}>
+            git status -sb
+          </T>
+        </Card>
 
-      {section('About')}
-      <Text style={{ color: colors.muted, fontSize: font.small }}>
-        DevCheat {Constants.expoConfig?.version ?? ''} · everything stays on this device. No account, no tracking.
-      </Text>
-    </ScrollView>
+        {label('Laptop shortcuts')}
+        <Segmented label="Operating system for shortcuts" value={shortcutOs} onChange={setShortcutOs} options={OS_NAMES.map((o) => ({ value: o, label: OS_LABEL[o] }))} />
+
+        {label('Library')}
+        {link('open-packs', 'Command packs', 'Update, import from a URL, remove', '/packs')}
+        {link('open-glossary', 'Glossary', 'Plain-English meanings of the jargon', '/glossary')}
+        {link('open-collections-settings', 'Collections', 'Groups of commands you use together', '/collections')}
+
+        {label('Backup')}
+        <T variant="small" color="muted" style={{ marginBottom: space.md }}>
+          Export your own things (commands, notes, saved items, collections, reading progress) to a JSON file, or restore one. Built-in notes, books and quotes come with the app.
+        </T>
+        <Button label="Export library (JSON)" onPress={exportLibrary} disabled={busy} testID="export" />
+        <Button label="Import library (JSON)" variant="secondary" onPress={importLibrary} disabled={busy} style={{ marginTop: space.sm }} testID="import" />
+        {status ? (
+          <T variant="body" color={status.tone === 'error' ? 'danger' : 'text'} accessibilityRole="alert" style={{ marginTop: space.md }}>
+            {status.text}
+          </T>
+        ) : null}
+
+        {label('About')}
+        <T variant="small" color="muted">
+          DevCheat {Constants.expoConfig?.version ?? ''}. Everything stays on this device: no account, no tracking.
+        </T>
+      </ScrollView>
+    </Screen>
   );
 }
 
@@ -108,7 +147,7 @@ function askMode(): Promise<'merge' | 'replace' | null> {
   return new Promise((resolve) => {
     Alert.alert(
       'Import backup',
-      'Merge adds what is missing and keeps your current data. Replace deletes everything on this device first.',
+      'Merge adds what is missing and keeps your current data. Replace deletes your own things on this device first.',
       [
         { text: 'Cancel', style: 'cancel', onPress: () => resolve(null) },
         { text: 'Merge', onPress: () => resolve('merge') },
@@ -116,7 +155,7 @@ function askMode(): Promise<'merge' | 'replace' | null> {
           text: 'Replace all',
           style: 'destructive',
           onPress: () =>
-            Alert.alert('Replace everything?', 'All current items, collections and packs on this device will be deleted.', [
+            Alert.alert('Replace everything?', 'All of your own commands, notes, collections and saved items on this device will be deleted.', [
               { text: 'Cancel', style: 'cancel', onPress: () => resolve(null) },
               { text: 'Replace', style: 'destructive', onPress: () => resolve('replace') },
             ]),
@@ -126,9 +165,3 @@ function askMode(): Promise<'merge' | 'replace' | null> {
     );
   });
 }
-
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingBottom: 60 },
-  row: { flexDirection: 'row', flexWrap: 'wrap' },
-  preview: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, padding: 12, marginTop: 8 },
-});

@@ -33,8 +33,6 @@ export interface Theme {
   hit: number;
   /** Text styles per role. Sizes scale with the user's font-size setting (13 to 20, default 15). */
   type: Record<TypeRole, TextStyle>;
-  /** Transitional size map for screens not yet moved to `type` roles. Removed when the last one is. */
-  font: { body: number; small: number; title: number; code: number };
 }
 
 const BASE_SIZE = 15;
@@ -82,12 +80,6 @@ export function buildTheme(mode: ThemeMode, system: string | null | undefined, f
     fonts,
     hit,
     type: typeRoles(fontSize),
-    font: {
-      body: fontSize,
-      small: Math.max(11, fontSize - 3),
-      title: fontSize + 5,
-      code: Math.max(11, fontSize - 1),
-    },
   };
 }
 

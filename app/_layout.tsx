@@ -8,7 +8,7 @@ import { ErrorState } from '@/features/common/ui';
 import { VariableFormHost } from '@/features/items/VariableForm';
 import { useAppFonts } from '@/features/settings/fonts';
 import { useTheme } from '@/features/settings/theme';
-import { bootstrapDatabase, seedStarterPacks } from '@/services/bootstrap';
+import { bootstrapDatabase, seedStarterContent } from '@/services/bootstrap';
 import { useLibrary } from '@/store/library';
 
 /** Replaces the default red error screen for crashes inside any route. */
@@ -21,7 +21,7 @@ export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Pro
 }
 
 export default function RootLayout() {
-  const { colors, dark, font } = useTheme();
+  const { colors, dark } = useTheme();
   // Step 1 runs once (idempotent, so a dev-mode double invoke is harmless).
   const [dbError] = useState<string | null>(() => {
     try {
@@ -41,15 +41,15 @@ export default function RootLayout() {
   useEffect(() => {
     if (dbError) return;
     let cancelled = false;
-    seedStarterPacks((p) => !cancelled && setProgress(p))
+    seedStarterContent((p) => !cancelled && setProgress(p))
       .then((result) => {
         if (cancelled) return;
-        if (result.invalid.length) setSeedError(`Some starter packs could not be loaded: ${result.invalid.join(', ')}`);
+        if (result.invalid.length) setSeedError(`Some built-in content could not be loaded: ${result.invalid.join(', ')}`);
         bump();
         setReady(true);
       })
       .catch((e: unknown) => {
-        if (!cancelled) setSeedError(e instanceof Error ? e.message : 'Installing the starter packs failed.');
+        if (!cancelled) setSeedError(e instanceof Error ? e.message : 'Installing the built-in content failed.');
         if (!cancelled) setReady(true); // the app is still usable without them
       });
     return () => {
@@ -66,29 +66,15 @@ export default function RootLayout() {
     );
   }
   if (!ready || !fontsReady) {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.bg, padding: 24 }}>
-        <Text style={{ color: colors.text, fontSize: font.title, fontWeight: '700' }}>DevCheat</Text>
-        {progress ? (
-          <Text style={{ color: colors.muted, fontSize: font.body, marginTop: 8 }} accessibilityLiveRegion="polite">
-            Setting up your starter library... {progress.done} / {progress.total}
-          </Text>
-        ) : null}
-      </View>
-    );
+    return <SetupScreen progress={progress} />;
   }
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <StatusBar style={dark ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.surface },
-          headerTintColor: colors.text,
-          contentStyle: { backgroundColor: colors.bg },
-        }}
-      >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'fade_from_bottom', animationDuration: 220 }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="quotes" options={{ animation: 'fade', animationDuration: 240 }} />
       </Stack>
       <VariableFormHost />
       <ToastHost />
@@ -97,11 +83,26 @@ export default function RootLayout() {
   );
 }
 
-function SeedWarning({ message }: { message: string }) {
-  const { colors, font } = useTheme();
+/** Shown while the built-in library installs on first launch (and while fonts load). */
+function SetupScreen({ progress }: { progress: { done: number; total: number } | null }) {
+  const { colors, space, type } = useTheme();
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', top: 40, left: 12, right: 12, padding: 10, borderRadius: 8, backgroundColor: colors.danger }}>
-      <Text style={{ color: colors.bg, fontSize: font.small }}>{message}</Text>
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.bg, padding: space.xxl }}>
+      <Text style={[type.display, { color: colors.text }]}>DevCheat</Text>
+      {progress ? (
+        <Text style={[type.body, { color: colors.muted, marginTop: space.sm }]} accessibilityLiveRegion="polite">
+          Setting up your library... {progress.done} / {progress.total}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+function SeedWarning({ message }: { message: string }) {
+  const { colors, space, radius, type } = useTheme();
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', top: space.huge, left: space.md, right: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: colors.danger }}>
+      <Text style={[type.small, { color: colors.bg }]}>{message}</Text>
     </View>
   );
 }

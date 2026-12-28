@@ -95,6 +95,11 @@ export function createSavedRepo(db: AppDb, now: Clock = Date.now) {
       db.delete(userNotes).where(eq(userNotes.id, noteId)).run();
     },
 
+    /** One of the reader's notes on a thing, with where it is attached. */
+    annotation(noteId: number): UserNote | null {
+      return db.select().from(userNotes).where(eq(userNotes.id, noteId)).get() ?? null;
+    },
+
     /** All the reader's notes on things, newest first, with what they are attached to. */
     allAnnotations(): (UserNote & { targetTitle: string })[] {
       const rows = db.select().from(userNotes).orderBy(desc(userNotes.updatedAt)).all();

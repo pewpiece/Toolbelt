@@ -68,6 +68,11 @@ export function createReferenceRepo(db: AppDb) {
       return db.select().from(shortcuts).where(cond).orderBy(asc(shortcuts.position), asc(shortcuts.id)).all().map(toShortcut);
     },
 
+    shortcutById(id: number): Shortcut | null {
+      const r = db.select().from(shortcuts).where(eq(shortcuts.id, id)).get();
+      return r ? toShortcut(r) : null;
+    },
+
     allShortcuts(): Shortcut[] {
       return db.select().from(shortcuts).orderBy(asc(shortcuts.position), asc(shortcuts.id)).all().map(toShortcut);
     },

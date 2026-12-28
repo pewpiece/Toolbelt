@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, TextInput, View } from 'react-native';
 
 import { ITEM_TYPES, type Item, type ItemInput, type ItemType } from '@/data/types';
 import { LIMITS, ValidationError } from '@/data/validation';
+import { T } from '@/features/common/Typography';
 import { Button, Chip } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
 
@@ -16,7 +17,7 @@ export function ItemForm({
   onSubmit: (input: ItemInput) => void;
   submitLabel?: string;
 }) {
-  const { colors, font } = useTheme();
+  const { colors, space, radius, type: ty } = useTheme();
   const [title, setTitle] = useState(initial?.title ?? '');
   const [body, setBody] = useState(initial?.body ?? '');
   const [description, setDescription] = useState(initial?.description ?? '');
@@ -30,38 +31,36 @@ export function ItemForm({
     setFieldError(null);
     setFormError(null);
     try {
-      onSubmit({
-        title,
-        body,
-        description,
-        type,
-        language: language || null,
-        tags: tagText.split(','),
-      });
+      onSubmit({ title, body, description, type, language: language || null, tags: tagText.split(',') });
     } catch (e) {
       if (e instanceof ValidationError) setFieldError({ field: e.field, message: e.message });
       else setFormError(e instanceof Error ? e.message : 'Could not save.');
     }
   }
 
-  const inputStyle = [styles.input, { color: colors.text, borderColor: colors.rule, fontSize: font.body, backgroundColor: colors.surface }];
+  const input = [ty.body, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.rule, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, paddingVertical: space.sm + 2 }];
   const err = (field: string) =>
     fieldError?.field === field ? (
-      <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: font.small, marginTop: 3 }}>
+      <T variant="small" color="danger" accessibilityRole="alert" style={{ marginTop: space.xs }}>
         {fieldError.message}
-      </Text>
+      </T>
     ) : null;
-  const label = (t: string) => <Text style={{ color: colors.muted, fontSize: font.small, marginBottom: 4, marginTop: 14 }}>{t}</Text>;
+  const label = (t: string) => (
+    <T variant="eyebrow" color="muted" style={{ marginBottom: space.xs, marginTop: space.lg }}>
+      {t}
+    </T>
+  );
 
   return (
-    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ padding: space.xl, paddingBottom: space.huge * 2 }} keyboardShouldPersistTaps="handled">
       {initial && initial.source !== 'user' ? (
-        <Text style={{ color: colors.muted, fontSize: font.small }}>
+        <T variant="small" color="muted">
           This item comes from a pack. Saving changes makes it yours, and pack updates will no longer overwrite it.
-        </Text>
+        </T>
       ) : null}
+
       {label('Title')}
-      <TextInput testID="field-title" accessibilityLabel="Title" value={title} onChangeText={setTitle} maxLength={LIMITS.title + 50} style={inputStyle} placeholder="Undo last commit" placeholderTextColor={colors.muted} />
+      <TextInput testID="field-title" accessibilityLabel="Title" value={title} onChangeText={setTitle} maxLength={LIMITS.title + 50} style={input} placeholder="Undo last commit" placeholderTextColor={colors.muted} />
       {err('title')}
 
       {label('Body (use {{name}} for fill-in values)')}
@@ -74,44 +73,38 @@ export function ItemForm({
         autoCapitalize="none"
         autoCorrect={false}
         textAlignVertical="top"
-        style={[inputStyle, { minHeight: 140, fontFamily: 'monospace' }]}
+        style={[...input, ty.code, { minHeight: 140 }]}
         placeholder="git reset --soft HEAD~1"
         placeholderTextColor={colors.muted}
       />
       {err('body')}
 
       {label('Description (optional)')}
-      <TextInput testID="field-description" accessibilityLabel="Description" value={description} onChangeText={setDescription} style={inputStyle} placeholder="One line on what it does" placeholderTextColor={colors.muted} />
+      <TextInput testID="field-description" accessibilityLabel="Description" value={description} onChangeText={setDescription} style={input} placeholder="One line on what it does" placeholderTextColor={colors.muted} />
       {err('description')}
 
       {label('Type')}
-      <View style={styles.row}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {ITEM_TYPES.map((t) => (
           <Chip key={t} label={t} selected={type === t} onPress={() => setType(t)} testID={`type-${t}`} />
         ))}
       </View>
       {err('type')}
 
-      {label('Language (optional, for highlighting)')}
-      <TextInput testID="field-language" accessibilityLabel="Language" value={language} onChangeText={setLanguage} autoCapitalize="none" style={inputStyle} placeholder="bash, python, sql..." placeholderTextColor={colors.muted} />
+      {label('Language (optional, for colouring)')}
+      <TextInput testID="field-language" accessibilityLabel="Language" value={language} onChangeText={setLanguage} autoCapitalize="none" style={input} placeholder="bash, python, sql..." placeholderTextColor={colors.muted} />
       {err('language')}
 
       {label('Tags (comma separated)')}
-      <TextInput testID="field-tags" accessibilityLabel="Tags" value={tagText} onChangeText={setTagText} autoCapitalize="none" style={inputStyle} placeholder="git, undo" placeholderTextColor={colors.muted} />
+      <TextInput testID="field-tags" accessibilityLabel="Tags" value={tagText} onChangeText={setTagText} autoCapitalize="none" style={input} placeholder="git, undo" placeholderTextColor={colors.muted} />
       {err('tags')}
 
       {formError ? (
-        <Text accessibilityRole="alert" style={{ color: colors.danger, marginTop: 12, fontSize: font.body }}>
+        <T variant="body" color="danger" accessibilityRole="alert" style={{ marginTop: space.md }}>
           {formError}
-        </Text>
+        </T>
       ) : null}
-      <Button label={submitLabel} onPress={submit} style={{ marginTop: 22 }} testID="submit-item" />
+      <Button label={submitLabel} onPress={submit} style={{ marginTop: space.xxl }} testID="submit-item" />
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingBottom: 60 },
-  input: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 9 },
-  row: { flexDirection: 'row', flexWrap: 'wrap' },
-});

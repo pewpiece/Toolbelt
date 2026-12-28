@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import type { Collection } from '@/data/types';
+import { Icon } from '@/features/common/Icon';
+import { T } from '@/features/common/Typography';
 import { Button } from '@/features/common/ui';
 import { useTheme } from '@/features/settings/theme';
 
@@ -24,21 +26,13 @@ export function CollectionPicker({
 }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      {visible ? (
-        <PickerBody collections={collections} memberIds={memberIds} onToggle={onToggle} onCreate={onCreate} onClose={onClose} />
-      ) : null}
+      {visible ? <PickerBody collections={collections} memberIds={memberIds} onToggle={onToggle} onCreate={onCreate} onClose={onClose} /> : null}
     </Modal>
   );
 }
 
-function PickerBody({
-  collections,
-  memberIds,
-  onToggle,
-  onCreate,
-  onClose,
-}: Omit<Parameters<typeof CollectionPicker>[0], 'visible'>) {
-  const { colors, font } = useTheme();
+function PickerBody({ collections, memberIds, onToggle, onCreate, onClose }: Omit<Parameters<typeof CollectionPicker>[0], 'visible'>) {
+  const { colors, space, radius, type, hit } = useTheme();
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -54,11 +48,15 @@ function PickerBody({
 
   return (
     <View style={styles.overlay}>
-      <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
-        <Text style={{ color: colors.text, fontSize: font.title - 2, fontWeight: '700', marginBottom: 8 }}>Add to collection</Text>
+      <View style={{ backgroundColor: colors.surface, padding: space.xl, borderTopLeftRadius: radius.lg + 4, borderTopRightRadius: radius.lg + 4 }}>
+        <T variant="h3" accessibilityRole="header" style={{ marginBottom: space.sm }}>
+          Add to collection
+        </T>
         <ScrollView style={{ maxHeight: 280 }} keyboardShouldPersistTaps="handled">
           {collections.length === 0 ? (
-            <Text style={{ color: colors.muted, fontSize: font.body, marginVertical: 10 }}>No collections yet. Create one below.</Text>
+            <T variant="body" color="muted" style={{ marginVertical: space.md }}>
+              No collections yet. Create one below.
+            </T>
           ) : null}
           {collections.map((c) => {
             const member = memberIds.includes(c.id);
@@ -67,17 +65,20 @@ function PickerBody({
                 key={c.id}
                 testID={`pick-${c.id}`}
                 accessibilityRole="checkbox"
+                accessibilityLabel={c.name}
                 accessibilityState={{ checked: member }}
                 onPress={() => onToggle(c, member)}
-                style={[styles.row, { borderBottomColor: colors.rule }]}
+                style={{ flexDirection: 'row', alignItems: 'center', minHeight: hit, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.rule }}
               >
-                <Text style={{ color: colors.accent, fontSize: font.body, width: 28 }}>{member ? '☑' : '☐'}</Text>
-                <Text style={{ color: colors.text, fontSize: font.body }}>{c.name}</Text>
+                <Icon name={member ? 'check-square' : 'square'} size={22} color={member ? 'accent' : 'muted'} />
+                <T variant="body" style={{ marginLeft: space.md }}>
+                  {c.name}
+                </T>
               </Pressable>
             );
           })}
         </ScrollView>
-        <View style={styles.newRow}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: space.md }}>
           <TextInput
             testID="new-collection"
             accessibilityLabel="New collection name"
@@ -86,25 +87,19 @@ function PickerBody({
             placeholder="New collection"
             placeholderTextColor={colors.muted}
             onSubmitEditing={create}
-            style={[styles.input, { color: colors.text, borderColor: colors.rule, fontSize: font.body }]}
+            style={[type.body, { flex: 1, color: colors.text, borderColor: colors.rule, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, minHeight: 44 }]}
           />
-          <Button label="Create" onPress={create} variant="secondary" style={{ marginLeft: 8 }} testID="create-collection" />
+          <Button label="Create" onPress={create} variant="secondary" style={{ marginLeft: space.sm }} testID="create-collection" />
         </View>
         {error ? (
-          <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: font.small, marginTop: 4 }}>
+          <T variant="small" color="danger" accessibilityRole="alert" style={{ marginTop: space.xs }}>
             {error}
-          </Text>
+          </T>
         ) : null}
-        <Button label="Done" onPress={onClose} style={{ marginTop: 14 }} />
+        <Button label="Done" onPress={onClose} style={{ marginTop: space.lg }} />
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' },
-  sheet: { padding: 18, borderTopLeftRadius: 18, borderTopRightRadius: 18 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
-  newRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
-  input: { flex: 1, borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },
-});
+const styles = StyleSheet.create({ overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' } });

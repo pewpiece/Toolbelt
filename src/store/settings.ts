@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { OS_NAMES, type OsName } from '@/data/libraryTypes';
+
 import { getRepos } from './repos';
 
 export type ThemeMode = 'system' | 'paper' | 'ink' | 'sepia';
@@ -10,9 +12,12 @@ export const DEFAULT_FONT_SIZE = 15;
 interface SettingsState {
   themeMode: ThemeMode;
   fontSize: number;
+  /** Which keys shortcuts show. */
+  shortcutOs: OsName;
   hydrate: () => void;
   setThemeMode: (m: ThemeMode) => void;
   setFontSize: (n: number) => void;
+  setShortcutOs: (os: OsName) => void;
 }
 
 export function parseThemeMode(v: string | null): ThemeMode {
@@ -20,6 +25,10 @@ export function parseThemeMode(v: string | null): ThemeMode {
   if (v === 'light') return 'paper';
   if (v === 'dark') return 'ink';
   return v === 'paper' || v === 'ink' || v === 'sepia' || v === 'system' ? v : 'system';
+}
+
+export function parseShortcutOs(v: string | null): OsName {
+  return (OS_NAMES as readonly string[]).includes(v ?? '') ? (v as OsName) : 'windows';
 }
 
 export function parseFontSize(v: string | null): number {
@@ -38,11 +47,13 @@ function persist(key: string, value: string) {
 export const useSettings = create<SettingsState>((set) => ({
   themeMode: 'system',
   fontSize: DEFAULT_FONT_SIZE,
+  shortcutOs: 'windows',
   hydrate: () => {
     const s = getRepos().settings;
     set({
       themeMode: parseThemeMode(s.get('themeMode')),
       fontSize: parseFontSize(s.get('fontSize')),
+      shortcutOs: parseShortcutOs(s.get('shortcutOs')),
     });
   },
   setThemeMode: (themeMode) => {
@@ -52,5 +63,9 @@ export const useSettings = create<SettingsState>((set) => ({
   setFontSize: (fontSize) => {
     set({ fontSize });
     persist('fontSize', String(fontSize));
+  },
+  setShortcutOs: (shortcutOs) => {
+    set({ shortcutOs });
+    persist('shortcutOs', shortcutOs);
   },
 }));

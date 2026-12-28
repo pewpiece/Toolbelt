@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
-import Packs from '../../app/(tabs)/packs';
+import Packs from '../../app/packs';
 import { resetRouter } from './expoRouterMock';
 import { freshApp } from './harness';
 import { seedBuiltinPacks } from '@/services/packs/builtin';

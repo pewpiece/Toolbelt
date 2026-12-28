@@ -115,6 +115,16 @@ describe('tracks and progress', () => {
     expect(r.library.progress(n.id)).toEqual({ status: 'new', percent: 0 });
   });
 
+  it('finds the tracks a note is in and the step after it', () => {
+    const r = setup();
+    r.content.apply(aiPack());
+    const [first, middle, last] = ['what-is-ai', 'neural-networks', 'transformers'].map((s) => r.library.noteBySlug(s)!);
+    expect(r.library.tracksContaining(first.id)).toMatchObject([{ track: { slug: 'ai-from-zero' }, position: 1, next: { slug: 'neural-networks' } }]);
+    expect(r.library.tracksContaining(middle.id)[0]).toMatchObject({ position: 2, next: { slug: 'transformers' } });
+    expect(r.library.tracksContaining(last.id)[0]).toMatchObject({ position: 3, next: null });
+    expect(r.library.tracksContaining(r.library.createUserNote({ title: 'T', body: 'b' }).id)).toEqual([]);
+  });
+
   it('lists recently opened notes newest first', () => {
     const r = setup();
     r.content.apply(aiPack());
@@ -135,6 +145,21 @@ describe('links between notes and commands', () => {
     expect(r.library.notesForItem(stash).map((n) => n.slug)).toEqual(['neural-networks']);
     expect(r.library.notesForItem({ packId: null, title: 'x' })).toEqual([]);
     expect(r.library.commandsFor({ ...note, commands: ['Nope::Missing'] })).toEqual([]);
+  });
+
+  it('looks things up by id (used by search results)', () => {
+    const r = setup();
+    r.content.apply(aiPack());
+    r.content.apply(shortcutPack);
+    const term = r.library.term('token')!;
+    expect(r.library.termById(term.id)?.definition).toMatch(/piece of text/);
+    expect(r.library.termById(9999)).toBeNull();
+    const sc = r.reference.allShortcuts()[0];
+    expect(r.reference.shortcutById(sc.id)?.action).toBe('Command palette');
+    expect(r.reference.shortcutById(9999)).toBeNull();
+    const a = r.saved.addNote('note', r.library.noteBySlug('what-is-ai')!.id, 'hi');
+    expect(r.saved.annotation(a.id)).toMatchObject({ targetType: 'note', body: 'hi' });
+    expect(r.saved.annotation(9999)).toBeNull();
   });
 
   it('resolves related notes', () => {
