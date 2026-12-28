@@ -4,12 +4,14 @@
 
 import ai from './ai.json';
 import books from './books.json';
+import booksMore from './books-more.json';
 import communication from './communication.json';
 import developerNotes from './developer-notes.json';
 import glossaryExtra from './glossary-extra.json';
 import ml from './ml.json';
 import presentation from './presentation.json';
 import quotes from './quotes.json';
+import quotesMore from './quotes-more.json';
 import shortcutsSystem from './shortcuts-system.json';
 import shortcutsVscode from './shortcuts-vscode.json';
 import shortcutsWebTerminal from './shortcuts-web-terminal.json';
@@ -17,12 +19,14 @@ import shortcutsWebTerminal from './shortcuts-web-terminal.json';
 export const BUILTIN_CONTENT: unknown[] = [
   ai,
   books,
+  booksMore,
   communication,
   developerNotes,
   glossaryExtra,
   ml,
   presentation,
   quotes,
+  quotesMore,
   shortcutsSystem,
   shortcutsVscode,
   shortcutsWebTerminal,

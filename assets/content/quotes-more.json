@@ -1,0 +1,251 @@
+{
+  "id": "quotes-more",
+  "version": "1",
+  "quotes": [
+    {
+      "key": "franklin-2-early-to-bed-and",
+      "text": "Early to bed and early to rise, makes a man healthy, wealthy and wise.",
+      "author": "Benjamin Franklin",
+      "source": "Poor Richard's Almanack, 1735",
+      "category": "focus"
+    },
+    {
+      "key": "seneca-2-life-if-well-lived",
+      "text": "Life, if well lived, is long enough.",
+      "author": "Seneca",
+      "source": "Moral Letters to Lucilius, Letter 93",
+      "category": "focus"
+    },
+    {
+      "key": "bacon-2-reading-maketh-a-full",
+      "text": "Reading maketh a full man; conference a ready man; and writing an exact man.",
+      "author": "Francis Bacon",
+      "source": "Of Studies, 1625",
+      "category": "focus"
+    },
+    {
+      "key": "plato-2-the-beginning-is-the",
+      "text": "The beginning is the most important part of the work.",
+      "author": "Plato",
+      "source": "Republic, Book 2",
+      "category": "focus"
+    },
+    {
+      "key": "mcilroy-2-make-each-program-do",
+      "text": "Make each program do one thing well. To do a new job, build afresh rather than complicate old programs by adding new features.",
+      "author": "Doug McIlroy",
+      "source": "Foreword, Bell System Technical Journal, 1978",
+      "category": "focus"
+    },
+    {
+      "key": "shakespeare-2-brevity-is-the-soul",
+      "text": "Brevity is the soul of wit.",
+      "author": "William Shakespeare",
+      "source": "Hamlet, Act 2, Scene 2",
+      "category": "craft"
+    },
+    {
+      "key": "hippocrates-2-life-is-short-the",
+      "text": "Life is short, the art long.",
+      "author": "Hippocrates",
+      "source": "Aphorisms, section 1",
+      "category": "craft"
+    },
+    {
+      "key": "knuth-2-science-is-what-we",
+      "text": "Science is what we understand well enough to explain to a computer. Art is everything else we do.",
+      "author": "Donald Knuth",
+      "source": "Foreword to A=B, 1996",
+      "category": "craft"
+    },
+    {
+      "key": "knuth-2-an-algorithm-must-be",
+      "text": "An algorithm must be seen to be believed.",
+      "author": "Donald Knuth",
+      "source": "The Art of Computer Programming, Volume 1, 1968",
+      "category": "craft"
+    },
+    {
+      "key": "thoreau-2-how-vain-it-is",
+      "text": "How vain it is to sit down to write when you have not stood up to live.",
+      "author": "Henry David Thoreau",
+      "source": "Journal, 19 August 1851",
+      "category": "craft"
+    },
+    {
+      "key": "pasteur-2-chance-favours-only-the",
+      "text": "Chance favours only the prepared mind.",
+      "author": "Louis Pasteur",
+      "source": "Lecture at the University of Lille, 1854",
+      "category": "learning"
+    },
+    {
+      "key": "einstein-2-education-is-what-remains",
+      "text": "Education is what remains after one has forgotten what one has learned in school.",
+      "author": "Albert Einstein",
+      "source": "Out of My Later Years, 1950",
+      "category": "learning"
+    },
+    {
+      "key": "hardy-2-beauty-is-the-first",
+      "text": "Beauty is the first test: there is no permanent place in the world for ugly mathematics.",
+      "author": "G. H. Hardy",
+      "source": "A Mathematician's Apology, 1940",
+      "category": "learning"
+    },
+    {
+      "key": "hilbert-2-we-must-know-we",
+      "text": "We must know. We will know.",
+      "author": "David Hilbert",
+      "source": "Retirement address, Konigsberg, 1930",
+      "category": "learning"
+    },
+    {
+      "key": "russell-2-mathematics-rightly-viewed-possesses",
+      "text": "Mathematics, rightly viewed, possesses not only truth, but supreme beauty.",
+      "author": "Bertrand Russell",
+      "source": "The Study of Mathematics, 1907",
+      "category": "learning"
+    },
+    {
+      "key": "descartes-2-i-think-therefore-i",
+      "text": "I think, therefore I am.",
+      "author": "Rene Descartes",
+      "source": "Principles of Philosophy, 1644",
+      "category": "learning"
+    },
+    {
+      "key": "bacon-2-knowledge-is-power",
+      "text": "Knowledge is power.",
+      "author": "Francis Bacon",
+      "source": "Meditationes Sacrae, 1597",
+      "category": "learning"
+    },
+    {
+      "key": "terence-2-i-am-human-and",
+      "text": "I am human, and nothing human is alien to me.",
+      "author": "Terence",
+      "source": "Heauton Timorumenos, 163 BC",
+      "category": "learning"
+    },
+    {
+      "key": "emerson-2-trust-thyself-every-heart",
+      "text": "Trust thyself: every heart vibrates to that iron string.",
+      "author": "Ralph Waldo Emerson",
+      "source": "Self-Reliance, 1841",
+      "category": "learning"
+    },
+    {
+      "key": "thoreau-2-things-do-not-change",
+      "text": "Things do not change; we change.",
+      "author": "Henry David Thoreau",
+      "source": "Walden, 1854",
+      "category": "learning"
+    },
+    {
+      "key": "nietzsche-2-he-who-has-a",
+      "text": "He who has a why to live can bear almost any how.",
+      "author": "Friedrich Nietzsche",
+      "source": "Twilight of the Idols, 1889",
+      "category": "resilience"
+    },
+    {
+      "key": "nietzsche-2-what-does-not-kill",
+      "text": "What does not kill me makes me stronger.",
+      "author": "Friedrich Nietzsche",
+      "source": "Twilight of the Idols, 1889",
+      "category": "resilience"
+    },
+    {
+      "key": "kierkegaard-2-life-can-only-be",
+      "text": "Life can only be understood backwards; but it must be lived forwards.",
+      "author": "Soren Kierkegaard",
+      "source": "Journals, 1843",
+      "category": "resilience"
+    },
+    {
+      "key": "frost-2-the-best-way-out",
+      "text": "The best way out is always through.",
+      "author": "Robert Frost",
+      "source": "A Servant to Servants, 1914",
+      "category": "resilience"
+    },
+    {
+      "key": "tennyson-2-to-strive-to-seek",
+      "text": "To strive, to seek, to find, and not to yield.",
+      "author": "Alfred Tennyson",
+      "source": "Ulysses, 1842",
+      "category": "resilience"
+    },
+    {
+      "key": "kipling-2-if-you-can-keep",
+      "text": "If you can keep your head when all about you are losing theirs and blaming it on you.",
+      "author": "Rudyard Kipling",
+      "source": "If, 1910",
+      "category": "resilience"
+    },
+    {
+      "key": "henley-2-i-am-the-master",
+      "text": "I am the master of my fate, I am the captain of my soul.",
+      "author": "William Ernest Henley",
+      "source": "Invictus, 1888",
+      "category": "resilience"
+    },
+    {
+      "key": "roosevelt-2-the-only-thing-we",
+      "text": "The only thing we have to fear is fear itself.",
+      "author": "Franklin D. Roosevelt",
+      "source": "First inaugural address, 1933",
+      "category": "resilience"
+    },
+    {
+      "key": "whitman-2-i-am-large-i",
+      "text": "I am large, I contain multitudes.",
+      "author": "Walt Whitman",
+      "source": "Song of Myself, 1855",
+      "category": "resilience"
+    },
+    {
+      "key": "shakespeare-2-there-is-nothing-either",
+      "text": "There is nothing either good or bad, but thinking makes it so.",
+      "author": "William Shakespeare",
+      "source": "Hamlet, Act 2, Scene 2",
+      "category": "reflection"
+    },
+    {
+      "key": "frost-2-two-roads-diverged-in",
+      "text": "Two roads diverged in a wood, and I took the one less traveled by, and that has made all the difference.",
+      "author": "Robert Frost",
+      "source": "The Road Not Taken, 1916",
+      "category": "reflection"
+    },
+    {
+      "key": "thoreau-2-most-men-lead-lives",
+      "text": "Most men lead lives of quiet desperation.",
+      "author": "Henry David Thoreau",
+      "source": "Walden, 1854",
+      "category": "reflection"
+    },
+    {
+      "key": "russell-2-mathematics-may-be-defined",
+      "text": "Mathematics may be defined as the subject in which we never know what we are talking about, nor whether what we are saying is true.",
+      "author": "Bertrand Russell",
+      "source": "Mysticism and Logic, 1918",
+      "category": "tech"
+    },
+    {
+      "key": "turing-2-machines-take-me-by",
+      "text": "Machines take me by surprise with great frequency.",
+      "author": "Alan Turing",
+      "source": "Computing Machinery and Intelligence, 1950",
+      "category": "tech"
+    },
+    {
+      "key": "dijkstra-2-the-art-of-programming",
+      "text": "The art of programming is the art of organizing complexity.",
+      "author": "Edsger Dijkstra",
+      "source": "Notes on Structured Programming, 1970",
+      "category": "tech"
+    }
+  ]
+}

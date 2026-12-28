@@ -14,11 +14,11 @@ B. **Open findings from that review, not fixed in this version:** some text size
    (six screens style their own); the editors have no load-error screen; a load error on a pushed screen has no Back button;
    some Settings labels still say "JSON" and "URL".
 C. **Content was written by me, from memory, and not fact-checked by an expert.** 57 notes, 75 glossary terms, 62
-   shortcuts, 30 book summaries and 92 quotes. Notes were checked by tests for shape, length and links, not for truth.
+   shortcuts, 59 book summaries and 127 quotes. Notes were checked by tests for shape, length and links, not for truth.
    Shortcuts differ by app version and keyboard layout. Book summaries are my own short descriptions, not the books' text,
    and may miss nuance. Quotes have named sources but I could not look each one up here; treat attributions as likely,
    not certain. AI notes go out of date fastest and are flagged.
-D. **Content is smaller than first planned:** 92 quotes (not 150), 57 notes (about 11 per topic), and no wave 2 topics yet
+D. **Content is smaller than first planned:** 127 quotes (not 150), 57 notes (about 11 per topic), and no wave 2 topics yet
    (Interview prep, Productivity, Money, Writing, more shortcuts and books).
 E. **First launch now installs more:** the 34 command packs plus 11 content files. Not timed on a phone.
 
