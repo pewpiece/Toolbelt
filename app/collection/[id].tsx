@@ -87,7 +87,7 @@ export default function CollectionDetail() {
                   value={renaming}
                   onChangeText={setRenaming}
                   autoFocus
-                  style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 9, color: colors.text, fontSize: font.body, backgroundColor: colors.surface }}
+                  style={{ borderWidth: 1, borderColor: colors.rule, borderRadius: 8, padding: 9, color: colors.text, fontSize: font.body, backgroundColor: colors.surface }}
                 />
                 {renameError ? <Text style={{ color: colors.danger, fontSize: font.small, marginTop: 4 }}>{renameError}</Text> : null}
                 <View style={{ flexDirection: 'row', marginTop: 8 }}>

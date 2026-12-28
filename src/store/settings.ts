@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 import { getRepos } from './repos';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeMode = 'system' | 'paper' | 'ink' | 'sepia';
 
 export const FONT_SIZES = [13, 14, 15, 16, 18, 20] as const;
 export const DEFAULT_FONT_SIZE = 15;
@@ -16,7 +16,10 @@ interface SettingsState {
 }
 
 export function parseThemeMode(v: string | null): ThemeMode {
-  return v === 'light' || v === 'dark' || v === 'system' ? v : 'system';
+  // v1.0 stored 'light' and 'dark'; they map onto the new Paper and Ink themes.
+  if (v === 'light') return 'paper';
+  if (v === 'dark') return 'ink';
+  return v === 'paper' || v === 'ink' || v === 'sepia' || v === 'system' ? v : 'system';
 }
 
 export function parseFontSize(v: string | null): number {

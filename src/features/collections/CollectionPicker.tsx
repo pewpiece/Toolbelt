@@ -69,9 +69,9 @@ function PickerBody({
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: member }}
                 onPress={() => onToggle(c, member)}
-                style={[styles.row, { borderBottomColor: colors.border }]}
+                style={[styles.row, { borderBottomColor: colors.rule }]}
               >
-                <Text style={{ color: colors.primary, fontSize: font.body, width: 28 }}>{member ? '☑' : '☐'}</Text>
+                <Text style={{ color: colors.accent, fontSize: font.body, width: 28 }}>{member ? '☑' : '☐'}</Text>
                 <Text style={{ color: colors.text, fontSize: font.body }}>{c.name}</Text>
               </Pressable>
             );
@@ -86,7 +86,7 @@ function PickerBody({
             placeholder="New collection"
             placeholderTextColor={colors.muted}
             onSubmitEditing={create}
-            style={[styles.input, { color: colors.text, borderColor: colors.border, fontSize: font.body }]}
+            style={[styles.input, { color: colors.text, borderColor: colors.rule, fontSize: font.body }]}
           />
           <Button label="Create" onPress={create} variant="secondary" style={{ marginLeft: 8 }} testID="create-collection" />
         </View>

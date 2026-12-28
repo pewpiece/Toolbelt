@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/features/settings/theme';
+
+import { T } from './Typography';
 
 export function Button({
   label,
@@ -13,14 +16,15 @@ export function Button({
 }: {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }) {
-  const { colors, font } = useTheme();
-  const bg = variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.chip;
-  const fg = variant === 'secondary' ? colors.text : colors.onPrimary;
+  const { colors, radius, space, hit } = useTheme();
+  const bg =
+    variant === 'primary' ? colors.accent : variant === 'danger' ? colors.danger : variant === 'ghost' ? 'transparent' : colors.sunken;
+  const fg = variant === 'primary' || variant === 'danger' ? 'onAccent' : variant === 'ghost' ? 'accent' : 'text';
   return (
     <Pressable
       testID={testID}
@@ -31,11 +35,13 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: bg, opacity: disabled ? 0.5 : pressed ? 0.8 : 1 },
+        { backgroundColor: bg, minHeight: hit, borderRadius: radius.md, paddingHorizontal: space.lg, opacity: disabled ? 0.5 : pressed ? 0.8 : 1 },
         style,
       ]}
     >
-      <Text style={{ color: fg, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
+      <T variant="label" color={fg}>
+        {label}
+      </T>
     </Pressable>
   );
 }
@@ -51,43 +57,102 @@ export function Chip({
   onPress?: () => void;
   testID?: string;
 }) {
-  const { colors, font } = useTheme();
+  const { colors, radius, space } = useTheme();
   return (
     <Pressable
       testID={testID}
       accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={label}
       accessibilityState={{ selected: !!selected }}
       onPress={onPress}
       style={[
         styles.chip,
-        { backgroundColor: selected ? colors.primary : colors.chip },
+        {
+          backgroundColor: selected ? colors.accent : colors.sunken,
+          borderRadius: radius.pill,
+          paddingVertical: space.xs + 2,
+          paddingHorizontal: space.md,
+          marginRight: space.sm,
+          marginBottom: space.xs + 2,
+        },
       ]}
     >
-      <Text style={{ color: selected ? colors.onPrimary : colors.text, fontSize: font.small }}>{label}</Text>
+      <T variant="caption" color={selected ? 'onAccent' : 'muted'}>
+        {label}
+      </T>
     </Pressable>
   );
 }
 
-export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
-  const { colors, font } = useTheme();
+/** A surface with a hairline border, like paper on paper. */
+export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const { colors, radius, space } = useTheme();
   return (
-    <View style={styles.empty} accessibilityRole="summary">
-      <Text style={{ color: colors.text, fontSize: font.title - 3, fontWeight: '600', textAlign: 'center' }}>{title}</Text>
-      {hint ? (
-        <Text style={{ color: colors.muted, fontSize: font.body, textAlign: 'center', marginTop: 6 }}>{hint}</Text>
+    <View
+      style={[
+        { backgroundColor: colors.surface, borderColor: colors.rule, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, padding: space.lg },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
+export function SectionHeader({ title, actionLabel, onAction }: { title: string; actionLabel?: string; onAction?: () => void }) {
+  const { space } = useTheme();
+  return (
+    <View style={[styles.sectionRow, { marginTop: space.xxl, marginBottom: space.md }]}>
+      <T variant="h3" accessibilityRole="header">
+        {title}
+      </T>
+      {actionLabel && onAction ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={`${actionLabel}: ${title}`} onPress={onAction} hitSlop={space.md}>
+          <T variant="small" color="accent">
+            {actionLabel}
+          </T>
+        </Pressable>
       ) : null}
-      {action ? <View style={{ marginTop: 14 }}>{action}</View> : null}
+    </View>
+  );
+}
+
+/** Page holder: themed background with the status-bar inset. Bottom inset is left to the tab bar. */
+export function Screen({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const { colors } = useTheme();
+  return (
+    <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.bg }, style]}>
+      {children}
+    </SafeAreaView>
+  );
+}
+
+export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
+  const { space } = useTheme();
+  return (
+    <View style={[styles.empty, { padding: space.xxxl }]} accessibilityRole="summary">
+      <T variant="h3" style={styles.center}>
+        {title}
+      </T>
+      {hint ? (
+        <T variant="body" color="muted" style={[styles.center, { marginTop: space.sm }]}>
+          {hint}
+        </T>
+      ) : null}
+      {action ? <View style={{ marginTop: space.lg }}>{action}</View> : null}
     </View>
   );
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
-  const { colors, font } = useTheme();
+  const { space } = useTheme();
   return (
-    <View style={styles.empty} accessibilityRole="alert">
-      <Text style={{ color: colors.danger, fontSize: font.body, textAlign: 'center' }}>{message}</Text>
+    <View style={[styles.empty, { padding: space.xxxl }]} accessibilityRole="alert">
+      <T variant="body" color="danger" style={styles.center}>
+        {message}
+      </T>
       {onRetry ? (
-        <View style={{ marginTop: 12 }}>
+        <View style={{ marginTop: space.md }}>
           <Button label="Retry" variant="secondary" onPress={onRetry} />
         </View>
       ) : null}
@@ -96,7 +161,10 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 }
 
 const styles = StyleSheet.create({
-  button: { paddingVertical: 12, paddingHorizontal: 18, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  chip: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 16, marginRight: 8, marginBottom: 6 },
-  empty: { padding: 28, alignItems: 'center', justifyContent: 'center' },
+  button: { alignItems: 'center', justifyContent: 'center' },
+  chip: { alignSelf: 'flex-start' },
+  sectionRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  screen: { flex: 1 },
+  empty: { alignItems: 'center', justifyContent: 'center' },
+  center: { textAlign: 'center' },
 });

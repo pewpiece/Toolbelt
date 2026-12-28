@@ -14,8 +14,9 @@ type Status = { tone: 'ok' | 'error'; text: string } | null;
 
 const THEMES: { mode: ThemeMode; label: string }[] = [
   { mode: 'system', label: 'System' },
-  { mode: 'light', label: 'Light' },
-  { mode: 'dark', label: 'Dark' },
+  { mode: 'paper', label: 'Paper' },
+  { mode: 'ink', label: 'Ink' },
+  { mode: 'sepia', label: 'Sepia' },
 ];
 
 export default function Settings() {
@@ -77,7 +78,7 @@ export default function Settings() {
           <Chip key={n} label={String(n)} selected={fontSize === n} onPress={() => setFontSize(n)} testID={`font-${n}`} />
         ))}
       </View>
-      <View style={[styles.preview, { backgroundColor: colors.codeBg, borderColor: colors.border }]}>
+      <View style={[styles.preview, { backgroundColor: colors.codeBg, borderColor: colors.rule }]}>
         <Text style={{ color: colors.text, fontSize: font.body }}>The quick brown fox jumps over the lazy dog.</Text>
         <Text style={{ color: colors.muted, fontFamily: 'monospace', fontSize: font.code, marginTop: 4 }}>git status -sb</Text>
       </View>

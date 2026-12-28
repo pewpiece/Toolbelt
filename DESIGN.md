@@ -17,7 +17,8 @@ Status: **proposed, awaiting sign-off.** Nothing here is built yet. Mockups: `de
 
 ## 1. Themes and colour
 Three reading themes; all text and UI pairs pass **WCAG AA (4.5:1)**. Weakest measured pair per theme:
-Paper 5.22 (accent on background), Ink 6.50 (muted on surface), Sepia 5.01 (muted on background); body text is 9.8 to 14.9.
+Paper 5.22 (accent on background), Ink 6.50 (muted on surface), Sepia 4.94 (accent on soft accent); body text is 9.8 to 14.9.
+`theme.test.ts` recomputes every pair on each run and compares these tables with the code.
 
 | Token | Paper (light) | Ink (dark) | Sepia (reading) |
 |---|---|---|---|
@@ -25,9 +26,9 @@ Paper 5.22 (accent on background), Ink 6.50 (muted on surface), Sepia 5.01 (mute
 | `surface` | `#FCFAF5` | `#181D26` | `#F1E8D4` |
 | `sunken` | `#EDE6D8` | `#0D1117` | `#E0D3B8` |
 | `text` | `#1E2430` | `#E8E4DA` | `#3B2F20` |
-| `muted` | `#5A6170` | `#9AA1AD` | `#6B5A43` |
+| `muted` | `#5A6170` | `#9AA1AD` | `#645340` |
 | `rule` | `#D8CFBD` | `#2A313D` | `#CFC0A0` |
-| `accent` | `#1F6F6B` | `#6FC3BB` | `#7A4E1D` |
+| `accent` | `#1F6F6B` | `#6FC3BB` | `#714718` |
 | `onAccent` | `#FFFFFF` | `#0B1514` | `#FFFFFF` |
 | `accentSoft` | `#D9EBE7` | `#1C3A3A` | `#DCC9A2` |
 | `highlight` (margin notes) | bg `#F3E2B3` / text `#5C3D05` | bg `#3A3016` / text `#EBCB80` | bg `#E8CF8E` / text `#4A3208` |
@@ -42,7 +43,7 @@ dusk `#243447` (All, Focus), moss `#2C4538` (Craft), clay `#51352C` (Resilience)
 slate `#2B313C` (Tech), sand-ink `#3B3326` (Reflection). Slight gradient to a darker shade of the same colour.
 
 ## 2. Type
-One family, **IBM Plex** (SIL OFL licence, bundled in the app so it works offline; about 200 KB for the weights used).
+One family, **IBM Plex** (SIL OFL licence, bundled in the app so it works offline; six TrueType files, about 1 MB before the APK's own compression).
 
 | Role | Face | Size / line height |
 |---|---|---|

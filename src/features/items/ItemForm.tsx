@@ -44,7 +44,7 @@ export function ItemForm({
     }
   }
 
-  const inputStyle = [styles.input, { color: colors.text, borderColor: colors.border, fontSize: font.body, backgroundColor: colors.surface }];
+  const inputStyle = [styles.input, { color: colors.text, borderColor: colors.rule, fontSize: font.body, backgroundColor: colors.surface }];
   const err = (field: string) =>
     fieldError?.field === field ? (
       <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: font.small, marginTop: 3 }}>

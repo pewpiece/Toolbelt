@@ -42,7 +42,7 @@ export default function Home() {
         autoCapitalize="none"
         autoCorrect={false}
         clearButtonMode="while-editing"
-        style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text, fontSize: font.body }]}
+        style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.rule, color: colors.text, fontSize: font.body }]}
       />
       {data && data.categories.length > 0 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} keyboardShouldPersistTaps="handled">
@@ -74,7 +74,7 @@ export default function Home() {
         title: 'DevCheat',
         headerRight: () => (
           <Pressable accessibilityRole="button" accessibilityLabel="Add item" onPress={() => router.push('/item/edit')} hitSlop={10} style={{ paddingHorizontal: 14 }}>
-            <Text style={{ color: colors.primary, fontSize: font.title, fontWeight: '600' }}>＋</Text>
+            <Text style={{ color: colors.accent, fontSize: font.title, fontWeight: '600' }}>＋</Text>
           </Pressable>
         ),
       }}

@@ -23,7 +23,7 @@ export function ItemCard({
       accessibilityLabel={`Open ${item.title}`}
       onPress={() => onOpen(item)}
       onLongPress={onLongPress ? () => onLongPress(item) : undefined}
-      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.rule }]}
     >
       <View style={{ flex: 1 }}>
         <Text numberOfLines={1} style={{ color: colors.text, fontSize: font.body, fontWeight: '600' }}>
@@ -40,9 +40,9 @@ export function ItemCard({
         accessibilityLabel={`Copy ${item.title}`}
         hitSlop={8}
         onPress={() => onCopy(item)}
-        style={[styles.copy, { backgroundColor: colors.chip }]}
+        style={[styles.copy, { backgroundColor: colors.sunken }]}
       >
-        <Text style={{ color: colors.primary, fontSize: font.small, fontWeight: '700' }}>COPY</Text>
+        <Text style={{ color: colors.accent, fontSize: font.small, fontWeight: '700' }}>COPY</Text>
       </Pressable>
     </Pressable>
   );

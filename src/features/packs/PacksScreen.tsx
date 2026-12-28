@@ -85,7 +85,7 @@ export default function PacksScreen() {
             keyboardType="url"
             placeholder="https://.../pack.json or tldr page .md"
             placeholderTextColor={colors.muted}
-            style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface, fontSize: font.body }]}
+            style={[styles.input, { color: colors.text, borderColor: colors.rule, backgroundColor: colors.surface, fontSize: font.body }]}
           />
           <Button
             label={busyId === 'import' ? 'Importing...' : 'Import'}
@@ -94,7 +94,7 @@ export default function PacksScreen() {
             style={{ marginTop: 8 }}
             testID="pack-import"
           />
-          {busyId !== null ? <ActivityIndicator style={{ marginTop: 10 }} color={colors.primary} /> : null}
+          {busyId !== null ? <ActivityIndicator style={{ marginTop: 10 }} color={colors.accent} /> : null}
           {status ? (
             <Text
               accessibilityRole="alert"
@@ -109,7 +109,7 @@ export default function PacksScreen() {
         <EmptyState title="No packs installed" hint="Starter packs install on first launch. You can also import a pack by URL above." />
       }
       renderItem={({ item }) => (
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.rule }]}>
           <Text style={{ color: colors.text, fontSize: font.body, fontWeight: '700' }}>{item.name}</Text>
           <Text style={{ color: colors.muted, fontSize: font.small, marginTop: 2 }}>
             {item.category} · {item.itemCount} {item.itemCount === 1 ? 'item' : 'items'} · v{item.version} ·{' '}

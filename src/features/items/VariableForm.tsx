@@ -64,7 +64,7 @@ function VariableFormBody({ title, variables, onSubmit, onCancel }: VariableForm
                   onChangeText={(v) => setValues((s) => ({ ...s, [name]: v }))}
                   placeholder={`{{${name}}}`}
                   placeholderTextColor={colors.muted}
-                  style={[styles.input, { color: colors.text, borderColor: colors.border, fontSize: font.body }]}
+                  style={[styles.input, { color: colors.text, borderColor: colors.rule, fontSize: font.body }]}
                 />
               </View>
             ))}

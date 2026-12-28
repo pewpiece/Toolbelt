@@ -6,6 +6,7 @@ import { Text, View } from 'react-native';
 import { ToastHost } from '@/features/common/Toast';
 import { ErrorState } from '@/features/common/ui';
 import { VariableFormHost } from '@/features/items/VariableForm';
+import { useAppFonts } from '@/features/settings/fonts';
 import { useTheme } from '@/features/settings/theme';
 import { bootstrapDatabase, seedStarterPacks } from '@/services/bootstrap';
 import { useLibrary } from '@/store/library';
@@ -31,6 +32,7 @@ export default function RootLayout() {
     }
   });
   const [seedError, setSeedError] = useState<string | null>(null);
+  const fontsReady = useAppFonts();
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const bump = useLibrary((s) => s.bump);
@@ -63,7 +65,7 @@ export default function RootLayout() {
       </View>
     );
   }
-  if (!ready) {
+  if (!ready || !fontsReady) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.bg, padding: 24 }}>
         <Text style={{ color: colors.text, fontSize: font.title, fontWeight: '700' }}>DevCheat</Text>

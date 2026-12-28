@@ -7,7 +7,7 @@ export function CodeBlock({ code, language }: { code: string; language?: string 
   const { colors, font } = useTheme();
   const tokens = tokenize(code, language);
   return (
-    <View style={[styles.box, { backgroundColor: colors.codeBg, borderColor: colors.border }]}>
+    <View style={[styles.box, { backgroundColor: colors.codeBg, borderColor: colors.rule }]}>
       <ScrollView horizontal showsHorizontalScrollIndicator>
         <Text
           selectable

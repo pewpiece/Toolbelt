@@ -41,10 +41,10 @@ describe('Settings screen', () => {
     const repos = freshApp();
     useSettings.setState({ themeMode: 'system', fontSize: 15 });
     await render(<Settings />);
-    await fireEvent.press(screen.getByTestId('theme-dark'));
+    await fireEvent.press(screen.getByTestId('theme-ink'));
     await fireEvent.press(screen.getByTestId('font-20'));
-    expect(useSettings.getState()).toMatchObject({ themeMode: 'dark', fontSize: 20 });
-    expect(repos.settings.get('themeMode')).toBe('dark');
+    expect(useSettings.getState()).toMatchObject({ themeMode: 'ink', fontSize: 20 });
+    expect(repos.settings.get('themeMode')).toBe('ink');
     expect(repos.settings.get('fontSize')).toBe('20');
   });
 

@@ -61,7 +61,7 @@ export default function Collections() {
               onSubmitEditing={create}
               placeholder="New collection name"
               placeholderTextColor={colors.muted}
-              style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface, fontSize: font.body }]}
+              style={[styles.input, { color: colors.text, borderColor: colors.rule, backgroundColor: colors.surface, fontSize: font.body }]}
             />
             <Button label="Add" onPress={create} style={{ marginLeft: 8 }} testID="add-collection" />
           </View>
@@ -79,7 +79,7 @@ export default function Collections() {
           accessibilityRole="button"
           onPress={() => router.push({ pathname: '/collection/[id]', params: { id: String(item.id) } })}
           onLongPress={() => confirmDelete(item.id, item.name)}
-          style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.rule }]}
         >
           <Text style={{ color: colors.text, fontSize: font.body, fontWeight: '600', flex: 1 }}>{item.name}</Text>
           <Text style={{ color: colors.muted, fontSize: font.small }}>

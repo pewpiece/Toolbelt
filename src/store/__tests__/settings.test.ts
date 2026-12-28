@@ -8,7 +8,10 @@ afterAll(() => setReposForTesting(null));
 
 describe('settings store', () => {
   it('parses stored values defensively', () => {
-    expect(parseThemeMode('dark')).toBe('dark');
+    expect(parseThemeMode('ink')).toBe('ink');
+    expect(parseThemeMode('sepia')).toBe('sepia');
+    expect(parseThemeMode('light')).toBe('paper'); // v1.0 stored value
+    expect(parseThemeMode('dark')).toBe('ink'); // v1.0 stored value
     expect(parseThemeMode('purple')).toBe('system');
     expect(parseThemeMode(null)).toBe('system');
     expect(parseFontSize('18')).toBe(18);
@@ -20,14 +23,14 @@ describe('settings store', () => {
   it('persists changes and restores them on hydrate', () => {
     const repos = createRepos(createTestDb());
     setReposForTesting(repos);
-    useSettings.getState().setThemeMode('dark');
+    useSettings.getState().setThemeMode('ink');
     useSettings.getState().setFontSize(18);
-    expect(repos.settings.get('themeMode')).toBe('dark');
+    expect(repos.settings.get('themeMode')).toBe('ink');
     expect(repos.settings.get('fontSize')).toBe('18');
 
     useSettings.setState({ themeMode: 'system', fontSize: DEFAULT_FONT_SIZE });
     useSettings.getState().hydrate();
-    expect(useSettings.getState()).toMatchObject({ themeMode: 'dark', fontSize: 18 });
+    expect(useSettings.getState()).toMatchObject({ themeMode: 'ink', fontSize: 18 });
   });
 
   it('keeps working in memory if saving fails', () => {
@@ -38,7 +41,7 @@ describe('settings store', () => {
         },
       },
     } as never);
-    expect(() => useSettings.getState().setThemeMode('light')).not.toThrow();
-    expect(useSettings.getState().themeMode).toBe('light');
+    expect(() => useSettings.getState().setThemeMode('paper')).not.toThrow();
+    expect(useSettings.getState().themeMode).toBe('paper');
   });
 });
