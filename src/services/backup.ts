@@ -35,16 +35,16 @@ export function backupFileName(now = new Date()): string {
 /** Parses and strictly validates untrusted backup text. Throws BackupError with a readable reason. */
 export function parseBackup(text: string): BackupFile {
   if (!text.trim()) throw new BackupError('The file is empty.');
-  if (text.length > MAX_BACKUP_CHARS) throw new BackupError('The file is too large to be a DevCheat backup.');
+  if (text.length > MAX_BACKUP_CHARS) throw new BackupError('The file is too large to be a PewMark backup.');
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
     throw new BackupError('This is not a valid JSON file.');
   }
-  if (!isObj(raw) || raw.app !== 'devcheat') throw new BackupError('This file is not a DevCheat backup.');
+  if (!isObj(raw) || raw.app !== 'devcheat') throw new BackupError('This file is not a PewMark backup.');
   if (raw.formatVersion !== 1 && raw.formatVersion !== 2) {
-    throw new BackupError(`Unsupported backup version (${String(raw.formatVersion)}). Update DevCheat and try again.`);
+    throw new BackupError(`Unsupported backup version (${String(raw.formatVersion)}). Update PewMark and try again.`);
   }
   if (!Array.isArray(raw.packs) || !Array.isArray(raw.items) || !Array.isArray(raw.collections)) {
     throw new BackupError('The backup is missing packs, items or collections.');

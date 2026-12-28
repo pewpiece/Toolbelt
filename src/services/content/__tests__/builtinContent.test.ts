@@ -82,8 +82,8 @@ describe('built-in content files', () => {
     expect(counts.terms).toBeGreaterThanOrEqual(70);
     expect(counts.tracks).toBeGreaterThanOrEqual(5);
     expect(counts.shortcuts).toBeGreaterThanOrEqual(60);
-    expect(counts.books).toBe(30);
-    expect(counts.quotes).toBeGreaterThanOrEqual(90);
+    expect(counts.books).toBeGreaterThanOrEqual(55);
+    expect(counts.quotes).toBeGreaterThanOrEqual(125);
   });
 
   it('installs into a real database with every track step linked, and is searchable', () => {

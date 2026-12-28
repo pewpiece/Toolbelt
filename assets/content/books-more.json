@@ -1,0 +1,507 @@
+{
+  "id": "books-more",
+  "version": "1",
+  "topic": {
+    "slug": "books",
+    "title": "Books",
+    "tagline": "Short, honest summaries",
+    "glyph": "Aa",
+    "kind": "books",
+    "position": 8
+  },
+  "books": [
+    {
+      "slug": "ai-engineering",
+      "title": "AI Engineering",
+      "author": "Chip Huyen",
+      "category": "AI engineering",
+      "cover": "#2E4A5C",
+      "oneLine": "How to build real applications on top of large pretrained models, and how to judge whether they work.",
+      "audience": "Developers building with language models",
+      "keyIdeas": [
+        "Start from the product need, then pick the model",
+        "Prompting, retrieval and fine-tuning are three levels of effort",
+        "Evaluation is the hard part and needs its own test set",
+        "Watch cost, speed and safety in production",
+        "Collect feedback from users to improve the system"
+      ],
+      "apply": "Write ten real questions your app must answer and score the current system on them."
+    },
+    {
+      "slug": "designing-ml-systems",
+      "title": "Designing Machine Learning Systems",
+      "author": "Chip Huyen",
+      "category": "AI engineering",
+      "cover": "#4F3F63",
+      "oneLine": "A guide to the whole life of a machine learning system, from data to deployment and monitoring.",
+      "audience": "Engineers moving models into production",
+      "keyIdeas": [
+        "Real systems are mostly data and plumbing, not models",
+        "Choose between batch and live predictions early",
+        "Monitor for drift after launch",
+        "Plan retraining and safe roll-outs",
+        "Design for the people who maintain it"
+      ],
+      "apply": "Draw the path data takes in one ML system you use, and mark where it could go stale."
+    },
+    {
+      "slug": "deep-learning-with-python",
+      "title": "Deep Learning with Python",
+      "author": "Francois Chollet",
+      "category": "AI engineering",
+      "cover": "#5C4B2E",
+      "oneLine": "A friendly, code-first introduction to deep learning by the creator of Keras.",
+      "audience": "Programmers new to deep learning",
+      "keyIdeas": [
+        "Learn with small working examples",
+        "Understand tensors, layers and training loops",
+        "Use pretrained models before building your own",
+        "Watch for overfitting and fix it step by step",
+        "Deep learning needs good data more than clever tricks"
+      ],
+      "apply": "Train a small image classifier and compare it with and without a pretrained base."
+    },
+    {
+      "slug": "nlp-with-transformers",
+      "title": "Natural Language Processing with Transformers",
+      "author": "Lewis Tunstall, Leandro von Werra and Thomas Wolf",
+      "category": "AI engineering",
+      "cover": "#3B4A6B",
+      "oneLine": "A practical tour of building text applications with transformer models and the Hugging Face tools.",
+      "audience": "Python developers working with text",
+      "keyIdeas": [
+        "Transformers read all words in a text together",
+        "Reuse pretrained models and adapt them to your task",
+        "Cover classification, question answering and generation",
+        "Measure quality with the right metric for each task",
+        "Think about speed and size when you deploy"
+      ],
+      "apply": "Fine-tune a small pretrained model on a short labelled text dataset."
+    },
+    {
+      "slug": "hundred-page-ml-book",
+      "title": "The Hundred-Page Machine Learning Book",
+      "author": "Andriy Burkov",
+      "category": "AI engineering",
+      "cover": "#2F5D50",
+      "oneLine": "The core ideas of machine learning, compressed into a short, dense book.",
+      "audience": "Readers who want an overview fast",
+      "keyIdeas": [
+        "Covers the main algorithms in a few pages each",
+        "Explains the basic maths used",
+        "Shows how to prepare data and judge models",
+        "Good for a first pass and for revision",
+        "Best followed by hands-on practice"
+      ],
+      "apply": "Read one chapter and implement its algorithm on a toy dataset."
+    },
+    {
+      "slug": "sutton-barto-rl",
+      "title": "Reinforcement Learning: An Introduction",
+      "author": "Richard Sutton and Andrew Barto",
+      "category": "AI engineering",
+      "cover": "#6B3A4A",
+      "oneLine": "The standard textbook on learning by trial, error and reward.",
+      "audience": "Students ready for some maths",
+      "keyIdeas": [
+        "An agent learns from rewards over time",
+        "Balance trying new things with using what works",
+        "Value functions estimate how good a situation is",
+        "Learn from experience even without a model of the world",
+        "Ideas link to games, robots and recommendations"
+      ],
+      "apply": "Code a simple bandit problem and watch the agent learn which option is best."
+    },
+    {
+      "slug": "mathematics-for-machine-learning",
+      "title": "Mathematics for Machine Learning",
+      "author": "Marc Deisenroth, A. Aldo Faisal and Cheng Soon Ong",
+      "category": "Maths",
+      "cover": "#4A4A6A",
+      "oneLine": "The linear algebra, calculus and probability that machine learning is built on.",
+      "audience": "Students who want the maths behind models",
+      "keyIdeas": [
+        "Vectors and matrices describe data and models",
+        "Derivatives tell a model which way to improve",
+        "Probability describes uncertainty",
+        "Optimisation is how training works",
+        "Each topic is tied to a machine learning use"
+      ],
+      "apply": "Work through the linear algebra chapter and apply it to a tiny regression by hand."
+    },
+    {
+      "slug": "islp",
+      "title": "An Introduction to Statistical Learning",
+      "author": "Gareth James, Daniela Witten, Trevor Hastie and Robert Tibshirani",
+      "category": "AI and ML",
+      "cover": "#5A3E36",
+      "oneLine": "A clear, not too mathematical introduction to statistical learning, with code labs.",
+      "audience": "Beginners who like explanations first",
+      "keyIdeas": [
+        "Bias and variance trade off against each other",
+        "Regression and classification are the core tasks",
+        "Resampling methods such as cross-validation test models fairly",
+        "Trees and boosting are strong for tables",
+        "Practical labs show each idea in code"
+      ],
+      "apply": "Do one chapter lab and write down what each result means in plain words."
+    },
+    {
+      "slug": "elements-of-statistical-learning",
+      "title": "The Elements of Statistical Learning",
+      "author": "Trevor Hastie, Robert Tibshirani and Jerome Friedman",
+      "category": "AI and ML",
+      "cover": "#2E4A5C",
+      "oneLine": "The more advanced companion to the introduction, with the theory behind many methods.",
+      "audience": "Advanced students and practitioners",
+      "keyIdeas": [
+        "Deep treatment of linear models and regularisation",
+        "Covers trees, boosting and support vector machines",
+        "Explains model assessment and selection",
+        "Mathematically demanding",
+        "A reference to return to, not a one-sitting read"
+      ],
+      "apply": "Pick one method you use and read its chapter to see what assumptions it makes."
+    },
+    {
+      "slug": "pattern-recognition-ml",
+      "title": "Pattern Recognition and Machine Learning",
+      "author": "Christopher Bishop",
+      "category": "AI and ML",
+      "cover": "#4F3F63",
+      "oneLine": "A classic that builds machine learning from a probabilistic point of view.",
+      "audience": "Students with a solid maths background",
+      "keyIdeas": [
+        "Treat learning as reasoning under uncertainty",
+        "Bayesian thinking gives principled answers",
+        "Graphical models show how variables depend on each other",
+        "Covers kernels, mixtures and sampling",
+        "Dense but rewarding"
+      ],
+      "apply": "Read the introduction chapter and redo its curve-fitting example yourself."
+    },
+    {
+      "slug": "probabilistic-ml-murphy",
+      "title": "Probabilistic Machine Learning: An Introduction",
+      "author": "Kevin Murphy",
+      "category": "AI and ML",
+      "cover": "#5C4B2E",
+      "oneLine": "A modern, wide textbook that links classic methods to today's deep learning, with a probability focus.",
+      "audience": "Graduate students and researchers",
+      "keyIdeas": [
+        "Starts with the maths of probability and optimisation",
+        "Covers linear models, trees and neural networks",
+        "Treats uncertainty as part of every prediction",
+        "Includes modern topics such as generative models",
+        "Freely available as a draft online"
+      ],
+      "apply": "Choose a model you know and work out what probability it assumes about the data."
+    },
+    {
+      "slug": "understanding-machine-learning",
+      "title": "Understanding Machine Learning",
+      "author": "Shai Shalev-Shwartz and Shai Ben-David",
+      "category": "AI and ML",
+      "cover": "#3B4A6B",
+      "oneLine": "The theory of why and when learning from data works.",
+      "audience": "Students interested in theory",
+      "keyIdeas": [
+        "Defines learning precisely and mathematically",
+        "Explains how much data a method needs",
+        "Shows why overfitting happens in theory",
+        "Covers classic algorithms with proofs",
+        "Gives a base for reading research papers"
+      ],
+      "apply": "Read the chapter on generalisation and summarise it in one page."
+    },
+    {
+      "slug": "think-bayes",
+      "title": "Think Bayes",
+      "author": "Allen Downey",
+      "category": "Maths",
+      "cover": "#2F5D50",
+      "oneLine": "Bayesian statistics taught with Python code instead of heavy formulas.",
+      "audience": "Programmers new to statistics",
+      "keyIdeas": [
+        "Update beliefs as evidence arrives",
+        "Use code to make probability concrete",
+        "Work from small problems up",
+        "Prior beliefs matter and should be stated",
+        "Simulation can replace difficult algebra"
+      ],
+      "apply": "Solve one everyday guessing problem, such as which bag a sweet came from, using Bayes in code."
+    },
+    {
+      "slug": "think-stats",
+      "title": "Think Stats",
+      "author": "Allen Downey",
+      "category": "Maths",
+      "cover": "#6B3A4A",
+      "oneLine": "Statistics for programmers, learned by working with real data in Python.",
+      "audience": "Beginners who like code more than formulas",
+      "keyIdeas": [
+        "Explore data before testing anything",
+        "Distributions describe how values spread",
+        "Correlation is not causation",
+        "Hypothesis tests ask if a result is due to chance",
+        "Use simulation to build intuition"
+      ],
+      "apply": "Pick a public dataset and plot the distribution of one column before anything else."
+    },
+    {
+      "slug": "naked-statistics",
+      "title": "Naked Statistics",
+      "author": "Charles Wheelan",
+      "category": "Maths",
+      "cover": "#4A4A6A",
+      "oneLine": "Everyday examples show what statistics can and cannot tell you, with almost no maths.",
+      "audience": "Anyone who reads numbers in the news",
+      "keyIdeas": [
+        "Averages can hide a lot",
+        "Samples must be chosen fairly",
+        "Correlation does not prove cause",
+        "Probability helps judge risk",
+        "Numbers can be used honestly or to mislead"
+      ],
+      "apply": "Next time you see a statistic in the news, ask how it was measured and who was left out."
+    },
+    {
+      "slug": "how-to-solve-it",
+      "title": "How to Solve It",
+      "author": "George Polya",
+      "category": "Maths",
+      "cover": "#5A3E36",
+      "oneLine": "A short guide to attacking any problem: understand it, plan, carry out the plan, look back.",
+      "audience": "Students of maths and programming",
+      "keyIdeas": [
+        "Make sure you understand the problem first",
+        "Look for a related problem you already solved",
+        "Try a simpler version of it",
+        "Check each step of your solution",
+        "Looking back teaches you the method for next time"
+      ],
+      "apply": "Pick a problem you are stuck on and write what is known, what is asked and a simpler case."
+    },
+    {
+      "slug": "concrete-mathematics",
+      "title": "Concrete Mathematics",
+      "author": "Ronald Graham, Donald Knuth and Oren Patashnik",
+      "category": "Maths",
+      "cover": "#2E4A5C",
+      "oneLine": "The maths of computer science: sums, recurrences, number theory and counting, with wit.",
+      "audience": "Strong students heading toward algorithms",
+      "keyIdeas": [
+        "Sums and recurrences describe how algorithms behave",
+        "Binomial coefficients appear everywhere",
+        "Number theory underlies hashing and codes",
+        "Learn tricks for solving hard sums",
+        "Playful problems build skill"
+      ],
+      "apply": "Take one loop from your code and work out exactly how many times it runs."
+    },
+    {
+      "slug": "linear-algebra-done-right",
+      "title": "Linear Algebra Done Right",
+      "author": "Sheldon Axler",
+      "category": "Maths",
+      "cover": "#4F3F63",
+      "oneLine": "A proof-based look at linear algebra that centres on vector spaces and linear maps.",
+      "audience": "Maths-minded students",
+      "keyIdeas": [
+        "Vector spaces come before matrices",
+        "Linear maps are the main objects",
+        "Eigenvalues are explored without determinants at first",
+        "Proofs are short and clear",
+        "Builds a deep base for later study"
+      ],
+      "apply": "Prove for yourself that a small set of vectors spans a plane."
+    },
+    {
+      "slug": "intro-linear-algebra-strang",
+      "title": "Introduction to Linear Algebra",
+      "author": "Gilbert Strang",
+      "category": "Maths",
+      "cover": "#5C4B2E",
+      "oneLine": "Linear algebra taught through pictures of vectors, matrices and the four fundamental subspaces.",
+      "audience": "Beginners and engineers",
+      "keyIdeas": [
+        "Matrices act on vectors like machines",
+        "The four subspaces explain solutions to equations",
+        "Elimination is the workhorse method",
+        "Eigenvalues describe repeated change",
+        "Applications from graphs to data"
+      ],
+      "apply": "Take a 2 by 2 matrix and draw what it does to a square."
+    },
+    {
+      "slug": "calculus-made-easy",
+      "title": "Calculus Made Easy",
+      "author": "Silvanus P. Thompson",
+      "category": "Maths",
+      "cover": "#3B4A6B",
+      "oneLine": "A short, cheerful old classic that shows calculus is simpler than its reputation.",
+      "audience": "Anyone afraid of calculus",
+      "keyIdeas": [
+        "A derivative is a rate of change",
+        "An integral adds up many small pieces",
+        "Small quantities can be handled with care",
+        "Most rules follow from a few ideas",
+        "Practice makes it familiar"
+      ],
+      "apply": "Compute the slope of a simple curve by hand at three points, then look at the pattern."
+    },
+    {
+      "slug": "discrete-mathematics-rosen",
+      "title": "Discrete Mathematics and Its Applications",
+      "author": "Kenneth Rosen",
+      "category": "Maths",
+      "cover": "#2F5D50",
+      "oneLine": "A broad textbook on logic, sets, counting, graphs and proofs for computer science students.",
+      "audience": "First and second year computing students",
+      "keyIdeas": [
+        "Logic and proofs train precise thinking",
+        "Sets and functions describe data",
+        "Counting methods size up problems",
+        "Graphs model networks and relations",
+        "Induction proves things about loops and recursion"
+      ],
+      "apply": "Prove by induction that the sum of the first n whole numbers is n(n+1)/2."
+    },
+    {
+      "slug": "mathematics-for-computer-science",
+      "title": "Mathematics for Computer Science",
+      "author": "Eric Lehman, Tom Leighton and Albert Meyer",
+      "category": "Maths",
+      "cover": "#6B3A4A",
+      "oneLine": "A free university text on the maths a computer scientist needs, from proofs to probability.",
+      "audience": "Computing students who want a free text",
+      "keyIdeas": [
+        "Proof methods are the foundation",
+        "Graph theory and number theory are central",
+        "Counting and probability follow",
+        "Real examples from computing run throughout",
+        "Freely available from the authors"
+      ],
+      "apply": "Read the chapter on proofs and write one proof of your own."
+    },
+    {
+      "slug": "clrs",
+      "title": "Introduction to Algorithms",
+      "author": "Thomas Cormen, Charles Leiserson, Ronald Rivest and Clifford Stein",
+      "category": "Data structures and algorithms",
+      "cover": "#4A4A6A",
+      "oneLine": "The standard reference on algorithms and data structures, with analysis.",
+      "audience": "Students and engineers who want depth",
+      "keyIdeas": [
+        "Analyse running time with big-O thinking",
+        "Sorting, searching and graph algorithms",
+        "Dynamic programming and greedy methods",
+        "Core data structures such as heaps and trees",
+        "Rigorous but a reference rather than a quick read"
+      ],
+      "apply": "Pick one algorithm you use, such as sorting, and write out why it takes the time it does."
+    },
+    {
+      "slug": "algorithm-design-manual",
+      "title": "The Algorithm Design Manual",
+      "author": "Steven Skiena",
+      "category": "Data structures and algorithms",
+      "cover": "#5A3E36",
+      "oneLine": "A practical guide to choosing and designing algorithms, with a catalogue of problems.",
+      "audience": "Developers and interview candidates",
+      "keyIdeas": [
+        "Model the real problem as a known one",
+        "Know which data structure fits",
+        "Learn to spot when brute force is enough",
+        "Includes war stories of real problems",
+        "Has a catalogue to look up approaches"
+      ],
+      "apply": "Take a problem at work and ask which well-known problem it resembles."
+    },
+    {
+      "slug": "grokking-algorithms",
+      "title": "Grokking Algorithms",
+      "author": "Aditya Bhargava",
+      "category": "Data structures and algorithms",
+      "cover": "#2E4A5C",
+      "oneLine": "A picture-led, friendly introduction to the main algorithms for beginners.",
+      "audience": "Complete beginners to algorithms",
+      "keyIdeas": [
+        "Big-O explained with simple drawings",
+        "Arrays versus linked lists",
+        "Recursion, sorting and hash tables",
+        "Graphs and shortest paths",
+        "Greedy and dynamic programming made approachable"
+      ],
+      "apply": "Draw a small graph on paper and find the shortest path by hand."
+    },
+    {
+      "slug": "algorithms-sedgewick",
+      "title": "Algorithms",
+      "author": "Robert Sedgewick and Kevin Wayne",
+      "category": "Data structures and algorithms",
+      "cover": "#4F3F63",
+      "oneLine": "Core algorithms and data structures with clear code and good visualisations.",
+      "audience": "Students in a first algorithms course",
+      "keyIdeas": [
+        "Compare implementations by measuring them",
+        "Stacks, queues, trees and hash tables",
+        "Sorting and searching in detail",
+        "Graph and string algorithms",
+        "Code you can actually run"
+      ],
+      "apply": "Implement a stack and a queue yourself and test each with a few examples."
+    },
+    {
+      "slug": "cracking-coding-interview",
+      "title": "Cracking the Coding Interview",
+      "author": "Gayle Laakmann McDowell",
+      "category": "Data structures and algorithms",
+      "cover": "#5C4B2E",
+      "oneLine": "A guide to technical interviews, with a large set of practice problems.",
+      "audience": "Students preparing for job interviews",
+      "keyIdeas": [
+        "Understand how interviews are run",
+        "Practise a clear problem-solving routine",
+        "Review core data structures and algorithms",
+        "Think aloud so the interviewer follows",
+        "Practise on paper or a whiteboard"
+      ],
+      "apply": "Solve one problem aloud, explaining each step as if to an interviewer."
+    },
+    {
+      "slug": "dsa-in-python",
+      "title": "Data Structures and Algorithms in Python",
+      "author": "Michael Goodrich, Roberto Tamassia and Michael Goldwasser",
+      "category": "Data structures and algorithms",
+      "cover": "#3B4A6B",
+      "oneLine": "A university text that teaches data structures and algorithms using Python.",
+      "audience": "Python learners in a data structures course",
+      "keyIdeas": [
+        "Arrays, lists, stacks and queues",
+        "Trees, heaps and priority queues",
+        "Maps and hash tables",
+        "Sorting and searching",
+        "Object-oriented design of structures"
+      ],
+      "apply": "Write your own simple linked list in Python and add methods to insert and delete."
+    },
+    {
+      "slug": "dasgupta-algorithms",
+      "title": "Algorithms",
+      "author": "Sanjoy Dasgupta, Christos Papadimitriou and Umesh Vazirani",
+      "category": "Data structures and algorithms",
+      "cover": "#2F5D50",
+      "oneLine": "A short, elegant text that teaches the main algorithm ideas with insight.",
+      "audience": "Students who like clear, concise books",
+      "keyIdeas": [
+        "Divide and conquer",
+        "Graph search and paths",
+        "Greedy methods",
+        "Dynamic programming",
+        "Dealing with hard problems"
+      ],
+      "apply": "Read the divide and conquer chapter and explain merge sort to a friend."
+    }
+  ]
+}

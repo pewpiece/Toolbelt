@@ -120,10 +120,10 @@ describe('parseBackup validation', () => {
   it.each([
     ['empty file', '', /empty/],
     ['not JSON', 'hello', /not a valid JSON/],
-    ['wrong app', JSON.stringify({ app: 'other', formatVersion: 1 }), /not a DevCheat backup/],
+    ['wrong app', JSON.stringify({ app: 'other', formatVersion: 1 }), /not a PewMark backup/],
     ['future version', JSON.stringify({ app: 'devcheat', formatVersion: 3 }), /Unsupported backup version/],
     ['missing arrays', JSON.stringify({ app: 'devcheat', formatVersion: 1 }), /missing packs, items or collections/],
-    ['array root', '[]', /not a DevCheat backup/],
+    ['array root', '[]', /not a PewMark backup/],
   ])('rejects %s', (_label, text, message) => {
     expect(() => parseBackup(text)).toThrow(BackupError);
     expect(() => parseBackup(text)).toThrow(message);

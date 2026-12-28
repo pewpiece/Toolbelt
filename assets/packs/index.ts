@@ -24,6 +24,7 @@ import networkingSubnetting from './networking-subnetting.json';
 import nginxDeployment from './nginx-deployment.json';
 import npmNode from './npm-node.json';
 import pandasNumpy from './pandas-numpy.json';
+import promptTemplates from './prompt-templates.json';
 import pydanticSqlalchemy from './pydantic-sqlalchemy.json';
 import pythonVirtualenv from './python-virtualenv.json';
 import reactTypescript from './react-typescript.json';
@@ -60,6 +61,7 @@ export const BUILTIN_PACKS: unknown[] = [
   nginxDeployment,
   npmNode,
   pandasNumpy,
+  promptTemplates,
   pydanticSqlalchemy,
   pythonVirtualenv,
   reactTypescript,
