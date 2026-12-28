@@ -1,0 +1,126 @@
+{
+  "id": "shortcuts-system",
+  "version": "1",
+  "topic": {
+    "slug": "shortcuts",
+    "title": "Shortcuts",
+    "tagline": "Windows, Mac and Linux",
+    "glyph": "Ctrl K",
+    "kind": "shortcuts",
+    "position": 6
+  },
+  "shortcuts": [
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Copy",
+      "win": "Ctrl+C",
+      "mac": "Cmd+C"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Paste",
+      "win": "Ctrl+V",
+      "mac": "Cmd+V"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Undo",
+      "win": "Ctrl+Z",
+      "mac": "Cmd+Z"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Redo",
+      "win": "Ctrl+Y",
+      "mac": "Cmd+Shift+Z"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Select all",
+      "win": "Ctrl+A",
+      "mac": "Cmd+A"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Find",
+      "win": "Ctrl+F",
+      "mac": "Cmd+F"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Everyday",
+      "action": "Save",
+      "win": "Ctrl+S",
+      "mac": "Cmd+S"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Switch between apps",
+      "win": "Alt+Tab",
+      "mac": "Cmd+Tab"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Take a screenshot of an area",
+      "win": "Win+Shift+S",
+      "mac": "Cmd+Shift+4"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Lock the screen",
+      "win": "Win+L",
+      "mac": "Ctrl+Cmd+Q"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Show the desktop",
+      "win": "Win+D",
+      "mac": "F11"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Open search",
+      "win": "Win+S",
+      "mac": "Cmd+Space"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Open the emoji picker",
+      "win": "Win+.",
+      "mac": "Ctrl+Cmd+Space"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Open the task manager",
+      "win": "Ctrl+Shift+Esc",
+      "mac": "Cmd+Option+Esc"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Close the current window",
+      "win": "Alt+F4",
+      "mac": "Cmd+W"
+    },
+    {
+      "app": "Windows and Mac",
+      "group": "Windows",
+      "action": "Rename a selected file",
+      "win": "F2",
+      "mac": "Return"
+    }
+  ]
+}

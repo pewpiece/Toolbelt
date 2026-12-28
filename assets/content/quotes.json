@@ -1,0 +1,658 @@
+{
+  "id": "quotes",
+  "version": "1",
+  "topic": {
+    "slug": "quotes",
+    "title": "Quotes",
+    "tagline": "Words worth rereading",
+    "glyph": "“”",
+    "kind": "quotes",
+    "position": 8
+  },
+  "quotes": [
+    {
+      "key": "seneca-it-is-not-that",
+      "text": "It is not that we have a short time to live, but that we waste a lot of it.",
+      "author": "Seneca",
+      "source": "On the Shortness of Life",
+      "category": "focus"
+    },
+    {
+      "key": "seneca-while-we-are-postponing",
+      "text": "While we are postponing, life speeds by.",
+      "author": "Seneca",
+      "source": "Moral Letters to Lucilius, Letter 1",
+      "category": "focus"
+    },
+    {
+      "key": "franklin-dost-thou-love-life",
+      "text": "Dost thou love life? Then do not squander time, for that is the stuff life is made of.",
+      "author": "Benjamin Franklin",
+      "source": "Poor Richard's Almanack, 1746",
+      "category": "focus"
+    },
+    {
+      "key": "franklin-lost-time-is-never",
+      "text": "Lost time is never found again.",
+      "author": "Benjamin Franklin",
+      "source": "Poor Richard's Almanack, 1748",
+      "category": "focus"
+    },
+    {
+      "key": "thoreau-the-price-of-anything",
+      "text": "The price of anything is the amount of life you exchange for it.",
+      "author": "Henry David Thoreau",
+      "source": "Walden, 1854",
+      "category": "focus"
+    },
+    {
+      "key": "thoreau-simplicity-simplicity-simplicity-i",
+      "text": "Simplicity, simplicity, simplicity! I say, let your affairs be as two or three, and not a hundred or a thousand.",
+      "author": "Henry David Thoreau",
+      "source": "Walden, 1854",
+      "category": "focus"
+    },
+    {
+      "key": "aurelius-do-not-waste-the",
+      "text": "Do not waste the remainder of your life in thoughts about others, when you do not refer your thoughts to some object of common utility.",
+      "author": "Marcus Aurelius",
+      "source": "Meditations, Book 3, translated by George Long, 1862",
+      "category": "focus"
+    },
+    {
+      "key": "epictetus-first-say-to-yourself",
+      "text": "First say to yourself what you would be; and then do what you have to do.",
+      "author": "Epictetus",
+      "source": "Discourses, Book 3",
+      "category": "focus"
+    },
+    {
+      "key": "saint-exupery-perfection-is-achieved-not",
+      "text": "Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.",
+      "author": "Antoine de Saint-Exupery",
+      "source": "Wind, Sand and Stars, 1939",
+      "category": "focus"
+    },
+    {
+      "key": "perlis-simplicity-does-not-precede",
+      "text": "Simplicity does not precede complexity, but follows it.",
+      "author": "Alan Perlis",
+      "source": "Epigrams on Programming, 1982",
+      "category": "focus"
+    },
+    {
+      "key": "kernighan-controlling-complexity-is-the",
+      "text": "Controlling complexity is the essence of computer programming.",
+      "author": "Brian Kernighan",
+      "source": "Software Tools, 1976",
+      "category": "focus"
+    },
+    {
+      "key": "dijkstra-simplicity-is-prerequisite-for",
+      "text": "Simplicity is prerequisite for reliability.",
+      "author": "Edsger Dijkstra",
+      "source": "EWD498, 1975",
+      "category": "focus"
+    },
+    {
+      "key": "rams-good-design-is-as",
+      "text": "Good design is as little design as possible.",
+      "author": "Dieter Rams",
+      "source": "Ten Principles for Good Design",
+      "category": "focus"
+    },
+    {
+      "key": "voltaire-the-best-is-the",
+      "text": "The best is the enemy of the good.",
+      "author": "Voltaire",
+      "source": "La Begueule, 1772",
+      "category": "focus"
+    },
+    {
+      "key": "kahneman-nothing-in-life-is",
+      "text": "Nothing in life is as important as you think it is, while you are thinking about it.",
+      "author": "Daniel Kahneman",
+      "source": "Thinking, Fast and Slow, 2011",
+      "category": "focus"
+    },
+    {
+      "key": "covey-most-people-do-not",
+      "text": "Most people do not listen with the intent to understand; they listen with the intent to reply.",
+      "author": "Stephen Covey",
+      "source": "The 7 Habits of Highly Effective People, 1989",
+      "category": "focus"
+    },
+    {
+      "key": "zinsser-clutter-is-the-disease",
+      "text": "Clutter is the disease of American writing.",
+      "author": "William Zinsser",
+      "source": "On Writing Well, 1976",
+      "category": "focus"
+    },
+    {
+      "key": "orwell-if-it-is-possible",
+      "text": "If it is possible to cut a word out, always cut it out.",
+      "author": "George Orwell",
+      "source": "Politics and the English Language, 1946",
+      "category": "focus"
+    },
+    {
+      "key": "knuth-we-should-forget-about",
+      "text": "We should forget about small efficiencies, say about 97 percent of the time: premature optimization is the root of all evil.",
+      "author": "Donald Knuth",
+      "source": "Structured Programming with go to Statements, 1974",
+      "category": "craft"
+    },
+    {
+      "key": "sussman-programs-must-be-written",
+      "text": "Programs must be written for people to read, and only incidentally for machines to execute.",
+      "author": "Harold Abelson and Gerald Sussman",
+      "source": "Structure and Interpretation of Computer Programs, 1985",
+      "category": "craft"
+    },
+    {
+      "key": "fowler-any-fool-can-write",
+      "text": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+      "author": "Martin Fowler",
+      "source": "Refactoring, 1999",
+      "category": "craft"
+    },
+    {
+      "key": "plauger-debugging-is-twice-as",
+      "text": "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.",
+      "author": "Brian Kernighan and P. J. Plauger",
+      "source": "The Elements of Programming Style, 1974",
+      "category": "craft"
+    },
+    {
+      "key": "hoare-there-are-two-ways",
+      "text": "There are two ways of constructing a software design: one way is to make it so simple that there are obviously no deficiencies, and the other is to make it so complicated that there are no obvious deficiencies.",
+      "author": "Tony Hoare",
+      "source": "Turing Award lecture, The Emperor's Old Clothes, 1980",
+      "category": "craft"
+    },
+    {
+      "key": "pike-data-dominates-if-you",
+      "text": "Data dominates. If you have chosen the right data structures and organised things well, the algorithms will almost always be self-evident.",
+      "author": "Rob Pike",
+      "source": "Notes on Programming in C, 1989",
+      "category": "craft"
+    },
+    {
+      "key": "brooks-plan-to-throw-one",
+      "text": "Plan to throw one away; you will, anyhow.",
+      "author": "Fred Brooks",
+      "source": "The Mythical Man-Month, 1975",
+      "category": "craft"
+    },
+    {
+      "key": "brooks-the-bearing-of-a",
+      "text": "The bearing of a child takes nine months, no matter how many women are assigned.",
+      "author": "Fred Brooks",
+      "source": "The Mythical Man-Month, 1975",
+      "category": "craft"
+    },
+    {
+      "key": "perlis-a-language-that-does",
+      "text": "A language that does not affect the way you think about programming is not worth knowing.",
+      "author": "Alan Perlis",
+      "source": "Epigrams on Programming, 1982",
+      "category": "craft"
+    },
+    {
+      "key": "torvalds-talk-is-cheap-show",
+      "text": "Talk is cheap. Show me the code.",
+      "author": "Linus Torvalds",
+      "source": "Linux kernel mailing list, 2000",
+      "category": "craft"
+    },
+    {
+      "key": "raymond-given-enough-eyeballs-all",
+      "text": "Given enough eyeballs, all bugs are shallow.",
+      "author": "Eric Raymond",
+      "source": "The Cathedral and the Bazaar, 1997",
+      "category": "craft"
+    },
+    {
+      "key": "wirth-software-is-getting-slower",
+      "text": "Software is getting slower more rapidly than hardware becomes faster.",
+      "author": "Niklaus Wirth",
+      "source": "A Plea for Lean Software, 1995",
+      "category": "craft"
+    },
+    {
+      "key": "dijkstra-program-testing-can-be",
+      "text": "Program testing can be used to show the presence of bugs, but never to show their absence.",
+      "author": "Edsger Dijkstra",
+      "source": "Notes on Structured Programming, 1970",
+      "category": "craft"
+    },
+    {
+      "key": "kernighan-the-most-effective-debugging",
+      "text": "The most effective debugging tool is still careful thought, coupled with judiciously placed print statements.",
+      "author": "Brian Kernighan",
+      "source": "Unix for Beginners, 1979",
+      "category": "craft"
+    },
+    {
+      "key": "johnson-what-is-written-without",
+      "text": "What is written without effort is in general read without pleasure.",
+      "author": "Samuel Johnson",
+      "source": "Recorded in Piozzi, Anecdotes of the Late Samuel Johnson, 1786",
+      "category": "craft"
+    },
+    {
+      "key": "orwell-never-use-a-long",
+      "text": "Never use a long word where a short one will do.",
+      "author": "George Orwell",
+      "source": "Politics and the English Language, 1946",
+      "category": "craft"
+    },
+    {
+      "key": "pascal-i-have-made-this",
+      "text": "I have made this letter longer than usual because I lack the time to make it shorter.",
+      "author": "Blaise Pascal",
+      "source": "Provincial Letters, 1657",
+      "category": "craft"
+    },
+    {
+      "key": "lamott-almost-all-good-writing",
+      "text": "Almost all good writing begins with terrible first efforts.",
+      "author": "Anne Lamott",
+      "source": "Bird by Bird, 1994",
+      "category": "craft"
+    },
+    {
+      "key": "franklin-well-done-is-better",
+      "text": "Well done is better than well said.",
+      "author": "Benjamin Franklin",
+      "source": "Poor Richard's Almanack, 1737",
+      "category": "craft"
+    },
+    {
+      "key": "tukey-far-better-an-approximate",
+      "text": "Far better an approximate answer to the right question, which is often vague, than an exact answer to the wrong question.",
+      "author": "John Tukey",
+      "source": "The Future of Data Analysis, 1962",
+      "category": "craft"
+    },
+    {
+      "key": "hamming-the-purpose-of-computing",
+      "text": "The purpose of computing is insight, not numbers.",
+      "author": "Richard Hamming",
+      "source": "Numerical Methods for Scientists and Engineers, 1962",
+      "category": "craft"
+    },
+    {
+      "key": "emerson-nothing-great-was-ever",
+      "text": "Nothing great was ever achieved without enthusiasm.",
+      "author": "Ralph Waldo Emerson",
+      "source": "Essays: Circles, 1841",
+      "category": "craft"
+    },
+    {
+      "key": "newton-if-i-have-seen",
+      "text": "If I have seen further, it is by standing on the shoulders of giants.",
+      "author": "Isaac Newton",
+      "source": "Letter to Robert Hooke, 1675",
+      "category": "learning"
+    },
+    {
+      "key": "feynman-the-first-principle-is",
+      "text": "The first principle is that you must not fool yourself, and you are the easiest person to fool.",
+      "author": "Richard Feynman",
+      "source": "Cargo Cult Science, Caltech address, 1974",
+      "category": "learning"
+    },
+    {
+      "key": "feynman-what-i-cannot-create",
+      "text": "What I cannot create, I do not understand.",
+      "author": "Richard Feynman",
+      "source": "Written on his blackboard, 1988",
+      "category": "learning"
+    },
+    {
+      "key": "aristotle-moral-excellence-comes-about",
+      "text": "Moral excellence comes about as a result of habit.",
+      "author": "Aristotle",
+      "source": "Nicomachean Ethics, Book 2",
+      "category": "learning"
+    },
+    {
+      "key": "einstein-imagination-is-more-important",
+      "text": "Imagination is more important than knowledge.",
+      "author": "Albert Einstein",
+      "source": "Interview in The Saturday Evening Post, 1929",
+      "category": "learning"
+    },
+    {
+      "key": "einstein-the-important-thing-is",
+      "text": "The important thing is not to stop questioning.",
+      "author": "Albert Einstein",
+      "source": "Interview in Life magazine, 1955",
+      "category": "learning"
+    },
+    {
+      "key": "cicero-if-you-have-a",
+      "text": "If you have a garden and a library, you have everything you need.",
+      "author": "Cicero",
+      "source": "Letters to Friends, 9.4",
+      "category": "learning"
+    },
+    {
+      "key": "plato-the-unexamined-life-is",
+      "text": "The unexamined life is not worth living.",
+      "author": "Plato",
+      "source": "Apology, 38a",
+      "category": "learning"
+    },
+    {
+      "key": "tzu-a-journey-of-a",
+      "text": "A journey of a thousand miles begins with a single step.",
+      "author": "Lao Tzu",
+      "source": "Tao Te Ching, chapter 64",
+      "category": "learning"
+    },
+    {
+      "key": "turing-we-can-only-see",
+      "text": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+      "author": "Alan Turing",
+      "source": "Computing Machinery and Intelligence, 1950",
+      "category": "learning"
+    },
+    {
+      "key": "box-all-models-are-wrong",
+      "text": "All models are wrong, but some are useful.",
+      "author": "George Box",
+      "source": "Science and Statistics, 1976",
+      "category": "learning"
+    },
+    {
+      "key": "wittgenstein-the-limits-of-my",
+      "text": "The limits of my language mean the limits of my world.",
+      "author": "Ludwig Wittgenstein",
+      "source": "Tractatus Logico-Philosophicus, 1921",
+      "category": "learning"
+    },
+    {
+      "key": "dweck-becoming-is-better-than",
+      "text": "Becoming is better than being.",
+      "author": "Carol Dweck",
+      "source": "Mindset, 2006",
+      "category": "learning"
+    },
+    {
+      "key": "asimov-the-saddest-aspect-of",
+      "text": "The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom.",
+      "author": "Isaac Asimov",
+      "source": "Isaac Asimov's Book of Science and Nature Quotations, 1988",
+      "category": "learning"
+    },
+    {
+      "key": "jobs-stay-hungry-stay-foolish",
+      "text": "Stay hungry. Stay foolish.",
+      "author": "Steve Jobs",
+      "source": "Stanford commencement address, 2005",
+      "category": "learning"
+    },
+    {
+      "key": "shakespeare-the-fool-doth-think",
+      "text": "The fool doth think he is wise, but the wise man knows himself to be a fool.",
+      "author": "William Shakespeare",
+      "source": "As You Like It, Act 5",
+      "category": "learning"
+    },
+    {
+      "key": "johnson-nothing-will-ever-be",
+      "text": "Nothing will ever be attempted if all possible objections must first be overcome.",
+      "author": "Samuel Johnson",
+      "source": "Rasselas, 1759",
+      "category": "learning"
+    },
+    {
+      "key": "emerson-to-be-great-is",
+      "text": "To be great is to be misunderstood.",
+      "author": "Ralph Waldo Emerson",
+      "source": "Self-Reliance, 1841",
+      "category": "learning"
+    },
+    {
+      "key": "thoreau-the-question-is-not",
+      "text": "The question is not what you look at, but what you see.",
+      "author": "Henry David Thoreau",
+      "source": "Journal, 5 August 1851",
+      "category": "learning"
+    },
+    {
+      "key": "kay-the-best-way-to",
+      "text": "The best way to predict the future is to invent it.",
+      "author": "Alan Kay",
+      "source": "Remark at Xerox PARC, 1971",
+      "category": "learning"
+    },
+    {
+      "key": "beckett-ever-tried-ever-failed",
+      "text": "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.",
+      "author": "Samuel Beckett",
+      "source": "Worstward Ho, 1983",
+      "category": "resilience"
+    },
+    {
+      "key": "seneca-we-suffer-more-often",
+      "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca",
+      "source": "Moral Letters to Lucilius, Letter 13",
+      "category": "resilience"
+    },
+    {
+      "key": "seneca-it-is-not-because",
+      "text": "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.",
+      "author": "Seneca",
+      "source": "Moral Letters to Lucilius, Letter 104",
+      "category": "resilience"
+    },
+    {
+      "key": "seneca-nothing-is-more-unhappy",
+      "text": "Nothing is more unhappy than the man who has never met with adversity.",
+      "author": "Seneca",
+      "source": "On Providence, chapter 3",
+      "category": "resilience"
+    },
+    {
+      "key": "epictetus-men-are-disturbed-not",
+      "text": "Men are disturbed not by things, but by the views which they take of them.",
+      "author": "Epictetus",
+      "source": "Enchiridion, 5",
+      "category": "resilience"
+    },
+    {
+      "key": "frankl-when-we-are-no",
+      "text": "When we are no longer able to change a situation, we are challenged to change ourselves.",
+      "author": "Viktor Frankl",
+      "source": "Man's Search for Meaning, 1946",
+      "category": "resilience"
+    },
+    {
+      "key": "roosevelt-it-is-not-the",
+      "text": "It is not the critic who counts; not the man who points out how the strong man stumbles.",
+      "author": "Theodore Roosevelt",
+      "source": "Citizenship in a Republic, Sorbonne speech, 1910",
+      "category": "resilience"
+    },
+    {
+      "key": "camus-in-the-midst-of",
+      "text": "In the midst of winter, I found there was, within me, an invincible summer.",
+      "author": "Albert Camus",
+      "source": "Return to Tipasa, 1952",
+      "category": "resilience"
+    },
+    {
+      "key": "keller-although-the-world-is",
+      "text": "Although the world is full of suffering, it is full also of the overcoming of it.",
+      "author": "Helen Keller",
+      "source": "Optimism, 1903",
+      "category": "resilience"
+    },
+    {
+      "key": "douglass-if-there-is-no",
+      "text": "If there is no struggle, there is no progress.",
+      "author": "Frederick Douglass",
+      "source": "West India Emancipation speech, 1857",
+      "category": "resilience"
+    },
+    {
+      "key": "roosevelt-you-must-do-the",
+      "text": "You must do the thing you think you cannot do.",
+      "author": "Eleanor Roosevelt",
+      "source": "You Learn by Living, 1960",
+      "category": "resilience"
+    },
+    {
+      "key": "shakespeare-to-thine-own-self",
+      "text": "To thine own self be true.",
+      "author": "William Shakespeare",
+      "source": "Hamlet, Act 1, Scene 3",
+      "category": "resilience"
+    },
+    {
+      "key": "guin-it-is-good-to",
+      "text": "It is good to have an end to journey toward; but it is the journey that matters, in the end.",
+      "author": "Ursula K. Le Guin",
+      "source": "The Left Hand of Darkness, 1969",
+      "category": "resilience"
+    },
+    {
+      "key": "lovelace-the-analytical-engine-weaves",
+      "text": "The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.",
+      "author": "Ada Lovelace",
+      "source": "Notes on the Analytical Engine, 1843",
+      "category": "tech"
+    },
+    {
+      "key": "lovelace-the-analytical-engine-has",
+      "text": "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.",
+      "author": "Ada Lovelace",
+      "source": "Notes on the Analytical Engine, 1843",
+      "category": "tech"
+    },
+    {
+      "key": "dijkstra-the-question-of-whether",
+      "text": "The question of whether machines can think is about as relevant as the question of whether submarines can swim.",
+      "author": "Edsger Dijkstra",
+      "source": "EWD898, 1984",
+      "category": "tech"
+    },
+    {
+      "key": "hoare-i-call-it-my",
+      "text": "I call it my billion-dollar mistake. It was the invention of the null reference in 1965.",
+      "author": "Tony Hoare",
+      "source": "QCon London talk, 2009",
+      "category": "tech"
+    },
+    {
+      "key": "lamport-a-distributed-system-is",
+      "text": "A distributed system is one in which the failure of a computer you did not even know existed can render your own computer unusable.",
+      "author": "Leslie Lamport",
+      "source": "Email message, 1987",
+      "category": "tech"
+    },
+    {
+      "key": "perlis-everything-should-be-built",
+      "text": "Everything should be built top-down, except the first time.",
+      "author": "Alan Perlis",
+      "source": "Epigrams on Programming, 1982",
+      "category": "tech"
+    },
+    {
+      "key": "brooks-adding-manpower-to-a",
+      "text": "Adding manpower to a late software project makes it later.",
+      "author": "Fred Brooks",
+      "source": "The Mythical Man-Month, 1975",
+      "category": "tech"
+    },
+    {
+      "key": "kranzberg-technology-is-neither-good",
+      "text": "Technology is neither good nor bad; nor is it neutral.",
+      "author": "Melvin Kranzberg",
+      "source": "Kranzberg's first law, Technology and Culture, 1986",
+      "category": "tech"
+    },
+    {
+      "key": "knuth-beware-of-bugs-in",
+      "text": "Beware of bugs in the above code; I have only proved it correct, not tried it.",
+      "author": "Donald Knuth",
+      "source": "Memo to Peter van Emde Boas, 1977",
+      "category": "tech"
+    },
+    {
+      "key": "clarke-any-sufficiently-advanced-technology",
+      "text": "Any sufficiently advanced technology is indistinguishable from magic.",
+      "author": "Arthur C. Clarke",
+      "source": "Profiles of the Future, 1973",
+      "category": "tech"
+    },
+    {
+      "key": "wiener-we-had-better-be",
+      "text": "We had better be quite sure that the purpose put into the machine is the purpose which we really desire.",
+      "author": "Norbert Wiener",
+      "source": "Science, 1960",
+      "category": "tech"
+    },
+    {
+      "key": "aurelius-no-longer-talk-at",
+      "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+      "author": "Marcus Aurelius",
+      "source": "Meditations, Book 10, translated by George Long, 1862",
+      "category": "reflection"
+    },
+    {
+      "key": "seneca-begin-at-once-to",
+      "text": "Begin at once to live, and count each separate day as a separate life.",
+      "author": "Seneca",
+      "source": "Moral Letters to Lucilius, Letter 101",
+      "category": "reflection"
+    },
+    {
+      "key": "dickinson-hope-is-the-thing",
+      "text": "Hope is the thing with feathers that perches in the soul.",
+      "author": "Emily Dickinson",
+      "source": "Poems, 1891",
+      "category": "reflection"
+    },
+    {
+      "key": "tzu-he-who-knows-that",
+      "text": "He who knows that enough is enough will always have enough.",
+      "author": "Lao Tzu",
+      "source": "Tao Te Ching, chapter 46",
+      "category": "reflection"
+    },
+    {
+      "key": "shakespeare-we-know-what-we",
+      "text": "We know what we are, but know not what we may be.",
+      "author": "William Shakespeare",
+      "source": "Hamlet, Act 4, Scene 5",
+      "category": "reflection"
+    },
+    {
+      "key": "oliver-tell-me-what-is",
+      "text": "Tell me, what is it you plan to do with your one wild and precious life?",
+      "author": "Mary Oliver",
+      "source": "The Summer Day, 1990",
+      "category": "reflection"
+    },
+    {
+      "key": "rilke-live-the-questions-now",
+      "text": "Live the questions now.",
+      "author": "Rainer Maria Rilke",
+      "source": "Letters to a Young Poet, 1903",
+      "category": "reflection"
+    },
+    {
+      "key": "montaigne-the-greatest-thing-in",
+      "text": "The greatest thing in the world is to know how to belong to oneself.",
+      "author": "Michel de Montaigne",
+      "source": "Essays, Book 1, 1580",
+      "category": "reflection"
+    }
+  ]
+}

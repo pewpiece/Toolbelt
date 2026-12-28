@@ -1,0 +1,178 @@
+{
+  "id": "communication",
+  "version": "1",
+  "topic": {
+    "slug": "communication",
+    "title": "Communication",
+    "tagline": "Say it so it lands",
+    "glyph": "\"\"",
+    "position": 4
+  },
+  "notes": [
+    {
+      "slug": "clear-writing",
+      "title": "Writing clearly",
+      "summary": "Clear writing puts the point first, uses short plain words and respects the reader's time.",
+      "body": "## Why it matters\nMost of your work is read: emails, messages, reports, code reviews. Clear writing gets decisions made sooner and mistakes made less often.\n\n## How it works\nStart with the **point**: what you want the reader to know or do. Then give the reasons. Use short sentences and everyday words, and prefer the active form (\"I fixed the bug\" over \"the bug was fixed\"). One paragraph holds one idea. Cut words that add nothing, such as \"very\", \"basically\" and \"in order to\". Use lists for steps and parallel items. Read your text aloud once, because the ear catches clumsy phrases the eye misses.\n\n## Example\nWeak: \"I was just wondering whether it might be possible to look at the report.\"\nBetter: \"Please review the report by Friday. The numbers on page 3 need a second pair of eyes.\"\n\n> Common mistake: Writing as you think. The first draft records your thoughts. Edit it into what the reader needs.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "emails-that-get-answers",
+        "structuring-an-explanation"
+      ]
+    },
+    {
+      "slug": "emails-that-get-answers",
+      "title": "Emails and messages that get answers",
+      "summary": "A good message has a specific subject, a clear ask, a deadline and everything the reader needs to reply without searching.",
+      "body": "## Why it matters\nA vague message gets a slow, vague reply, or none. A well-built one often gets answered in a single reply.\n\n## How it works\nWrite the **subject** as the topic and the action: \"Approval needed: venue booking by Tue\". Open with the ask in the first two lines. Give the minimum background. Name the **deadline** and why it matters. If there are several questions, number them. End with what happens next. Keep chat messages complete in one go instead of sending \"hi\" and waiting. Check the recipients before sending, and use reply-all only when everyone needs the answer.\n\n## Example\n\"Hi Dev, could you confirm by Tuesday if the lab is free on 14 March, 2 to 4 pm? We need it for the demo. If it is taken, which other room would you suggest?\"\n\n> Common mistake: Hiding the request in the fourth paragraph. Busy readers stop early.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "clear-writing",
+        "difficult-conversations"
+      ]
+    },
+    {
+      "slug": "active-listening",
+      "title": "Active listening",
+      "summary": "Listening well means giving full attention, checking you understood and asking before you answer.",
+      "body": "## Why it matters\nPeople remember how heard they felt. Listening prevents misunderstandings, builds trust and often reveals the real problem.\n\n## How it works\nPut the phone away and face the person. Let them finish without interrupting. Then **paraphrase** what you heard: \"So the main worry is the deadline, not the budget?\" Ask **open questions** that start with what or how, not ones answered by yes or no. Notice tone and body language. Resist the urge to fix at once. Sometimes the person wants to be understood first. Take notes in meetings, and send a short summary afterwards.\n\n## Example\nA teammate says the project is a mess. Instead of defending, you ask, \"What part worries you most?\" and learn that unclear ownership is the real issue.\n\n> Common mistake: Preparing your reply while the other person is still talking. You miss half of what they say.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "asking-good-questions",
+        "difficult-conversations"
+      ]
+    },
+    {
+      "slug": "asking-good-questions",
+      "title": "Asking good questions",
+      "summary": "A good question shows what you already tried, names exactly what you are stuck on and is easy to answer.",
+      "body": "## Why it matters\nGood questions get faster, better help and make you look careful. It is one of the most useful skills in study and work.\n\n## How it works\nBefore asking, search and try for a bit. Then write: what you wanted, what you did, what happened, and what you expected. Include the exact error or example. Say what you already ruled out. Ask one thing at a time. For a teacher or manager, offer your best guess: \"I think the answer is X because Y. Is that right?\" That tells them where your thinking is. Thank people and report back what worked.\n\n## Example\n\"My query returns 0 rows. I expected 12. I checked the date filter and the join. The table has 12 rows for that ID. What else could remove them?\"\n\n> Common mistake: Asking \"it does not work, help?\" with no detail. Nobody can answer that without a long exchange.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "active-listening",
+        "emails-that-get-answers"
+      ]
+    },
+    {
+      "slug": "structuring-an-explanation",
+      "title": "Structuring an explanation",
+      "summary": "Explain by moving from the big picture to the detail, using an example and checking the other person follows.",
+      "body": "## Why it matters\nYou explain things all the time: to a teammate, a client, an examiner. A good structure makes complicated ideas land the first time.\n\n## How it works\nUse a simple shape: **headline, reasons, example, next step**. Start with a one-sentence answer. Give two or three reasons, no more. Then one concrete example or analogy from the listener's world. Check understanding: \"Does that match what you expected?\" For a mixed audience, define terms briefly as you go. Pause after key points. If you must cover many items, group them and tell people how many groups there are first.\n\n## Example\n\"We should move to the new database. Three reasons: it is faster, cheaper and supported. For example, report time drops from 40 to 6 seconds. Next, I need a day to plan the move.\"\n\n> Common mistake: Starting with the history of the problem. Give the answer first, then the story if asked.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "clear-writing",
+        "structuring-the-talk"
+      ]
+    },
+    {
+      "slug": "feedback-giving-and-receiving",
+      "title": "Giving and receiving feedback",
+      "summary": "Useful feedback is specific, kind and about the work, and receiving it well means listening before defending.",
+      "body": "## Why it matters\nFeedback is how people and projects improve. Done badly it damages trust, and done well it speeds learning for everyone.\n\n## How it works\nTo give it: pick a private moment, name the **specific behaviour** and its **effect**, then suggest what to do next. \"In the demo you read from the slides, so I lost the thread. Next time try telling it as a story.\" Mention what worked too. Focus on the work, not the person.\n\nTo receive it: breathe, listen to the end, ask for examples, say thank you, then decide later what to use. You do not have to agree with everything, but you should understand it.\n\n## Example\nA reviewer writes: \"The function name is unclear, and I wasn't sure what it returns. Maybe call it `total_with_tax`?\" It is specific, kind and offers a path.\n\n> Common mistake: Wrapping criticism in so much praise that the point is lost, or using \"always\" and \"never\" that make people defensive.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "difficult-conversations",
+        "active-listening"
+      ]
+    },
+    {
+      "slug": "difficult-conversations",
+      "title": "Difficult conversations",
+      "summary": "Stay calm, state facts and your need plainly, ask for the other view and agree on one next step.",
+      "body": "## Why it matters\nAvoiding a hard talk usually makes it worse. A calm approach protects the relationship and gets the issue resolved.\n\n## How it works\nPrepare: write the facts, what you want and what you are willing to change. Choose a time and place that are private. Open with the purpose: \"I want us to find a way to share the workload.\" Describe **what you saw**, not what you assume about their motives. Say how it affects you using \"I\" statements. Then ask and listen. Look for the shared goal. End with one clear action, a date, and who does it. If emotions rise, pause and resume later.\n\n## Example\n\"The last three reports reached me after the deadline, so I could not review them. What is getting in the way? How can I help us fix it?\"\n\n> Common mistake: Raising the issue by message when emotions are high. Tone is lost, and a short sentence can sound cold.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "feedback-giving-and-receiving",
+        "negotiation-basics"
+      ]
+    },
+    {
+      "slug": "meetings-that-work",
+      "title": "Meetings that work",
+      "summary": "A meeting needs a purpose, the right people, an agenda and a written record of decisions and owners.",
+      "body": "## Why it matters\nMeetings cost the time of every person in them. Run well they save days of messages. Run badly they waste hours.\n\n## How it works\nAsk first: could this be a message? If not, write the **goal** (decide, inform, brainstorm), invite only those needed and send an agenda a day before. Start on time and state the goal. Keep to the agenda, parking side topics. Make sure quiet people are heard. Finish five minutes early and read out the **decisions, owners and deadlines**. Send the notes the same day. For short check-ins, stand-ups of ten minutes with three questions work well.\n\n## Example\nA project sync of eight people ends with: \"Decision: ship Friday. Asha tests, Ravi writes release notes by Wednesday.\" Everyone leaves knowing what is next.\n\n> Common mistake: Ending with \"let us think about it\". Without a named owner and a date, nothing happens.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "difficult-conversations",
+        "negotiation-basics"
+      ]
+    },
+    {
+      "slug": "negotiation-basics",
+      "title": "Negotiation basics",
+      "summary": "Negotiation is finding an agreement both sides can accept by understanding what each really needs.",
+      "body": "## Why it matters\nYou negotiate pay, deadlines, prices and shared plans. Preparing and listening beats pushing, and keeps the relationship intact.\n\n## How it works\nPrepare three things: your **goal**, your **walk-away point**, and your **best alternative** if there is no deal. Learn what the other side needs. Distinguish a **position** (\"I want 10 percent more\") from an **interest** (\"I need to cover higher rent\"), because many positions can meet the same interest. Ask questions, offer options that cost you little and give them a lot, and trade rather than give in. Use objective standards such as market rates. Put the agreement in writing.\n\n## Example\nIn a salary talk you cannot get more cash, but you can ask for a learning budget and an extra week of leave that cost the company little.\n\n> Common mistake: Making the first demand with no research. Without a benchmark you may ask too little or too much.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "meetings-that-work",
+        "persuading-with-stories"
+      ]
+    },
+    {
+      "slug": "persuading-with-stories",
+      "title": "Persuading with stories and evidence",
+      "summary": "People accept an idea when they see why it matters to them, supported by a story and a few strong facts.",
+      "body": "## Why it matters\nFacts alone rarely change minds. A short story gives the facts meaning, and good evidence makes the story believable.\n\n## How it works\nStart with the audience's concern. Then use the shape **situation, problem, turning point, result**. Pick one vivid, true example with a name and a number. Support it with two or three solid facts, such as a trend or a comparison. Anticipate objections and answer them before they are raised. End with a clear request. Be honest: overstating once costs trust for a long time. Show what you gain and what others lose if nothing changes.\n\n## Example\nTo get a bigger testing budget: \"Last month a missed bug cost us two days and a customer. Tests for that area cost half a day. Can we approve it today?\"\n\n> Common mistake: Piling on statistics with no human picture. Numbers need a face.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "structuring-an-explanation",
+        "negotiation-basics"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Paraphrase",
+      "definition": "Saying in your own words what someone just said, to check you understood."
+    },
+    {
+      "term": "Open question",
+      "definition": "A question that cannot be answered with just yes or no, such as how or what."
+    },
+    {
+      "term": "Agenda",
+      "definition": "A short list of the topics a meeting will cover, shared before it starts."
+    },
+    {
+      "term": "Interest",
+      "definition": "The real need behind what someone asks for, such as covering rent behind a request for more pay."
+    },
+    {
+      "term": "Walk-away point",
+      "definition": "The worst deal you would still accept before choosing your alternative."
+    },
+    {
+      "term": "Stand-up",
+      "definition": "A very short, regular team meeting, usually standing, to share progress and blockers."
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "communicate-well",
+      "title": "Communicate well",
+      "description": "Writing, listening, asking, giving feedback, meetings and persuading, in a sensible order.",
+      "steps": [
+        "clear-writing",
+        "emails-that-get-answers",
+        "active-listening",
+        "asking-good-questions",
+        "structuring-an-explanation",
+        "feedback-giving-and-receiving",
+        "difficult-conversations",
+        "meetings-that-work",
+        "negotiation-basics",
+        "persuading-with-stories"
+      ]
+    }
+  ]
+}

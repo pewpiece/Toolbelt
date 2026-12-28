@@ -1,0 +1,220 @@
+{
+  "id": "developer-notes",
+  "version": "1",
+  "topic": {
+    "slug": "developer-notes",
+    "title": "Developer notes",
+    "tagline": "Habits that last",
+    "glyph": "</>",
+    "position": 3
+  },
+  "notes": [
+    {
+      "slug": "how-the-web-works",
+      "title": "How the web works",
+      "summary": "A browser asks a server for a page by name, the name is turned into an address, and the server sends back files the browser draws.",
+      "body": "## Why it matters\nAlmost every app talks over the web. Knowing the path a request takes makes errors, slowness and security advice much easier to understand.\n\n## How it works\nWhen you type a web address, your browser first asks **DNS**, the internet's phone book, to turn the name into an IP address. It then opens a connection to that address and sends an **HTTP request**: a method (GET to read, POST to send), a path and some headers. The server replies with a **status code** (200 means OK, 404 not found, 500 server error) and the content: HTML, CSS, JavaScript, images or JSON. With **HTTPS**, the conversation is encrypted so others on the network cannot read it.\n\n## Example\nOpening a site triggers dozens of requests: one for the page, then more for styles, scripts and images. The browser's Network tab lists each with its status and time.\n\n> Common mistake: Treating a 200 status as proof the data is right. It only means the server answered without an error.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "apis-and-json",
+        "git-basics"
+      ],
+      "commands": [
+        "HTTP & REST::HTTP status code groups",
+        "HTTP & REST::Important request headers"
+      ]
+    },
+    {
+      "slug": "git-basics",
+      "title": "Git: saving history safely",
+      "summary": "Git records snapshots of your project so you can go back, compare and work with others without overwriting each other.",
+      "body": "## Why it matters\nEveryone who writes code needs a safety net. Git is that net, and it is also how nearly every team shares work.\n\n## How it works\nA **repository** holds your files and their history. You change files, **stage** the ones to record with `git add`, and **commit** them with a message that says why. Each commit is a snapshot with an ID. A **branch** is a movable label that follows a line of commits, so you can try an idea without touching the main line. **Merging** joins a branch back. A **remote** such as GitHub is a copy of the repository elsewhere, and `git push` and `git pull` move commits between your copy and it.\n\n## Example\n```bash\ngit switch -c fix-login\ngit add login.py\ngit commit -m \"Reject empty passwords\"\ngit push -u origin fix-login\n```\n\n> Common mistake: Committing everything with the message \"update\". Small commits with clear messages are the history you will thank yourself for.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "git-undo-recipes",
+        "how-the-web-works"
+      ],
+      "commands": [
+        "Git::New branch and switch to it",
+        "Git::Pretty log graph"
+      ]
+    },
+    {
+      "slug": "git-undo-recipes",
+      "title": "Undoing things in Git",
+      "summary": "Almost every Git mistake can be undone if you know which command matches which situation.",
+      "body": "## Why it matters\nFear of breaking things stops people using Git well. A short list of safe undo moves removes most of that fear.\n\n## How it works\nMatch the situation to the tool.\n\n- **Edited a file and want it back**: `git restore file` throws away the change.\n- **Staged by mistake**: `git restore --staged file`.\n- **Last commit message wrong or a file missing**: `git commit --amend`.\n- **Undo the last commit but keep the work**: `git reset --soft HEAD~1`.\n- **Undo a commit already shared**: `git revert <id>` adds a new commit that cancels it, which is safe for others.\n- **Lost something**: `git reflog` lists where HEAD has been, so you can return to it.\n\nCommands that rewrite history, such as reset --hard and force push, are only safe on work no one else has.\n\n## Example\nYou committed to main by mistake. `git branch fix` saves the commit on a new branch, then `git reset --hard origin/main` moves main back.\n\n> Common mistake: Force pushing to a shared branch. Teammates' work can be lost. Use `--force-with-lease` and only on your own branches.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "git-basics",
+        "debugging-method"
+      ],
+      "commands": [
+        "Git::Discard changes in a file",
+        "Git::Undo last commit, keep changes staged",
+        "Git::Revert a commit safely",
+        "Git::Recover lost commits with reflog"
+      ]
+    },
+    {
+      "slug": "reading-error-messages",
+      "title": "Reading error messages",
+      "summary": "An error message tells you what failed and where, if you read it from the bottom, in order, and without panic.",
+      "body": "## Why it matters\nBeginners often skip the message and guess. Reading it carefully solves most problems in minutes and builds the skill that separates fast debuggers from slow ones.\n\n## How it works\nA typical Python traceback lists the call chain from the oldest call at the top to the failing line at the bottom. Start at the **last line**: it names the error type and gives the reason. Then look at the line just above it for the file and line number where it happened. Common types: `SyntaxError` (typed wrongly), `NameError` (name not defined), `TypeError` (wrong kind of value), `KeyError` (missing dictionary key), `IndexError` (list position too large).\n\nCopy the exact message into a search, leaving out your own names. If you ask others, include the full message, the code around it and what you already tried.\n\n## Example\n`KeyError: 'email'` on line 42 means the dictionary had no key named email at that moment. Print the dictionary just before line 42 to see what it really contained.\n\n> Common mistake: Retyping the error from memory. Paste the real text. A single character can be the clue.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "debugging-method",
+        "testing-basics"
+      ]
+    },
+    {
+      "slug": "debugging-method",
+      "title": "A calm debugging method",
+      "summary": "Debugging is a loop: reproduce the problem, shrink it, form a guess, test the guess, and repeat.",
+      "body": "## Why it matters\nGuessing and changing things at random wastes hours and adds new bugs. A simple method makes the time spent predictable.\n\n## How it works\n1. **Reproduce**: find steps that always trigger the problem. If you cannot make it happen, you cannot know it is fixed.\n2. **Shrink**: remove code and inputs until the smallest example still fails.\n3. **Guess**: say in one sentence what you think is wrong.\n4. **Test the guess**: add a print, a log line or a breakpoint that would prove it right or wrong.\n5. **Change one thing at a time**, then run again.\n\nIf stuck, explain the problem aloud to someone, or to a rubber duck. Describing it often reveals the wrong assumption. Use `git bisect` to find which commit introduced a bug.\n\n## Example\nA page shows the wrong total. You log the cart items and see a price stored as text, \"10\" + \"5\" giving \"105\". Converting to a number fixes it.\n\n> Common mistake: Changing three things at once. If it works you do not know which change mattered, and if it breaks you do not know which one broke it.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "reading-error-messages",
+        "testing-basics"
+      ]
+    },
+    {
+      "slug": "testing-basics",
+      "title": "Testing basics",
+      "summary": "A test is a small program that checks another program and tells you when something breaks.",
+      "body": "## Why it matters\nTests let you change code without fear. They catch breakage in seconds instead of in front of users.\n\n## How it works\nThe pattern is **arrange, act, assert**: set up the input, call the function, check the result. Test small units first, and a few whole journeys at the end. Good tests are fast, independent of each other and named for the behaviour, like `rejects_empty_password`.\n\nWhen you fix a bug, write a failing test for it first, then fix the code until the test passes, so the bug cannot return. Aim to cover important logic and risky cases, not to reach 100 percent coverage for its own sake.\n\n## Example\n```python\ndef test_total_applies_discount():\n    assert total([100, 50], discount=0.1) == 135\n```\n\n> Common mistake: Testing the implementation instead of the behaviour. Tests that break whenever you rename a variable make people stop trusting them.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "debugging-method",
+        "clean-code-habits"
+      ]
+    },
+    {
+      "slug": "apis-and-json",
+      "title": "APIs and JSON",
+      "summary": "An API is a menu of requests a program accepts, and JSON is the plain-text format most of them use to send data.",
+      "body": "## Why it matters\nNearly every app talks to services: maps, payments, weather, your own backend. Calling an API is a core, everyday skill.\n\n## How it works\nA web **API** exposes **endpoints**, each a URL plus a method. `GET /users/7` reads user 7, `POST /users` creates one. Data travels as **JSON**: objects in braces with named fields, lists in brackets. Many APIs need an **API key** or a token in a header, and limit how many calls you can make per minute. Always check the **status code** before trusting the body, and handle failures and timeouts.\n\n## Example\n```bash\ncurl -s -H \"Authorization: Bearer $TOKEN\" https://api.example.com/users/7\n```\n```json\n{ \"id\": 7, \"name\": \"Asha\", \"roles\": [\"admin\"] }\n```\n\n> Common mistake: Putting an API key inside code that is committed or shipped in an app. Keep secrets on a server or in an environment variable.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "how-the-web-works",
+        "security-basics"
+      ],
+      "commands": [
+        "HTTP & REST::curl POST JSON",
+        "HTTP & REST::HTTP status code groups"
+      ]
+    },
+    {
+      "slug": "clean-code-habits",
+      "title": "Clean code habits",
+      "summary": "Clear names, small functions and honest comments make code that others, including you next month, can change safely.",
+      "body": "## Why it matters\nCode is read far more often than it is written. Readable code is cheaper to fix and extend, and it shows care.\n\n## How it works\n- **Name things for what they mean**: `days_until_expiry`, not `d`.\n- **Keep functions small and focused**: if you need the word \"and\" to describe it, split it.\n- **Avoid repetition**, but only extract after you see the same thing three times, so you know the real shape.\n- **Write comments for why**, not what; the code already says what.\n- **Handle errors where you can act on them**, and do not hide them.\n- **Delete dead code**; history keeps it.\n- **Be consistent**: use a formatter and a linter so style is never a debate.\n\n## Example\nReplace `if u.t == 2 and x > 30:` with `if user.is_premium and order.total > MIN_FREE_SHIPPING:`.\n\n> Common mistake: Clever one-line tricks. If a teammate has to stop and decode it, it is not clever, it is costly.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "testing-basics",
+        "design-simple-systems"
+      ]
+    },
+    {
+      "slug": "security-basics",
+      "title": "Security basics for developers",
+      "summary": "Most real attacks use a few well-known weaknesses, which a handful of habits prevent.",
+      "body": "## Why it matters\nA single leaked key or unchecked input can expose users' data. Basic habits stop the majority of common problems.\n\n## How it works\n- **Never trust input**: validate on the server, and use parameterised queries so text cannot become SQL.\n- **Keep secrets out of code**: use environment variables or a secret store, and rotate a key the moment it leaks.\n- **Hash passwords** with a slow algorithm such as bcrypt or argon2, never store them as plain text.\n- **Use HTTPS** everywhere, and keep dependencies updated.\n- **Give the least access** a person or program needs.\n- **Escape output** shown in pages so user text cannot run as script.\n\n## Example\n```python\ncursor.execute(\"SELECT * FROM users WHERE email = %s\", (email,))\n```\nThe placeholder keeps the email as data, never as part of the command.\n\n> Common mistake: Building the query by joining strings. That is how SQL injection happens.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "apis-and-json",
+        "design-simple-systems"
+      ]
+    },
+    {
+      "slug": "design-simple-systems",
+      "title": "Designing a simple system",
+      "summary": "Start with the smallest design that works, name its parts, and only add complexity when a real problem demands it.",
+      "body": "## Why it matters\nMany projects fail from over-design as often as from under-design. A habit of simple, explicit design keeps systems changeable.\n\n## How it works\nWrite down, in plain sentences: who uses it, what they do, what data it keeps, and what must never go wrong. Draw boxes for the parts (client, server, database) and arrows for who calls whom. Pick boring, well-known tools. Then ask of each part: how does it fail, what happens to the data if it does, and how will I notice? Think about **scale** only with numbers: how many users, how many requests a second, how much data. A single database on one server handles far more than most people expect.\n\n## Example\nA notes app for 1,000 people can be one server and one database. Add caching or queues only after measurements show a real bottleneck.\n\n> Common mistake: Copying the architecture of a giant company for a small product. Their problems are not yours yet.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "clean-code-habits",
+        "security-basics"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Repository",
+      "definition": "A folder of project files together with its full history of changes, usually managed by Git."
+    },
+    {
+      "term": "Commit",
+      "definition": "A saved snapshot of your project in Git, with a message that explains the change."
+    },
+    {
+      "term": "Branch",
+      "definition": "A separate line of work in Git that you can change without affecting the main line."
+    },
+    {
+      "term": "API",
+      "definition": "A set of requests that one program can send to another to use its features or data."
+    },
+    {
+      "term": "Endpoint",
+      "definition": "One specific address and method of an API, such as GET /users/7."
+    },
+    {
+      "term": "JSON",
+      "definition": "A plain-text format for structured data, made of named fields and lists."
+    },
+    {
+      "term": "HTTP",
+      "definition": "The set of rules a browser and a server use to ask for and send web content."
+    },
+    {
+      "term": "DNS",
+      "definition": "The internet's phone book, which turns a site name into the address of a server."
+    },
+    {
+      "term": "Traceback",
+      "definition": "The list of calls leading to an error that a program prints when it crashes."
+    },
+    {
+      "term": "Linter",
+      "definition": "A tool that reads code and warns about mistakes and style problems without running it."
+    },
+    {
+      "term": "SQL injection",
+      "definition": "An attack where input is written so that a database treats it as a command instead of data."
+    },
+    {
+      "term": "Environment variable",
+      "definition": "A named setting stored outside your code, often used for secrets such as API keys."
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "dev-foundations",
+      "title": "Developer foundations",
+      "description": "How the web works, Git, debugging, tests, APIs and the habits behind clean, safe code.",
+      "steps": [
+        "how-the-web-works",
+        "git-basics",
+        "reading-error-messages",
+        "git-undo-recipes",
+        "debugging-method",
+        "testing-basics",
+        "apis-and-json",
+        "clean-code-habits",
+        "security-basics",
+        "design-simple-systems"
+      ]
+    }
+  ]
+}

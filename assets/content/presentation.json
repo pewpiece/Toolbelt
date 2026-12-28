@@ -1,0 +1,170 @@
+{
+  "id": "presentation",
+  "version": "1",
+  "topic": {
+    "slug": "presentation",
+    "title": "Presentation",
+    "tagline": "Slides, nerves and delivery",
+    "glyph": "[P]",
+    "position": 5
+  },
+  "notes": [
+    {
+      "slug": "plan-a-presentation",
+      "title": "Planning a presentation",
+      "summary": "Start with the audience and one message, then build the talk backwards from it.",
+      "body": "## Why it matters\nA presentation built from slides first often has no clear point. Planning before opening any software saves time and makes the talk sharper.\n\n## How it works\nAnswer four questions on paper. **Who** is the audience and what do they already know? **What** one sentence should they remember? **What** do you want them to do? **How long** do you have? Then outline three main points that support the sentence, with one example for each. Open with why it matters to them and close by repeating the message and the request. Only after this, make slides, and only for things that need to be shown.\n\n## Example\nA 5-minute talk on recycling for classmates: message \"sorting waste takes two minutes and saves money\", three points (cost, effort, impact), one story, and the request to start next week.\n\n> Common mistake: Trying to cover everything you know. Audiences remember about three ideas, so choose them.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "slide-design",
+        "opening-and-closing"
+      ]
+    },
+    {
+      "slug": "slide-design",
+      "title": "Slide design that helps",
+      "summary": "A slide supports the speaker with one idea, large text and a picture or chart, not a page of paragraphs.",
+      "body": "## Why it matters\nCrowded slides make the audience read instead of listen. Clean slides keep attention on you and your message.\n\n## How it works\nGive each slide **one idea** and a headline that says it as a sentence: \"Sales grew 20 percent in March\". Use at most about 20 words. Make text readable from the back: 24 points or larger. Use one or two fonts and a small set of colours with strong contrast. Prefer a photo, diagram or simple chart to bullet lists. Put details in a handout. Check slides on a projector or a phone screen, not just your own monitor.\n\n## Example\nReplace a slide of ten bullet points about a product with one photo of the product and the headline \"Setup takes two minutes\".\n\n> Common mistake: Reading the slide aloud. The audience reads faster than you speak and will stop listening.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "plan-a-presentation",
+        "charts-that-tell-the-truth"
+      ]
+    },
+    {
+      "slug": "opening-and-closing",
+      "title": "Strong openings and closings",
+      "summary": "People remember the first minute and the last one, so make both deliberate.",
+      "body": "## Why it matters\nA weak start loses attention that is hard to win back. A weak end leaves the audience unsure what to do.\n\n## How it works\nOpen with something that makes people care: a surprising number, a short story, a question or a clear problem. Skip \"Today I will talk about\" and thanking everyone for a long time. State your message early. For the close, **summarise** the main message in one sentence, make the **request** clear, and finish on a strong line, not with \"that is all\" or \"any questions\". Practise these two parts most, since nerves are highest there.\n\n## Example\nOpening: \"Every week our team loses six hours to one broken report.\" Closing: \"Fix the report this month, and we get a working day back each week. Can we start Monday?\"\n\n> Common mistake: Apologising at the start (\"sorry, I am not good at this\"). It tells the audience to expect a poor talk.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "plan-a-presentation",
+        "handling-nerves"
+      ]
+    },
+    {
+      "slug": "handling-nerves",
+      "title": "Handling nerves",
+      "summary": "Nerves are normal energy, and preparation, breathing and a clear first minute turn them into focus.",
+      "body": "## Why it matters\nFear of speaking is very common. It does not mean you are bad at it. A few techniques make it manageable.\n\n## How it works\nPrepare well and practise aloud at least three times, ideally standing, with a timer. Know your first minute by heart. Before you start, breathe slowly: in for four counts, out for six. Stand with feet apart and pause before the first word. Speak a little slower than feels natural. Focus on helping the audience, not on how you look. Pick a friendly face in the room. If you lose your place, pause, take a sip of water and look at your notes. Most mistakes go unnoticed.\n\n## Example\nA student shakes before a viva. She rehearses her opening, breathes out slowly for ten seconds and starts with a question. The shaking fades after two minutes.\n\n> Common mistake: Memorising every word. One forgotten phrase causes panic. Memorise the structure and the opening instead.",
+      "level": "basics",
+      "minutes": 1,
+      "related": [
+        "opening-and-closing",
+        "delivery-voice-and-body"
+      ]
+    },
+    {
+      "slug": "delivery-voice-and-body",
+      "title": "Voice, pace and body language",
+      "summary": "How you say something shapes how it is received: use pauses, vary your voice and keep your body open and steady.",
+      "body": "## Why it matters\nTwo people can say the same words and leave very different impressions. Delivery is learnable and gives you more presence.\n\n## How it works\n**Pace**: speak slightly slower than normal and **pause** after key points, which gives people time to think. **Volume and tone**: vary them to mark what matters, and avoid a flat voice. Cut filler words such as \"um\" by pausing silently. **Eye contact**: look at one person for a full thought, then move to another. **Posture**: stand steady, hands visible and relaxed, and avoid pacing or hiding behind a podium. **Gestures** should match the words. Record yourself on a phone to see what the audience sees.\n\n## Example\nSay \"Our users waited... eleven... seconds.\" with a pause before the number. The pause makes people lean in.\n\n> Common mistake: Talking at top speed to finish sooner. Fast talking makes the content harder to follow, not shorter.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "handling-nerves",
+        "structuring-the-talk"
+      ]
+    },
+    {
+      "slug": "structuring-the-talk",
+      "title": "Structuring the talk",
+      "summary": "Group your content into a few clear parts with signposts so listeners always know where they are.",
+      "body": "## Why it matters\nListeners cannot flip back a page. A clear structure and spoken signposts let them follow even if their attention drifts.\n\n## How it works\nCommon structures: **problem, solution, benefit**; **past, present, future**; **three reasons**; or **situation, complication, answer**. Tell them the plan at the start: \"I will cover three things.\" Use signposts between parts: \"First... Next... Finally...\". Repeat the key point at the end of each section. Plan time per section and cut from the middle, never the ending. Move from general to specific, and use transitions that link one idea to the next.\n\n## Example\nA 10-minute project demo: 1 minute on the problem, 4 on the live demo, 3 on results, 1 on next steps and 1 for questions.\n\n> Common mistake: Having a long middle with no markers. People get lost, and they cannot tell if the talk is nearly over.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "plan-a-presentation",
+        "delivery-voice-and-body"
+      ]
+    },
+    {
+      "slug": "charts-that-tell-the-truth",
+      "title": "Charts that tell the truth",
+      "summary": "Pick the chart for the question, label it plainly and never bend the axis to exaggerate.",
+      "body": "## Why it matters\nA chart can make a point in a second, or mislead badly. Honest, simple charts earn trust.\n\n## How it works\nUse a **line** for change over time, **bars** to compare categories, and a **scatter plot** for the link between two numbers. Avoid pie charts with many slices. Start bar charts at zero. Give every chart a title that states the finding, label axes with units, and remove clutter such as heavy gridlines. Use colour to highlight the one thing you want noticed and grey for the rest. Say the source of the data. Show uncertainty when you have it.\n\n## Example\nInstead of a chart titled \"Sales\", title it \"Sales rose 20 percent after the redesign\", highlight the last bar and grey the others.\n\n> Common mistake: Cutting off the y-axis so a small change looks huge. People notice, and then doubt everything else.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "slide-design",
+        "telling-a-data-story"
+      ]
+    },
+    {
+      "slug": "handling-questions",
+      "title": "Handling questions and pushback",
+      "summary": "Welcome questions, repeat them, answer briefly and honestly, and say so when you do not know.",
+      "body": "## Why it matters\nThe question time often decides how credible you seem. A calm, honest answer builds more trust than a perfect talk.\n\n## How it works\nListen to the whole question. **Repeat or rephrase** it so everyone hears and you gain a moment. Answer in one or two sentences, then check: \"Does that answer it?\" If you do not know, say so and offer to find out: \"I do not have that figure. I will send it tomorrow.\" For a hostile question, stay calm, acknowledge the concern, answer the facts. If someone goes on too long, offer to talk after. Prepare for the five likely questions in advance and plan your answers.\n\n## Example\nQuestion: \"Is your sample big enough?\" Answer: \"Fair concern. It is 120 people. That is enough for the main result, but small for the sub-groups, which I flag as tentative.\"\n\n> Common mistake: Bluffing. An invented answer, once caught, discredits everything else you said.",
+      "level": "intermediate",
+      "minutes": 1,
+      "related": [
+        "delivery-voice-and-body",
+        "structuring-the-talk"
+      ]
+    },
+    {
+      "slug": "telling-a-data-story",
+      "title": "Telling a story with data",
+      "summary": "Turn numbers into a short narrative: what was expected, what happened, why it matters and what to do.",
+      "body": "## Why it matters\nDecision makers rarely want a table. They want to know what the data means for them. A narrative makes the insight stick.\n\n## How it works\nStructure it as **context, finding, meaning, action**. Start with the question people care about. Show the single chart or number that answers it. Explain the reason using one or two supporting facts. End with the recommended action and its expected effect. Keep the rest in an appendix. Use comparisons to give scale: \"that is the cost of our whole yearly training budget\". Be clear about what you know and what you assume.\n\n## Example\n\"Customers who wait over 3 minutes cancel twice as often. Adding two agents on weekends should cut waits to under 2 minutes. I recommend we trial it for a month.\"\n\n> Common mistake: Showing every analysis you did. The audience cannot tell which one matters, so you must choose for them.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "charts-that-tell-the-truth",
+        "persuading-with-stories"
+      ]
+    },
+    {
+      "slug": "virtual-and-pitch-presentations",
+      "title": "Online talks and short pitches",
+      "summary": "Online, energy and clarity must be higher, and a pitch must make one clear case in a few minutes.",
+      "body": "## Why it matters\nMany talks now happen on a screen, and many chances come as a two-minute pitch. Both punish waffle and reward preparation.\n\n## How it works\n**Online**: test sound, light and sharing beforehand. Put the camera at eye level, look at the lens when making key points, and use a plain background. Invite chat or polls every few minutes to hold attention. Keep slides simpler, and have a backup plan if the connection fails.\n\n**Pitch**: in 2 minutes cover the **problem**, your **solution**, **why you**, and the **ask**. One number that proves it works is worth more than three adjectives. Rehearse with a timer and cut until it fits.\n\n## Example\nA 90-second pitch: \"Students waste an hour a day searching notes. Our app finds any note in two taps. 400 students use it. We ask for a 3-month pilot.\"\n\n> Common mistake: Going over time. In a pitch, stopping early with a clear ask beats rushing through the last slides.",
+      "level": "advanced",
+      "minutes": 1,
+      "related": [
+        "structuring-the-talk",
+        "handling-questions"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Signpost",
+      "definition": "A spoken phrase such as first, next or finally that tells listeners where you are in a talk."
+    },
+    {
+      "term": "Call to action",
+      "definition": "A clear request at the end of a talk or message that tells the audience what to do next."
+    },
+    {
+      "term": "Appendix",
+      "definition": "Extra slides or pages kept for questions, not shown during the main talk."
+    },
+    {
+      "term": "Pitch",
+      "definition": "A short talk that tries to win support or approval for an idea, product or request."
+    }
+  ],
+  "tracks": [
+    {
+      "slug": "present-with-confidence",
+      "title": "Present with confidence",
+      "description": "From planning and slides to nerves, delivery, questions and pitches.",
+      "steps": [
+        "plan-a-presentation",
+        "slide-design",
+        "opening-and-closing",
+        "handling-nerves",
+        "structuring-the-talk",
+        "delivery-voice-and-body",
+        "charts-that-tell-the-truth",
+        "handling-questions",
+        "telling-a-data-story",
+        "virtual-and-pitch-presentations"
+      ]
+    }
+  ]
+}

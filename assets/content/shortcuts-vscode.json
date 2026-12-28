@@ -1,0 +1,155 @@
+{
+  "id": "shortcuts-vscode",
+  "version": "1",
+  "topic": {
+    "slug": "shortcuts",
+    "title": "Shortcuts",
+    "tagline": "Windows, Mac and Linux",
+    "glyph": "Ctrl K",
+    "kind": "shortcuts",
+    "position": 6
+  },
+  "shortcuts": [
+    {
+      "app": "VS Code",
+      "group": "Essentials",
+      "action": "Command palette",
+      "win": "Ctrl+Shift+P",
+      "mac": "Cmd+Shift+P"
+    },
+    {
+      "app": "VS Code",
+      "group": "Essentials",
+      "action": "Quick open a file",
+      "win": "Ctrl+P",
+      "mac": "Cmd+P"
+    },
+    {
+      "app": "VS Code",
+      "group": "Essentials",
+      "action": "Open settings",
+      "win": "Ctrl+,",
+      "mac": "Cmd+,"
+    },
+    {
+      "app": "VS Code",
+      "group": "Essentials",
+      "action": "Toggle sidebar",
+      "win": "Ctrl+B",
+      "mac": "Cmd+B"
+    },
+    {
+      "app": "VS Code",
+      "group": "Essentials",
+      "action": "Toggle terminal",
+      "win": "Ctrl+`",
+      "mac": "Ctrl+`"
+    },
+    {
+      "app": "VS Code",
+      "group": "Essentials",
+      "action": "Save all files",
+      "win": "Ctrl+K S",
+      "mac": "Cmd+Option+S"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Move line up",
+      "win": "Alt+Up",
+      "mac": "Option+Up"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Move line down",
+      "win": "Alt+Down",
+      "mac": "Option+Down"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Copy line down",
+      "win": "Shift+Alt+Down",
+      "mac": "Shift+Option+Down"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Delete line",
+      "win": "Ctrl+Shift+K",
+      "mac": "Cmd+Shift+K"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Toggle line comment",
+      "win": "Ctrl+/",
+      "mac": "Cmd+/"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Rename symbol",
+      "win": "F2",
+      "mac": "F2"
+    },
+    {
+      "app": "VS Code",
+      "group": "Editing",
+      "action": "Format document",
+      "win": "Shift+Alt+F",
+      "mac": "Shift+Option+F",
+      "linux": "Ctrl+Shift+I"
+    },
+    {
+      "app": "VS Code",
+      "group": "Selecting",
+      "action": "Select next match",
+      "win": "Ctrl+D",
+      "mac": "Cmd+D"
+    },
+    {
+      "app": "VS Code",
+      "group": "Selecting",
+      "action": "Add cursor above or below",
+      "win": "Ctrl+Alt+Up",
+      "mac": "Cmd+Option+Up"
+    },
+    {
+      "app": "VS Code",
+      "group": "Selecting",
+      "action": "Select the whole line",
+      "win": "Ctrl+L",
+      "mac": "Cmd+L"
+    },
+    {
+      "app": "VS Code",
+      "group": "Navigating",
+      "action": "Go to line",
+      "win": "Ctrl+G",
+      "mac": "Ctrl+G"
+    },
+    {
+      "app": "VS Code",
+      "group": "Navigating",
+      "action": "Go to definition",
+      "win": "F12",
+      "mac": "F12"
+    },
+    {
+      "app": "VS Code",
+      "group": "Navigating",
+      "action": "Find in all files",
+      "win": "Ctrl+Shift+F",
+      "mac": "Cmd+Shift+F"
+    },
+    {
+      "app": "VS Code",
+      "group": "Navigating",
+      "action": "Go back",
+      "win": "Alt+Left",
+      "mac": "Ctrl+-"
+    }
+  ]
+}
